@@ -1,5 +1,5 @@
 /* Stiegenjagd – Oberfläche: zeigt immer genau den Spielstand an, den der Host verschickt */
-import Buehne from './buehne.js?v=20261227';
+import Buehne from './buehne.js?v=20261227c';
 
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const esc = t => String(t).replace(/[&<>"']/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]));
@@ -147,7 +147,7 @@ function bildHtml(f) {
   let w = Math.min(K.b, Math.max(K.b * .42, (x1 - x0) * 2.4, (y1 - y0) * 3.4)), h = w * .62; if (h > K.h) { h = K.h; w = h / .62; } const x = Math.max(0, Math.min(K.b - w, (x0 + x1) / 2 - w / 2)), y = Math.max(0, Math.min(K.h - h, (y0 + y1) / 2 - h / 2));
   return `<div class="bild karte2"><svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Karte mit einem markierten Land">${Object.entries(K.l).map(([k, d]) => k === b.land ? '' : `<path class="land" d="${d}"/>`).join('')}<path class="land hier" d="${K.l[b.land]}"/></svg></div>`;
 }
-function bildSetzen(f) { const b = $('.bild', tafel); if (!b || !f.bild || !(f.bild.pfad || f.bild.datei)) return; vorladen(f.id); const i = G.puffer[f.id]; if (!i) return; const rein = () => { if (!b.isConnected) return; const c = i.cloneNode(); c.alt = 'Bild zur Frage'; b.innerHTML = ''; b.append(c); platz(); }; if (i.complete && i.naturalWidth) rein(); else i.addEventListener('load', rein, { once: true }); }
+function bildSetzen(f) { const b = $('.bild', tafel); if (!b || !f.bild || !(f.bild.pfad || f.bild.datei)) return; vorladen(f.id); const i = G.puffer[f.id]; if (!i) return; const rein = () => { if (!b.isConnected) return; const c = i.cloneNode(); c.alt = 'Bild zur Frage'; b.innerHTML = ''; b.append(c); b.classList.toggle('hoch', f.art === 'foto' && i.naturalHeight > i.naturalWidth * 1.1); platz(); }; if (i.complete && i.naturalWidth) rein(); else i.addEventListener('load', rein, { once: true }); }
 const kurz = f => f.opt.every(o => o.length <= 15);
 
 function frageHtml(S, o) {
