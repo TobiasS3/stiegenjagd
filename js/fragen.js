@@ -1,6 +1,7 @@
 /* Stiegenjagd – Fragen
    So kommt eine eigene Frage dazu: unter die passende Überschrift eine Zeile schreiben:
    Frage | richtige Antwort | falsch | falsch | falsch | kurze Erklärung
+   Bei Stufe 20 stehen fünf falsche Antworten statt drei (für den Sechser-Modus bei der 10).
    Überschrift = "# KATEGORIE SCHWIERIGKEIT"  (GEO, HIS, NAT, UNT, SPO, KUL  und  1, 3, 5, 10, 20)
    Die Antworten werden im Spiel automatisch gemischt. */
 const FRAGEN_TEXT = `
@@ -61,7 +62,7 @@ In welchem afrikanischen Land ist Portugiesisch Amtssprache? | Mosambik | Kenia 
 Welcher Staat hat als einziger ein Gewehr auf der Flagge? | Mosambik | Angola | Simbabwe | Kenia | Es ist eine Kalaschnikow, daneben sind ein Buch und eine Hacke.
 Wie heißt die Hauptstadt von Suriname? | Paramaribo | Georgetown | Cayenne | Port of Spain | Die Altstadt aus Holz ist Weltkulturerbe.
 Welches Land hat mit seinen Überseegebieten die meisten Zeitzonen? | Frankreich | Russland | USA | China | Zwölf Zeitzonen, Russland kommt auf elf, China hat offiziell nur eine.
-Was ist die Hauptstadt von Burkina Faso? | Ouagadougou | Bamako | Niamey | Lomé | Dort findet Afrikas größtes Filmfestival statt.
+Was ist die Hauptstadt von Burkina Faso? | Ouagadougou | Nouakchott | Antananarivo | Yamoussoukro | Dort findet Afrikas größtes Filmfestival statt.
 Welche zwei Länder haben nur Nachbarn, die selbst keinen Meerzugang haben? | Liechtenstein und Usbekistan | Andorra und San Marino | Luxemburg und Laos | Tschad und Bolivien | Man nennt sie doppelte Binnenstaaten.
 Was ist die Hauptstadt von Kirgisistan? | Bischkek | Duschanbe | Aschgabat | Taschkent | Zu Sowjetzeiten hieß die Stadt Frunse.
 Welche dieser Städte liegt am weitesten nördlich? | Rom | New York | Madrid | Peking | Rom liegt auf 41,9° Nord, New York nur auf 40,7°.
@@ -92,17 +93,19 @@ Welcher Staat hat drei Hauptstädte? | Südafrika | Bolivien | Malaysia | Austra
 Welches Land nennt sich selbst „Sakartwelo“? | Georgien | Armenien | Aserbaidschan | Nordmazedonien | Armenien heißt in der eigenen Sprache Hajastan.
 Welcher Staat liegt als einziger auf allen vier Erdhalbkugeln? | Kiribati | Fidschi | Tuvalu | Ecuador | Seine Inseln verteilen sich auf ein Gebiet, das breiter ist als die USA.
 Wie heißt der zweithöchste Berg Afrikas? | Mount Kenya | Mount Meru | Ruwenzori | Toubkal | 5.199 Meter hoch.
-Welcher Kanal macht den Peloponnes seit 1893 zur Insel? | Kanal von Korinth | Suezkanal | Bosporus | Marmarakanal | Er ist unten nur 21 Meter breit.
+Welcher Kanal macht den Peloponnes seit 1893 zur Insel? | Kanal von Korinth | Kanal von Patras | Kanal von Marmara | Kanal von Euböa | Er ist unten nur 21 Meter breit.
 In welchem Land sind Paschtu und Dari Amtssprachen? | Afghanistan | Pakistan | Iran | Tadschikistan | Dari ist eng mit dem Persischen verwandt.
 Wie heißt neben Melilla die zweite spanische Stadt in Nordafrika? | Ceuta | Tanger | Oran | Gibraltar | Sie liegt genau gegenüber von Gibraltar.
 Zu welchem Staat gehört die Exklave Cabinda? | Angola | Gabun | Kamerun | Namibia | Ein Stück der DR Kongo liegt dazwischen.
 Wie heißt der höchste Berg Nordtirols? | Wildspitze | Zugspitze | Olperer | Serles | Rund 3.770 Meter, in den Ötztaler Alpen.
 Welcher Fluss ist der einzige Abfluss des Baikalsees? | Angara | Lena | Ob | Amur | Hinein fließen dafür über 300 Flüsse und Bäche.
 In welchem Land bezahlt man mit Tögrög? | Mongolei | Kasachstan | Vietnam | Kirgisistan | Es gibt fast nur Scheine und kaum Münzen.
-Welches Land grenzt sowohl ans Rote Meer als auch an den Persischen Golf? | Saudi-Arabien | Jemen | Oman | Irak | Dazwischen liegen rund 1.200 Kilometer Wüste.
+Welches Land grenzt sowohl ans Rote Meer als auch an den Persischen Golf? | Saudi-Arabien | Vereinigte Arabische Emirate | Jemen | Jordanien | Dazwischen liegen rund 1.200 Kilometer Wüste.
 Welche europäische Hauptstadt liegt am weitesten südlich? | Valletta | Athen | Tirana | Lissabon | Malta liegt sogar südlicher als Tunis.
 
 # HIS 1
+Womit bezahlte man in Österreich vor dem Euro? | Schilling | Mark | Lira | Franken | Ein Euro waren 13,7603 Schilling.
+In welchem Gegenstand versteckten sich die Griechen vor Troja? | In einem Holzpferd | In einem Weinfass | In einem Schiff | In einem Heuwagen | Die Trojaner zogen es selbst in die Stadt.
 Wann begann der Zweite Weltkrieg? | 1939 | 1914 | 1933 | 1945 | Am 1. September 1939 mit dem deutschen Überfall auf Polen.
 In welchem Jahr endete der Erste Weltkrieg? | 1918 | 1914 | 1921 | 1945 | Der Waffenstillstand galt ab dem 11. November um 11 Uhr.
 In welchem Jahr fiel die Berliner Mauer? | 1989 | 1961 | 1979 | 1999 | In der Nacht vom 9. auf den 10. November.
@@ -118,9 +121,20 @@ Wie hießen die Krieger im alten Japan? | Samurai | Ninjago | Mongolen | Wikinge
 Wie nennt man die Bilderschrift der alten Ägypter? | Hieroglyphen | Runen | Keilschrift | Kyrillisch | Entziffert wurde sie erst 1822.
 Nach welchem Kaiser ist der Kaiserschmarrn der Sage nach benannt? | Franz Joseph I. | Napoleon | Nero | Karl der Große | Angeblich ist einem Koch dabei der Palatschinken zerrissen.
 Welche Waffe trugen Ritter beim Turnier zu Pferd? | Lanze | Muskete | Bumerang | Harpune | Ziel war es, den Gegner aus dem Sattel zu heben.
-Woher kamen die Wikinger? | Aus Skandinavien | Aus Italien | Aus Ägypten | Aus Spanien | Hörner hatten ihre Helme übrigens keine.
+Woher kamen die Wikinger? | Aus Skandinavien | Aus Nordafrika | Aus Griechenland | Aus der Mongolei | Hörner hatten ihre Helme übrigens keine.
 
 # HIS 3
+Welches Land wurde 1941 in Pearl Harbor angegriffen? | USA | China | Großbritannien | Australien | Danach traten die USA in den Zweiten Weltkrieg ein.
+Zwischen wem spielte sich der Kalte Krieg vor allem ab? | USA und Sowjetunion | USA und China | England und Frankreich | Deutschland und Polen | Er hieß „kalt“, weil beide nie direkt gegeneinander kämpften.
+Wer war im Zweiten Weltkrieg die meiste Zeit britischer Premierminister? | Winston Churchill | Charles de Gaulle | Margaret Thatcher | Theodore Roosevelt | Später bekam er sogar den Literaturnobelpreis.
+Wer führte Indien ohne Gewalt in die Unabhängigkeit? | Mahatma Gandhi | Nelson Mandela | Indira Gandhi | Dalai Lama | 1947 zog sich Großbritannien zurück.
+In welchem Land kämpfte Nelson Mandela gegen die Apartheid? | Südafrika | Simbabwe | Kenia | Nigeria | Er saß 27 Jahre im Gefängnis und wurde danach Präsident.
+Wer hielt die berühmte Rede „I Have a Dream“? | Martin Luther King | Malcolm X | John F. Kennedy | Barack Obama | 1963 vor 250.000 Menschen in Washington.
+Welche Maschine brachte die Industrielle Revolution ins Rollen? | Dampfmaschine | Druckerpresse | Dieselmotor | Fließband | James Watt machte sie richtig brauchbar.
+Welche zweite Stadt traf nach Hiroshima eine Atombombe? | Nagasaki | Tokio | Osaka | Kyoto | Drei Tage später, am 9. August 1945.
+In welchem Jahr stürzten die Türme des World Trade Centers ein? | 2001 | 1998 | 2003 | 2005 | Am 11. September.
+Welche antike Stadt gilt als Wiege der Demokratie? | Athen | Sparta | Rom | Karthago | Mitstimmen durften aber nur freie Männer.
+Wer machte die Glühbirne alltagstauglich? | Thomas Edison | Nikola Tesla | Alexander Graham Bell | Carl Benz | Er meldete über 1.000 Patente an.
 In welchem Jahr bekam Österreich den Staatsvertrag? | 1955 | 1945 | 1938 | 1995 | Unterzeichnet am 15. Mai im Schloss Belvedere.
 Wann trat Österreich der Europäischen Union bei? | 1995 | 1989 | 2002 | 1985 | Zusammen mit Schweden und Finnland.
 In welcher Stadt wurde 1914 Thronfolger Franz Ferdinand erschossen? | Sarajevo | Belgrad | Budapest | Prag | Das Attentat war der Auslöser für den Ersten Weltkrieg.
@@ -141,6 +155,14 @@ Welches Volk baute Machu Picchu? | Inka | Azteken | Maya | Olmeken | Um 1450, au
 In welcher Stadt ordneten 1814/15 Europas Herrscher den Kontinent neu? | Wien | Paris | Berlin | London | Beim Wiener Kongress wurde angeblich mehr getanzt als verhandelt.
 
 # HIS 5
+In welchem Jahr landeten die Alliierten in der Normandie? | 1944 | 1941 | 1943 | 1945 | Am 6. Juni, dem D-Day.
+Wie versorgten die Westmächte 1948/49 das abgeriegelte West-Berlin? | Mit Flugzeugen | Mit U-Booten | Mit Lkw-Kolonnen | Mit Zügen | Die Berliner nannten sie Rosinenbomber.
+Welcher Skandal kostete Richard Nixon das Präsidentenamt? | Watergate | Irangate | Pentagon Papers | Lewinsky-Affäre | Er trat 1974 als bisher einziger US-Präsident zurück.
+In welcher Stadt standen nach 1945 führende Nazis vor Gericht? | Nürnberg | München | Den Haag | Berlin | Die Prozesse begannen im November 1945.
+Wer war Spartacus? | Anführer eines Sklavenaufstands | Römischer Kaiser | Griechischer Philosoph | General von Karthago | Er war vorher Gladiator.
+Welche Krankheit tötete ab 1918 mehr Menschen als der Erste Weltkrieg? | Spanische Grippe | Cholera | Schwarze Pest | Tuberkulose | Sie kam wahrscheinlich gar nicht aus Spanien.
+Welches Volk schuf unter Dschingis Khan ein riesiges Weltreich? | Mongolen | Hunnen | Perser | Chinesen | Es wurde das größte zusammenhängende Landreich der Geschichte.
+Seit wann gibt es Euro-Bargeld? | 2002 | 1999 | 1995 | 2004 | Auf Konten gab es den Euro schon drei Jahre vorher.
 Wie hieß der letzte Kaiser von Österreich? | Karl I. | Franz Joseph I. | Ferdinand I. | Otto I. | Er regierte nur von 1916 bis 1918.
 Wer war 1963 die erste Frau im Weltall? | Walentina Tereschkowa | Sally Ride | Peggy Whitson | Christa McAuliffe | Sie umkreiste die Erde 48 Mal.
 In welchem Jahr wurde Karl der Große zum Kaiser gekrönt? | 800 | 476 | 1000 | 1066 | Zu Weihnachten in Rom, vom Papst persönlich.
@@ -162,24 +184,20 @@ Vor ungefähr wie vielen Jahren lebte Ötzi? | 5.300 | 1.200 | 2.000 | 25.000 | 
 Zwischen welchen Ländern tobte der Hundertjährige Krieg? | England und Frankreich | Spanien und Portugal | Schweden und Russland | Österreich und Preußen | Er dauerte sogar 116 Jahre, von 1337 bis 1453.
 
 # HIS 10
-Wer war der erste Bundeskanzler der Ersten Republik Österreichs nach der Verfassung von 1920? | Michael Mayr | Karl Renner | Ignaz Seipel | Engelbert Dollfuß | Renner war davor Staatskanzler, das war ein anderer Titel.
+In welchem Jahr war die Kubakrise? | 1962 | 1953 | 1968 | 1979 | 13 Tage lang drohte ein Atomkrieg.
+Welche Stadt gilt als Geburtsort der Renaissance? | Florenz | Venedig | Rom | Mailand | Dank reicher Familien wie den Medici.
+Welches Rauschgift löste 1839 einen Krieg zwischen England und China aus? | Opium | Kokain | Tabak | Cannabis | Am Ende bekam Großbritannien Hongkong.
+Gegen wen baute China in der Ming-Zeit die Große Mauer aus? | Gegen die Mongolen | Gegen die Russen | Gegen die Japaner | Gegen die Inder | Der bekannteste Teil stammt aus dieser Zeit ab 1368.
 In welchem Jahr eroberten die Osmanen Konstantinopel? | 1453 | 1204 | 1529 | 1683 | Damit endete das Byzantinische Reich.
 Welche Gegner führten 1896 den kürzesten Krieg der Geschichte? | Großbritannien und Sansibar | Frankreich und Monaco | Spanien und Kuba | Italien und San Marino | Nach etwa 40 Minuten war alles vorbei.
-Wer war 1951 der erste vom Volk gewählte Bundespräsident Österreichs? | Theodor Körner | Karl Renner | Adolf Schärf | Franz Jonas | Karl Renner war noch vom Parlament bestimmt worden.
-Welches Geschlecht herrschte bis 1246 über Österreich? | Babenberger | Wittelsbacher | Staufer | Welfen | Danach kam nach kurzer Zeit unter Ottokar II. die Herrschaft der Habsburger.
 Warum folgte 1582 auf den 4. Oktober gleich der 15. Oktober? | Neuer Kalender | Pest in Rom | Verlorene Wette des Papstes | Sonnenfinsternis | Papst Gregor XIII. führte den gregorianischen Kalender ein.
 Wie lautete der Deckname für die Landung der Alliierten in der Normandie? | Overlord | Barbarossa | Market Garden | Seelöwe | Der D-Day war der 6. Juni 1944.
-Aus welchem Herrscherhaus stammte Kleopatra? | Ptolemäer | Ramessiden | Seleukiden | Achämeniden | Sie war griechisch-makedonischer Abstammung.
 Welches Land führte 1893 als erstes das Frauenwahlrecht ein? | Neuseeland | Finnland | USA | Norwegen | Finnland folgte 1906 als erstes Land Europas.
-Welcher englische König musste 1215 die Magna Carta besiegeln? | Johann Ohneland | Richard Löwenherz | Wilhelm der Eroberer | Eduard I. | Er war der jüngere Bruder von Richard Löwenherz.
 In welchem Jahr eroberte Wilhelm der Eroberer England? | 1066 | 987 | 1215 | 1415 | In der Schlacht bei Hastings, erzählt auf dem Teppich von Bayeux.
 Auf welchem Schiff reiste Charles Darwin um die Welt? | Beagle | Endeavour | Bounty | Mayflower | Fast fünf Jahre lang, und er war ständig seekrank.
 Welcher Friedensschluss beendete den Dreißigjährigen Krieg? | Westfälischer Friede | Augsburger Religionsfriede | Friede von Utrecht | Friede von Campo Formio | 1648 in Münster und Osnabrück.
-Welcher Friedensvertrag regelte 1919 das Ende des Ersten Weltkriegs für Österreich? | Saint-Germain | Versailles | Trianon | Sèvres | Versailles galt für Deutschland, Trianon für Ungarn.
 Welcher Herrscher ließ die Terrakotta-Armee bauen? | Qin Shihuangdi | Dschingis Khan | Kublai Khan | Puyi | Er war der erste Kaiser von China.
-Wo unterschrieb Kaiser Franz Joseph 1914 das Kriegsmanifest „An Meine Völker!“? | Bad Ischl | Schönbrunn | Salzburg | Budapest | In der Kaiservilla, seiner Sommerresidenz.
 Welche Stadt war die erste Hauptstadt der USA unter George Washington? | New York | Philadelphia | Boston | Washington, D.C. | Dort legte er 1789 seinen Amtseid ab.
-Wie hieß Peking zur Zeit von Kublai Khan? | Khanbaliq | Karakorum | Nanking | Samarkand | Marco Polo beschrieb die Stadt als „Cambaluc“.
 Wer führte 1809 den Tiroler Aufstand gegen Bayern und Franzosen an? | Andreas Hofer | Josef Speckbacher | Michael Gaismair | Peter Anich | Gekämpft wurde vor allem am Bergisel.
 Wer war sowjetischer Staatschef während der Kubakrise? | Nikita Chruschtschow | Josef Stalin | Leonid Breschnew | Juri Andropow | 1962 stand die Welt 13 Tage lang am Rand eines Atomkriegs.
 Wie hieß Linz zur Römerzeit? | Lentia | Juvavum | Vindobona | Iuvenna | Juvavum war Salzburg, Vindobona war Wien.
@@ -188,26 +206,35 @@ Welcher österreichische Kanzler wurde 1934 beim Juliputsch ermordet? | Engelber
 Wer grub im 19. Jahrhundert Troja aus? | Heinrich Schliemann | Howard Carter | Arthur Evans | Giovanni Belzoni | Er suchte mit Homers „Ilias“ in der Hand.
 
 # HIS 20
-In welchem Jahr endete das Weströmische Reich? | 476 | 395 | 410 | 527 | Odoaker setzte den letzten Kaiser ab, der war noch ein Bub.
-Welche Schlacht verlor Österreich 1866 gegen Preußen? | Königgrätz | Solferino | Aspern | Leuthen | Danach hatte Preußen in Deutschland das Sagen.
-Nach welcher Schlacht entstand die Idee zum Roten Kreuz? | Solferino | Waterloo | Sedan | Verdun | Henry Dunant sah 1859 die vielen Verwundeten.
-Was regelte die Pragmatische Sanktion von 1713? | Weibliche Erbfolge | Religionsfreiheit | Ende der Folter | Gleiche Steuern | Nur deshalb konnte Maria Theresia regieren.
-Wer verteidigte 1683 als Stadtkommandant Wien? | Ernst Rüdiger von Starhemberg | Prinz Eugen von Savoyen | Jan Sobieski | Raimondo Montecuccoli | Sobieski führte das Heer an, das von außen zu Hilfe kam.
-Mit welcher Raumkapsel flog die Hündin Laika ins All? | Sputnik 2 | Sputnik 1 | Wostok 1 | Luna 2 | Am 3. November 1957, einen Rückflug hatte niemand geplant.
-Wie hieß die US-Geheimaktion, die deutsche Raketenforscher in die USA holte? | Paperclip | Gladio | Ajax | Mincemeat | Darunter war auch Wernher von Braun.
-Ab welchem Jahr gab es in Österreich den Schilling? | 1925 | 1918 | 1945 | 1955 | Er löste die Krone ab, die fast nichts mehr wert war.
-Welches Volk plünderte 410 unter Alarich Rom? | Westgoten | Vandalen | Hunnen | Langobarden | Die Vandalen kamen erst 455.
-Welche Königin von England regierte nur neun Tage? | Jane Grey | Anne Boleyn | Maria Stuart | Catherine Howard | Mit etwa 17 Jahren wurde sie hingerichtet.
-Welcher Vertrag teilte 1494 die neue Welt zwischen Spanien und Portugal auf? | Tordesillas | Utrecht | Nantes | Verdun | Darum spricht man in Brasilien heute Portugiesisch.
-In welchem Jahr landete die „Mayflower“ in Amerika? | 1620 | 1492 | 1666 | 1776 | Darauf geht das Thanksgiving-Fest zurück.
-In welchem Jahr wütete der Große Brand von London? | 1666 | 1212 | 1349 | 1812 | Das Feuer begann in einer Bäckerei in der Pudding Lane.
-Wann wurde die Todesstrafe in Österreich vollständig abgeschafft? | 1968 | 1918 | 1945 | 1987 | Im normalen Strafverfahren gab es sie seit 1950 nicht mehr.
-Wer war ab 1920 der erste Bundespräsident Österreichs? | Michael Hainisch | Karl Seitz | Wilhelm Miklas | Ignaz Seipel | Er war parteilos und eigentlich Landwirt und Sozialreformer.
-Welcher Pharao wollte in Ägypten nur mehr einen einzigen Gott erlauben? | Echnaton | Ramses II. | Thutmosis III. | Cheops | Seine Frau war Nofretete.
-Welche Stadt zerstörten die Römer 146 vor Christus nach drei Kriegen? | Karthago | Sparta | Alexandria | Troja | Dass sie Salz auf die Felder streuten, ist eine Legende.
-Wie hieß das Flugzeug, das die Atombombe auf Hiroshima abwarf? | Enola Gay | Bockscar | Memphis Belle | Spruce Goose | Benannt nach der Mutter des Piloten. Bockscar flog nach Nagasaki.
+Welcher römische Kaiser wollte angeblich sein Pferd zum Konsul machen? | Caligula | Nero | Tiberius | Commodus | Vespasian | Claudius | Es hieß Incitatus und hatte einen Stall aus Marmor.
+Wo schlugen die Germanen im Jahr 9 drei römische Legionen? | Im Teutoburger Wald | Auf dem Lechfeld | Auf den Katalaunischen Feldern | An der Milvischen Brücke | Am Limes bei Mainz | Bei den Pontinischen Sümpfen | Der Anführer Arminius war selbst römischer Offizier.
+In welchem Land platzte 1637 eine Spekulationsblase mit Tulpen? | Niederlande | Türkei | England | Belgien | Frankreich | Portugal | Eine einzige Zwiebel kostete zeitweise so viel wie ein Haus.
+Welche Firma gab als erste frei handelbare Aktien aus? | Niederländische Ostindien-Kompanie | Deutsche Hanse | Bank der Medici | Hudson’s Bay Company | Britische Ostindien-Kompanie | Fugger aus Augsburg | 1602 in Amsterdam.
+Welcher Friedensvertrag regelte 1919 das Ende des Ersten Weltkriegs für Österreich? | Saint-Germain | Versailles | Trianon | Sèvres | Neuilly | Brest-Litowsk | Versailles galt für Deutschland, Trianon für Ungarn.
+Welcher englische König musste 1215 die Magna Carta besiegeln? | Johann Ohneland | Richard Löwenherz | Wilhelm der Eroberer | Eduard I. | Heinrich II. | Eduard der Bekenner | Er war der jüngere Bruder von Richard Löwenherz.
+Aus welchem Herrscherhaus stammte Kleopatra? | Ptolemäer | Ramessiden | Seleukiden | Achämeniden | Sassaniden | Antoniden | Sie war griechisch-makedonischer Abstammung.
+Welches Geschlecht herrschte bis 1246 über Österreich? | Babenberger | Wittelsbacher | Staufer | Welfen | Luxemburger | Hohenzollern | Danach kam nach kurzer Zeit unter Ottokar II. die Herrschaft der Habsburger.
+In welchem Jahr endete das Weströmische Reich? | 476 | 395 | 410 | 527 | 455 | 500 | Odoaker setzte den letzten Kaiser ab, der war noch ein Bub.
+Welche Schlacht verlor Österreich 1866 gegen Preußen? | Königgrätz | Solferino | Aspern | Leuthen | Austerlitz | Kolin | Danach hatte Preußen in Deutschland das Sagen.
+Nach welcher Schlacht entstand die Idee zum Roten Kreuz? | Solferino | Waterloo | Sedan | Verdun | Königgrätz | Leipzig | Henry Dunant sah 1859 die vielen Verwundeten.
+Mit welcher Raumkapsel flog die Hündin Laika ins All? | Sputnik 2 | Sputnik 1 | Wostok 1 | Luna 2 | Wostok 2 | Sojus 1 | Am 3. November 1957, einen Rückflug hatte niemand geplant.
+Wie hieß die US-Geheimaktion, die deutsche Raketenforscher in die USA holte? | Paperclip | Gladio | Ajax | Mincemeat | Manhattan | Barbarossa | Darunter war auch Wernher von Braun.
+Ab welchem Jahr gab es in Österreich den Schilling? | 1925 | 1918 | 1945 | 1955 | 1933 | 1938 | Er löste die Krone ab, die fast nichts mehr wert war.
+Welches Volk plünderte 410 unter Alarich Rom? | Westgoten | Vandalen | Hunnen | Langobarden | Ostgoten | Burgunder | Die Vandalen kamen erst 455.
+Welche Königin von England regierte nur neun Tage? | Jane Grey | Anne Boleyn | Maria Stuart | Catherine Howard | Maria I. | Anne Neville | Mit etwa 17 Jahren wurde sie hingerichtet.
+Welcher Vertrag teilte 1494 die neue Welt zwischen Spanien und Portugal auf? | Tordesillas | Fontainebleau | Saint-Germain | Verdun | Zaragoza | Lissabon | Darum spricht man in Brasilien heute Portugiesisch.
+In welchem Jahr landete die „Mayflower“ in Amerika? | 1620 | 1492 | 1666 | 1776 | 1588 | 1692 | Darauf geht das Thanksgiving-Fest zurück.
+In welchem Jahr wütete der Große Brand von London? | 1666 | 1212 | 1349 | 1812 | 1588 | 1707 | Das Feuer begann in einer Bäckerei in der Pudding Lane.
+Wann wurde die Todesstrafe in Österreich vollständig abgeschafft? | 1968 | 1918 | 1945 | 1987 | 1955 | 1975 | Im normalen Strafverfahren gab es sie seit 1950 nicht mehr.
+Welcher Pharao wollte in Ägypten nur mehr einen einzigen Gott erlauben? | Echnaton | Ramses II. | Thutmosis III. | Cheops | Tutanchamun | Sethos I. | Seine Frau war Nofretete.
+Welche Stadt zerstörten die Römer 146 vor Christus nach drei Kriegen? | Karthago | Sparta | Alexandria | Troja | Syrakus | Babylon | Dass sie Salz auf die Felder streuten, ist eine Legende.
+Wie hieß das Flugzeug, das die Atombombe auf Hiroshima abwarf? | Enola Gay | Bockscar | Memphis Belle | Spruce Goose | Lucky Lady | Air Force One | Benannt nach der Mutter des Piloten. Bockscar flog nach Nagasaki.
 
 # NAT 1
+Wie heißt der Stecker an einem normalen Netzwerkkabel? | RJ45 | HDMI | USB-C | VGA | Im LAN steckt er in Router, Switch und PC.
+Wie nennt man Betrug mit gefälschten E-Mails? | Phishing | Fishing | Streaming | Hosting | Man soll dabei Passwörter „herausfischen“.
+Wofür steht LAN? | Local Area Network | Large Access Node | Long Air Network | Linked App Net | WLAN ist dasselbe ohne Kabel.
+Mit welchem Befehl prüft man, ob ein Rechner im Netz antwortet? | ping | copy | dir | print | Benannt nach dem Geräusch vom U-Boot-Sonar.
 Wie viele Beine hat eine Spinne? | 8 | 6 | 10 | 12 | Insekten haben sechs, Spinnen sind also keine Insekten.
 Welcher Planet ist der Sonne am nächsten? | Merkur | Venus | Mars | Erde | Der heißeste ist trotzdem die Venus.
 Welche chemische Formel hat Wasser? | H₂O | CO₂ | O₂ | NaCl | Zwei Teile Wasserstoff, ein Teil Sauerstoff.
@@ -227,6 +254,27 @@ Wie viele Planeten hat unser Sonnensystem? | 8 | 7 | 9 | 12 | Pluto zählt seit 
 Welches Organ pumpt das Blut durch den Körper? | Herz | Lunge | Leber | Niere | Rund 100.000 Schläge pro Tag.
 
 # NAT 3
+Wie viele Schichten hat das OSI-Modell? | 7 | 4 | 5 | 8 | Ganz oben steht die Anwendungsschicht.
+Welche ist die unterste Schicht im OSI-Modell? | Bitübertragung | Vermittlung | Transport | Anwendung | Kabel, Stecker und Signale.
+Auf welcher OSI-Schicht arbeiten TCP und UDP? | Schicht 4 | Schicht 2 | Schicht 3 | Schicht 7 | Das ist die Transportschicht.
+Welches Protokoll verteilt automatisch IP-Adressen? | DHCP | DNS | FTP | SMTP | DNS übersetzt dafür Namen in IP-Adressen.
+Wie viele Bit hat eine IPv4-Adresse? | 32 | 48 | 64 | 128 | 128 hat IPv6, 48 hat eine MAC-Adresse.
+Welche Adresse ist der eigene Rechner? | 127.0.0.1 | 192.168.0.1 | 255.255.255.0 | 8.8.8.8 | Auch „localhost“ genannt.
+Welchen Port benutzt SSH? | 22 | 21 | 23 | 25 | 23 ist Telnet und unverschlüsselt.
+Mit welchem HTML-Tag macht man einen Link? | <a> | <link> | <href> | <p> | „href“ ist das Attribut mit der Adresse.
+Welchen Index hat das erste Element eines Arrays in C++ oder JavaScript? | 0 | 1 | −1 | 10 | Darum ist das letzte Element immer Länge minus 1.
+Was ergibt 7 % 3 in C++? | 1 | 2 | 0 | 2,33 | Modulo gibt den Rest der Division.
+Mit welchem SQL-Befehl liest man Daten aus? | SELECT | GET | READ | OPEN | Mit WHERE schränkt man ein, was man bekommt.
+Wie lautet das ohmsche Gesetz? | U = R · I | P = U · I | E = m · c² | F = m · a | Spannung ist Widerstand mal Strom.
+Welche Laufzeit hat Quicksort im Durchschnitt? | O(n log n) | O(n) | O(n²) | O(log n) | Im schlechtesten Fall sind es aber O(n²).
+Welche dieser IP-Adressen ist eine private? | 172.20.5.1 | 172.40.5.1 | 192.169.1.1 | 11.0.0.1 | Privat ist 172.16.0.0 bis 172.31.255.255.
+Wie viele Geräte passen in ein /26-Netz? | 62 | 64 | 30 | 126 | 64 Adressen minus Netz- und Broadcast-Adresse.
+Welche Zahl ist hexadezimal 2F? | 47 | 31 | 45 | 215 | 2 mal 16 plus 15.
+Wie viele Bit sind ein Nibble? | 4 | 2 | 6 | 16 | Also genau eine Hexadezimalziffer.
+In welcher Reihenfolge läuft der TCP-Handshake ab? | SYN, SYN-ACK, ACK | ACK, SYN, FIN | SYN, ACK, FIN | HELLO, OK, ACK | Erst danach werden Daten übertragen.
+Welchen Port benutzt DNS? | 53 | 67 | 110 | 143 | 67 ist DHCP, 110 POP3 und 143 IMAP.
+Auf welcher OSI-Schicht arbeitet ein klassischer Router? | Schicht 3 | Schicht 1 | Schicht 2 | Schicht 7 | Die Vermittlungsschicht. Ein Switch arbeitet auf Schicht 2.
+Welchen Port benutzt HTTPS normalerweise? | 443 | 80 | 22 | 25 | Port 80 ist HTTP ohne Verschlüsselung, 22 ist SSH.
 Wofür steht die Abkürzung CPU? | Central Processing Unit | Computer Power Unit | Core Program Utility | Central Program Upload | Der Hauptprozessor, das Rechenherz vom Computer.
 Für welches Element steht „Au“? | Gold | Silber | Aluminium | Kupfer | Vom lateinischen „aurum“.
 Welches ist das größte Organ des Menschen? | Haut | Leber | Lunge | Magen | Beim Erwachsenen bis zu zwei Quadratmeter.
@@ -248,22 +296,22 @@ Mit welchem Vorgang machen Pflanzen aus Licht Zucker? | Photosynthese | Fermenta
 Wie viele Zähne hat ein komplettes Gebiss mit Weisheitszähnen? | 32 | 24 | 28 | 36 | Ohne Weisheitszähne sind es 28.
 
 # NAT 5
-Welchen Port benutzt HTTPS normalerweise? | 443 | 80 | 22 | 25 | Port 80 ist HTTP ohne Verschlüsselung, 22 ist SSH.
-Welche Programmiersprache entstand 1995 in nur etwa zehn Tagen? | JavaScript | Python | C++ | PHP | Brendan Eich schrieb sie für den Netscape-Browser.
+Wie viel ist die Wurzel aus 1.764? | 42 | 38 | 44 | 48 | Und nebenbei die Antwort auf alles in „Per Anhalter durch die Galaxis“.
+Wie viele Sekunden hat ein Tag? | 86.400 | 64.800 | 72.000 | 96.400 | 24 mal 60 mal 60.
+Welche Programmiersprache entstand 1995 in nur etwa zehn Tagen? | JavaScript | TypeScript | Python | ActionScript | Brendan Eich schrieb sie für den Netscape-Browser.
 Wer gilt als erste Programmiererin der Welt? | Ada Lovelace | Marie Curie | Grace Hopper | Margaret Hamilton | Sie schrieb schon um 1843 ein Programm für eine nie gebaute Maschine.
 Wo liegt der absolute Nullpunkt? | −273,15 °C | −100 °C | −196 °C | −459,67 °C | −459,67 stimmt auch, aber nur in Fahrenheit.
 Welche Blutgruppe ist der Universalspender? | 0 negativ | AB positiv | A positiv | B negativ | AB positiv ist dafür der Universalempfänger.
 Wer entdeckte 1928 das Penicillin? | Alexander Fleming | Robert Koch | Louis Pasteur | Wilhelm Röntgen | Durch Zufall, weil eine Probe verschimmelt war.
 Welcher Österreicher entdeckte die Blutgruppen? | Karl Landsteiner | Ignaz Semmelweis | Erwin Schrödinger | Sigmund Freud | Dafür bekam er 1930 den Nobelpreis.
 Worum geht es beim Gedankenexperiment „Schrödingers Katze“? | Quantenmechanik | Evolution | Relativitätstheorie | Vererbung | Die Katze ist zugleich tot und lebendig, bis man nachschaut.
-Welches Tier hat blaues Blut? | Pfeilschwanzkrebs | Goldfisch | Laubfrosch | Regenwurm | Es enthält Kupfer statt Eisen und wird in der Medizin verwendet.
+Welches Tier hat blaues Blut? | Pfeilschwanzkrebs | Feuersalamander | Regenwurm | Gottesanbeterin | Es enthält Kupfer statt Eisen und wird in der Medizin verwendet.
 Welcher Planet dreht sich „liegend“ um die Sonne? | Uranus | Neptun | Saturn | Mars | Seine Achse ist um fast 98 Grad gekippt.
 Wie viele Chromosomen hat eine normale menschliche Körperzelle? | 46 | 23 | 48 | 64 | 23 Paare. Schimpansen haben 48.
 Wie heißt der direkte Übergang von fest zu gasförmig? | Sublimation | Kondensation | Diffusion | Kristallisation | Trockeneis macht genau das.
 Nach wem ist Bluetooth benannt? | Einem Wikingerkönig | Einem Hai | Einem Zahnarzt | Einem Programmierer | König Harald Blauzahn einte Dänemark, Bluetooth verbindet Geräte.
 Womit gibt man die Schärfe von Chilis an? | Scoville | Mohs | Beaufort | Richter | Eine normale Jalapeño hat rund 2.500 bis 8.000 Scoville.
 Welcher ist der kleinste Knochen im menschlichen Körper? | Steigbügel | Amboss | Kniescheibe | Zehenglied | Er sitzt im Mittelohr und ist rund 3 Millimeter lang.
-Auf welcher OSI-Schicht arbeitet ein klassischer Router? | Schicht 3 | Schicht 1 | Schicht 2 | Schicht 7 | Die Vermittlungsschicht. Ein Switch arbeitet auf Schicht 2.
 Welches Protein transportiert den Sauerstoff im Blut? | Hämoglobin | Insulin | Keratin | Kollagen | Es enthält Eisen und macht das Blut rot.
 Welche Wolke bringt Gewitter? | Cumulonimbus | Cirrus | Stratus | Altostratus | Sie kann bis in über 10 Kilometer Höhe wachsen.
 Wer knackte im Zweiten Weltkrieg maßgeblich den Enigma-Code? | Alan Turing | Konrad Zuse | John von Neumann | Charles Babbage | In Bletchley Park, aufbauend auf Vorarbeit aus Polen.
@@ -280,41 +328,37 @@ Welches Mineral hat auf der Mohs-Skala die Härte 1? | Talk | Gips | Kalzit | Qu
 In welchem Bereich schaut das James-Webb-Teleskop hauptsächlich? | Infrarot | Ultraviolett | Röntgen | Radiowellen | Darum muss es extrem kalt gehalten werden.
 Welches ist das häufigste Metall in der Erdkruste? | Aluminium | Eisen | Kupfer | Titan | Rund 8 Prozent, Eisen etwa 5 Prozent.
 Was misst ein Anemometer? | Windgeschwindigkeit | Luftfeuchtigkeit | Erdbebenstärke | Lichtstärke | Die drehenden Schalen auf Wetterstationen sind eines.
-In welchem Organ liegen die Langerhans-Inseln? | Bauchspeicheldrüse | Gehirn | Leber | Schilddrüse | Dort wird das Insulin gebildet.
-Welches Tier hat die größten Augen? | Kolosskalmar | Blauwal | Strauß | Giraffe | Rund 27 Zentimeter Durchmesser, größer als ein Fußball.
-Welcher Stern ist unserer Sonne am nächsten? | Proxima Centauri | Sirius | Beteigeuze | Polarstern | Gut 4,2 Lichtjahre weit weg.
+In welchem Organ liegen die Langerhans-Inseln? | Bauchspeicheldrüse | Nebennierenrinde | Schilddrüse | Leber | Dort wird das Insulin gebildet.
+Welches Tier hat die größten Augen? | Kolosskalmar | Blauwal | Koboldmaki | Vogel Strauß | Rund 27 Zentimeter Durchmesser, größer als ein Fußball.
+Welcher Stern ist unserer Sonne am nächsten? | Proxima Centauri | Epsilon Eridani | Beteigeuze | Polarstern | Gut 4,2 Lichtjahre weit weg.
 Wer baute 1941 den ersten funktionsfähigen programmgesteuerten Computer, die Z3? | Konrad Zuse | Alan Turing | Charles Babbage | Howard Aiken | In Berlin, aus rund 2.000 alten Relais.
 Welche Physikerin aus Wien war an der Entdeckung der Kernspaltung beteiligt, ging beim Nobelpreis aber leer aus? | Lise Meitner | Marie Curie | Marietta Blau | Emmy Noether | Element 109, Meitnerium, trägt ihren Namen.
 Wie heißt das Rätsel „So viele Sterne, aber wo sind dann alle Außerirdischen?“ | Fermi-Paradoxon | Zwillingsparadoxon | Olbers-Paradoxon | Russell-Paradoxon | Enrico Fermi soll es beim Mittagessen gefragt haben.
 Welches Teilchen wurde 2012 am CERN nachgewiesen? | Higgs-Boson | Neutrino | Graviton | Positron | Vorhergesagt hatte man es schon 1964.
 Wer entwickelte 2005 das Programm Git? | Linus Torvalds | Guido van Rossum | Richard Stallman | Bill Gates | Er brauchte es, um am Linux-Kernel weiterarbeiten zu können.
-Welchen Port benutzt DNS? | 53 | 67 | 110 | 143 | 67 ist DHCP, 110 POP3 und 143 IMAP.
 Wofür steht das Elementsymbol W? | Wolfram | Wismut | Wasserstoff | Vanadium | Es hat mit über 3.400 Grad den höchsten Schmelzpunkt aller Metalle.
 Welches von Menschen gebaute Objekt ist am weitesten von der Erde entfernt? | Voyager 1 | Pioneer 10 | New Horizons | Voyager 2 | Gestartet 1977 und noch immer unterwegs.
 Welches Tier hat das schwerste Gehirn? | Pottwal | Elefant | Blauwal | Orca | Rund 8 Kilo, unseres wiegt etwa 1,4.
 Worin breitet sich Schall am schnellsten aus? | In Stahl | In Luft | In Wasser | Im Vakuum | Rund 5.900 Meter pro Sekunde. Im Vakuum gibt es gar keinen Schall.
-In welcher Reihenfolge läuft der TCP-Handshake ab? | SYN, SYN-ACK, ACK | ACK, SYN, FIN | SYN, ACK, FIN | HELLO, OK, ACK | Erst danach werden Daten übertragen.
-Wie viele Bit sind ein Nibble? | 4 | 2 | 6 | 16 | Also genau eine Hexadezimalziffer.
 
 # NAT 20
-Wie viele Geräte passen in ein /26-Netz? | 62 | 64 | 30 | 126 | 64 Adressen minus Netz- und Broadcast-Adresse.
-Welche dieser IP-Adressen ist eine private? | 172.20.5.1 | 172.40.5.1 | 192.169.1.1 | 11.0.0.1 | Privat ist 172.16.0.0 bis 172.31.255.255.
-Wofür stehen die Buchstaben bei RSA? | Für drei Nachnamen | Random Secure Algorithm | Royal Security Agency | Rotating Secret Access | Rivest, Shamir und Adleman veröffentlichten es 1977.
-Wer entwickelte die Programmiersprache C? | Dennis Ritchie | Bjarne Stroustrup | James Gosling | Ken Thompson | Stroustrup machte daraus C++, Gosling erfand Java.
-Was sollte der Computerwurm Stuxnet zerstören? | Uranzentrifugen im Iran | Banken in Russland | Kraftwerke in China | Satelliten der NASA | Er ließ sie zu schnell drehen und meldete den Technikern, alles sei normal.
-Welche Laufzeit hat Quicksort im Durchschnitt? | O(n log n) | O(n) | O(n²) | O(log n) | Im schlechtesten Fall sind es aber O(n²).
-Welcher Mathematiker bewies in Wien, dass kein Mathe-System alles beweisen kann? | Kurt Gödel | Karl Popper | Ludwig Wittgenstein | John von Neumann | Er war ein enger Freund von Albert Einstein.
-Wofür steht das Elementsymbol Sb? | Antimon | Zinn | Strontium | Selen | Vom lateinischen „stibium“.
-Wie viele Arten von Quarks gibt es? | 6 | 3 | 4 | 8 | Up, Down, Charm, Strange, Top und Bottom.
-Welche Einheit hat das Plancksche Wirkungsquantum? | Joulesekunde | Newtonmeter | Watt pro Meter | Volt pro Sekunde | Seit 2019 ist darüber sogar das Kilogramm festgelegt.
-Woraus besteht die Atmosphäre des Saturnmonds Titan hauptsächlich? | Stickstoff | Methan | Kohlendioxid | Wasserstoff | Es regnet dort flüssiges Methan.
-Wie lange dauert ein Tag auf dem Jupiter? | Knapp 10 Stunden | Knapp 30 Stunden | Rund 4 Tage | Rund 58 Tage | Kein Planet dreht sich schneller.
-Welche Base ersetzt in der RNA das Thymin? | Uracil | Guanin | Cytosin | Adenin | Die Impfungen von BioNTech und Moderna nutzen eine veränderte Form davon.
-Welches Enzym verdoppelt beim Kopieren die DNA? | Polymerase | Amylase | Lipase | Lactase | PCR-Tests nutzen genau dieses Enzym.
-Wie heißt das Gesetz, nach dem sich die Zahl der Transistoren etwa alle zwei Jahre verdoppelt? | Mooresches Gesetz | Murphys Gesetz | Ohmsches Gesetz | Gesetz von Metcalfe | Gordon Moore war einer der Gründer von Intel.
-Welche Zahl ist hexadezimal 2F? | 47 | 31 | 45 | 215 | 2 mal 16 plus 15.
-Wie heißt die größte Entfernung eines Planeten von der Sonne? | Aphel | Perihel | Zenit | Apogäum | Die Erde ist Anfang Juli im Aphel, also mitten im Sommer.
-Welche Farbe hat die heißeste Art von Sternen? | Blau | Rot | Gelb | Weiß | Rote Sterne sind die kühlsten.
+Welches Element hat den tiefsten Siedepunkt? | Helium | Wasserstoff | Neon | Stickstoff | Argon | Fluor | Minus 269 Grad, nur vier Grad über dem absoluten Nullpunkt.
+Welches Metall leitet Strom am besten? | Silber | Kupfer | Gold | Aluminium | Platin | Eisen | Kupfer ist fast so gut und viel billiger.
+Wie heißt der längste Muskel im menschlichen Körper? | Schneidermuskel | Trapezmuskel | Bizeps | Zwillingswadenmuskel | Trizeps | Großer Gesäßmuskel | Er zieht sich quer über den Oberschenkel.
+Wofür stehen die Buchstaben bei RSA? | Für drei Nachnamen | Random Secure Algorithm | Royal Security Agency | Rotating Secret Access | Remote Secure Access | Reversible Shift Algorithm | Rivest, Shamir und Adleman veröffentlichten es 1977.
+Wer entwickelte die Programmiersprache C? | Dennis Ritchie | Bjarne Stroustrup | James Gosling | Ken Thompson | Brian Kernighan | Guido van Rossum | Stroustrup machte daraus C++, Gosling erfand Java.
+Was sollte der Computerwurm Stuxnet zerstören? | Uranzentrifugen im Iran | Banken in Russland | Kraftwerke in China | Satelliten der NASA | Wasserwerke in Israel | Ölplattformen in Norwegen | Er ließ sie zu schnell drehen und meldete den Technikern, alles sei normal.
+Welcher Mathematiker bewies in Wien, dass kein Mathe-System alles beweisen kann? | Kurt Gödel | Karl Popper | Ludwig Wittgenstein | John von Neumann | David Hilbert | Alan Turing | Er war ein enger Freund von Albert Einstein.
+Wofür steht das Elementsymbol Sb? | Antimon | Zinn | Strontium | Selen | Scandium | Samarium | Vom lateinischen „stibium“.
+Wie viele Arten von Quarks gibt es? | 6 | 3 | 4 | 8 | 5 | 12 | Up, Down, Charm, Strange, Top und Bottom.
+Welche Einheit hat das Plancksche Wirkungsquantum? | Joulesekunde | Newtonmeter | Watt pro Meter | Volt pro Sekunde | Kilogramm pro Mol | Kelvin | Seit 2019 ist darüber sogar das Kilogramm festgelegt.
+Woraus besteht die Atmosphäre des Saturnmonds Titan hauptsächlich? | Stickstoff | Methan | Kohlendioxid | Wasserstoff | Helium | Ammoniak | Es regnet dort flüssiges Methan.
+Wie lange dauert ein Tag auf dem Jupiter? | Knapp 10 Stunden | Knapp 30 Stunden | Rund 4 Tage | Rund 58 Tage | Knapp 24 Stunden | Rund 12 Tage | Kein Planet dreht sich schneller.
+Welche Base ersetzt in der RNA das Thymin? | Uracil | Guanin | Cytosin | Adenin | Xanthin | Inosin | Die Impfungen von BioNTech und Moderna nutzen eine veränderte Form davon.
+Welches Enzym verdoppelt beim Kopieren die DNA? | Polymerase | Amylase | Lipase | Lactase | Helikase | Pepsin | PCR-Tests nutzen genau dieses Enzym.
+Wie heißt das Gesetz, nach dem sich die Zahl der Transistoren etwa alle zwei Jahre verdoppelt? | Mooresches Gesetz | Murphys Gesetz | Ohmsches Gesetz | Gesetz von Metcalfe | Gesetz von Amdahl | Wirths Gesetz | Gordon Moore war einer der Gründer von Intel.
+Wie heißt die größte Entfernung eines Planeten von der Sonne? | Aphel | Perihel | Zenit | Apogäum | Nadir | Perigäum | Die Erde ist Anfang Juli im Aphel, also mitten im Sommer.
+Welche Farbe hat die heißeste Art von Sternen? | Blau | Rot | Gelb | Weiß | Orange | Violett | Rote Sterne sind die kühlsten.
 
 # UNT 1
 Wie heißt das grüne Monster, das im Sumpf wohnt und einen sprechenden Esel als Freund hat? | Shrek | Hulk | Grinch | Yoda | Der Name kommt vom Wort „Schreck“.
@@ -327,14 +371,14 @@ Wer ist der Vater von Luke Skywalker? | Darth Vader | Yoda | Han Solo | Obi-Wan 
 Auf welcher Plattform läuft „Stranger Things“? | Netflix | Disney+ | Sky | Apple TV+ | Die Serie spielt in Hawkins in den 1980ern.
 Wie heißt der kleine Löwe in „Der König der Löwen“? | Simba | Mufasa | Scar | Nala | „Simba“ heißt auf Suaheli einfach „Löwe“.
 Bei wie vielen Zwergen wohnt Schneewittchen? | 7 | 5 | 6 | 12 | Bei Disney ist Seppl der einzige ohne Bart.
-Wer spielte in „Titanic“ den Jack? | Leonardo DiCaprio | Brad Pitt | Tom Cruise | Matt Damon | An seiner Seite: Kate Winslet als Rose.
+Wer spielte in „Titanic“ den Jack? | Leonardo DiCaprio | Matthew McConaughey | Brad Pitt | Joaquin Phoenix | An seiner Seite: Kate Winslet als Rose.
 Aus welchem Land kommt „Squid Game“? | Südkorea | Japan | China | Thailand | Die Kinderspiele darin gibt es dort wirklich.
 In welcher Serie wohnt Sheldon Cooper mit Leonard zusammen? | The Big Bang Theory | How I Met Your Mother | Two and a Half Men | Scrubs | Sheldons Platz auf dem Sofa ist heilig.
 Welche Farbe haben die Schlümpfe? | Blau | Grün | Gelb | Rot | Erfunden hat sie der Belgier Peyo.
-Welcher Hund ermittelte im Wiener Fernsehen mit der Polizei? | Kommissar Rex | Lassie | Beethoven | Hachiko | Und sein Lieblingsessen waren Wurstsemmeln.
+Welcher Hund ermittelte im Wiener Fernsehen mit der Polizei? | Kommissar Rex | Inspektor Columbo | Hachiko | Polizeihund Bello | Und sein Lieblingsessen waren Wurstsemmeln.
 Wie heißt der gelbe Schwamm mit der eckigen Hose? | SpongeBob | Patrick | Thaddäus | Mr. Krabs | Er arbeitet als Koch in der Krossen Krabbe.
 Welche kleinen gelben Wesen arbeiten für Gru? | Minions | Schlümpfe | Ewoks | Gremlins | Ihr Lieblingsessen sind Bananen.
-Welches Spielzeug ist der beste Freund von Cowboy Woody? | Buzz Lightyear | Mr. Potato | Rex | Slinky | „Bis zur Unendlichkeit und noch viel weiter!“
+Welches Spielzeug ist der beste Freund von Cowboy Woody? | Buzz Lightyear | Mr. Potato Head | Slinky Dog | Lotso der Bär | „Bis zur Unendlichkeit und noch viel weiter!“
 Welche Waffe benutzen Jedi-Ritter? | Lichtschwert | Bogen | Laserpistole | Zauberstab | Auf Englisch heißt es „lightsaber“.
 
 # UNT 3
@@ -351,7 +395,7 @@ Welches Haus hat in „Game of Thrones“ den Schattenwolf im Wappen? | Stark | 
 Wie heißt der Drogenboss mit den Hühner-Restaurants in „Breaking Bad“? | Gustavo Fring | Saul Goodman | Hank Schrader | Tuco Salamanca | Seine Kette heißt Los Pollos Hermanos.
 In welcher Stadt spielt „Peaky Blinders“? | Birmingham | London | Liverpool | Dublin | Die Bande gab es um 1900 wirklich.
 Wie heißt der Ort, in dem „Stranger Things“ spielt? | Hawkins | Riverdale | Derry | Sunnydale | In Derry treibt der Clown aus „Es“ sein Unwesen.
-Welcher Superheld hat ein Schild aus Vibranium? | Captain America | Thor | Hawkeye | Ant-Man | Thor hat seinen Hammer Mjölnir.
+Welcher Superheld hat ein Schild aus Vibranium? | Captain America | Doctor Strange | Black Widow | Thor | Thor hat seinen Hammer Mjölnir.
 Wer spielt Jack Sparrow in „Fluch der Karibik“? | Johnny Depp | Orlando Bloom | Brad Pitt | Keanu Reeves | Vorbild für die Rolle war Gitarrist Keith Richards.
 Wie heißt die Firma in der Serie „The Office“ (US)? | Dunder Mifflin | Initech | Sterling Cooper | Wernham Hogg | Sie verkauft Papier in Scranton.
 Wer spielte in „Joker“ von 2019 die Hauptrolle? | Joaquin Phoenix | Heath Ledger | Jared Leto | Jack Nicholson | Er bekam dafür den Oscar, genau wie Ledger vor ihm.
@@ -365,11 +409,11 @@ Zu welchem Film ist die Musik NICHT von Hans Zimmer? | Titanic | Interstellar | 
 Welcher Film war 1995 der erste komplett am Computer animierte Kinofilm? | Toy Story | Shrek | Antz | Das große Krabbeln | Der erste große Film von Pixar.
 Welches Video knackte als erstes eine Milliarde YouTube-Aufrufe? | Gangnam Style | Baby | Despacito | See You Again | Im Dezember 2012.
 Welches fiktive Metall kommt aus Wakanda? | Vibranium | Adamantium | Mithril | Kryptonit | Captain Americas Schild besteht daraus.
-Welcher Film holte 11 Oscars, genau wie „Ben Hur“ und „Titanic“? | Die Rückkehr des Königs | Avatar | Gladiator | Der Pate | Und zwar bei 11 Nominierungen, also alle.
+Welcher Film holte 11 Oscars, genau wie „Ben Hur“ und „Titanic“? | Die Rückkehr des Königs | Das Schweigen der Lämmer | Avatar | Schindlers Liste | Und zwar bei 11 Nominierungen, also alle.
 Welches Instrument spielt die Titelmusik von „Der dritte Mann“? | Zither | Akkordeon | Geige | Hackbrett | Anton Karas wurde beim Heurigen entdeckt.
 Von welchem Regisseur sind „Psycho“ und „Die Vögel“? | Alfred Hitchcock | Stanley Kubrick | Orson Welles | Roman Polański | Er tauchte in fast allen seiner Filme kurz selbst auf.
 Welcher Film handelt von einem Dieb, der in Träume einsteigt? | Inception | Interstellar | Tenet | Shutter Island | Am Ende dreht sich der Kreisel, und keiner weiß, ob er umfällt.
-Welche Regel gilt im „Fight Club“ als erste? | Nicht darüber reden | Keine Waffen | Nur zu zweit | Ohne Schuhe | Und die zweite Regel ist genau dieselbe.
+Welche Regel gilt im „Fight Club“ als erste? | Nicht darüber reden | Keine Waffen mitbringen | Niemals aufgeben | Nur bei Vollmond | Und die zweite Regel ist genau dieselbe.
 Wer führte bei „Oppenheimer“ Regie? | Christopher Nolan | Denis Villeneuve | Ridley Scott | David Fincher | Der Film bekam 2024 sieben Oscars.
 Wie heißt der Planet in „Dune“, auf dem es das Spice gibt? | Arrakis | Tatooine | Pandora | Caladan | Tatooine ist aus „Star Wars“, Pandora aus „Avatar“.
 Wie heißt der FBI-Neuling in „Das Schweigen der Lämmer“? | Clarice Starling | Dana Scully | Ellen Ripley | Sarah Connor | Gespielt von Jodie Foster.
@@ -385,7 +429,7 @@ Wie heißt das erste YouTube-Video? | Me at the zoo | Hello World | Charlie bit 
 Wer spielte James Bond in den meisten offiziellen Filmen? | Roger Moore | Sean Connery | Daniel Craig | Pierce Brosnan | Sieben Filme. Connerys siebter zählt nicht zur offiziellen Reihe.
 Welcher in Wien geborene Regisseur drehte 1927 „Metropolis“? | Fritz Lang | Billy Wilder | Michael Haneke | Friedrich Wilhelm Murnau | Der Film war damals der teuerste deutsche Film.
 Was ist der „Wilhelmsschrei“? | Ein Toneffekt in Hunderten Filmen | Ein Lied von Falco | Ein Bild von Munch | Eine Szene bei Shakespeare | Seit 1951, zu hören etwa in „Star Wars“ und „Indiana Jones“.
-Wer spielte 1961 den „Herrn Karl“? | Helmut Qualtinger | Hans Moser | Fritz Muliar | Karl Farkas | Der Monolog löste einen Skandal aus.
+Wer spielte 1961 den „Herrn Karl“? | Helmut Qualtinger | Fritz Muliar | Heinz Conrads | Maxi Böhm | Der Monolog löste einen Skandal aus.
 Welcher österreichische Regisseur drehte „Das weiße Band“ und „Liebe“? | Michael Haneke | Ulrich Seidl | Stefan Ruzowitzky | Wolfgang Murnberger | „Liebe“ bekam 2013 den Oscar als bester fremdsprachiger Film.
 Wie heißt der Bordcomputer in „2001: Odyssee im Weltraum“? | HAL 9000 | Skynet | Mother | WOPR | Verschiebt man jeden Buchstaben um eins, wird aus HAL genau IBM.
 Welcher österreichische Film gewann 2008 den Oscar? | Die Fälscher | Revanche | Komm, süßer Tod | Hundstage | Regie: Stefan Ruzowitzky.
@@ -398,25 +442,25 @@ Wer führte bei „Alien“ und „Blade Runner“ Regie? | Ridley Scott | James
 Welcher Österreicher spielte 1981 die Hauptrolle in „Mephisto“? | Klaus Maria Brandauer | Oskar Werner | Maximilian Schell | Curd Jürgens | Der Film gewann den Oscar für Ungarn.
 Wie heißt die Hauptfigur in „Taxi Driver“? | Travis Bickle | Jake LaMotta | Tony Montana | Henry Hill | Gespielt von Robert De Niro, der dafür wirklich Taxi fuhr.
 Welcher Schauspieler spielte den „Paten“ Vito Corleone im ersten Teil? | Marlon Brando | Al Pacino | Robert De Niro | James Caan | De Niro spielte ihn im zweiten Teil als jungen Mann.
-Von welchem Studio ist „Chihiros Reise ins Zauberland“? | Studio Ghibli | Toei | Madhouse | Pixar | Gegründet hat es unter anderem Hayao Miyazaki.
+Von welchem Studio ist „Chihiros Reise ins Zauberland“? | Studio Ghibli | Toei Animation | DreamWorks | Madhouse | Gegründet hat es unter anderem Hayao Miyazaki.
 Welche Zahlenreihe spielt in „Lost“ eine wichtige Rolle? | 4 8 15 16 23 42 | 1 1 2 3 5 8 | 3 7 13 21 34 | 6 12 18 24 30 36 | Hurley gewann damit im Lotto, danach verfolgte ihn das Pech.
 
 # UNT 20
-Wie heißt das Raumschiff im Film „Alien“? | Nostromo | Serenity | Event Horizon | Discovery One | Benannt nach einem Roman von Joseph Conrad.
-Welcher Film gilt als erster abendfüllender Tonfilm? | The Jazz Singer | Metropolis | King Kong | Goldrausch | Er kam 1927 in die Kinos.
-Wer hat die meisten Oscars gewonnen? | Walt Disney | John Williams | Steven Spielberg | Alfred Hitchcock | 22 Stück. Hitchcock gewann nie einen als Regisseur.
-Wer spielte in „Terminator 2“ den T-1000? | Robert Patrick | Michael Biehn | Edward Furlong | Lance Henriksen | Für die Rolle übte er zu laufen, ohne sichtbar zu atmen.
-In welcher Stadt spielt die Serie „The Wire“? | Baltimore | Chicago | Detroit | Philadelphia | Der Erfinder war dort Polizeireporter.
-Welcher Western ist ein Remake von „Die sieben Samurai“? | Die glorreichen Sieben | Zwölf Uhr mittags | Rio Bravo | Für eine Handvoll Dollar | Auch „Für eine Handvoll Dollar“ ist ein Samurai-Remake, aber von „Yojimbo“.
-Wessen Tod steht im Mittelpunkt von „Twin Peaks“? | Laura Palmer | Audrey Horne | Dana Scully | Norma Jennings | Agent Cooper ermittelt, am liebsten mit Kirschkuchen und Kaffee.
-Wie heißt der Regisseur von „Nosferatu“ aus dem Jahr 1922? | Friedrich Wilhelm Murnau | Fritz Lang | Robert Wiene | Ernst Lubitsch | Der Film kopierte „Dracula“ ohne Erlaubnis und sollte vernichtet werden.
-Welcher Film gewann 1929 bei der ersten Oscar-Verleihung als bester Film? | Wings | Metropolis | Sunrise | Der Jazzsänger | Die ganze Verleihung dauerte nur rund 15 Minuten.
-Wie hieß Tony Sopranos Psychiaterin in „Die Sopranos“? | Jennifer Melfi | Carmela | Meadow | Janice | Wegen Panikattacken geht der Mafiaboss in Therapie.
-Wie heißt der Schlitten in „Citizen Kane“? | Rosebud | Snowball | Xanadu | Bluebell | Xanadu ist das riesige Schloss von Kane.
-Welcher Wiener drehte „Manche mögen’s heiß“ und „Das Appartement“? | Billy Wilder | Fred Zinnemann | Otto Preminger | Fritz Lang | Geboren in Galizien, war er in Wien zuerst Reporter.
-Wie lautet die Nummer des Hotelzimmers, das man in „Shining“ nicht betreten soll? | 237 | 101 | 1408 | 6 | Im Buch von Stephen King ist es Zimmer 217.
-Welcher Regisseur drehte „Stalker“ und „Solaris“? | Andrei Tarkowski | Sergei Eisenstein | Akira Kurosawa | Ingmar Bergman | „Stalker“ entstand rund um verlassene Kraftwerke in Estland.
-Wie heißt das Computersystem, das in „WarGames“ fast den Dritten Weltkrieg auslöst? | WOPR | HAL 9000 | Skynet | MU-TH-UR | Danach interessierte sich sogar Präsident Reagan für Computersicherheit.
+Wie heißt das Raumschiff im Film „Alien“? | Nostromo | Serenity | Event Horizon | Discovery One | Sulaco | Prometheus | Benannt nach einem Roman von Joseph Conrad.
+Welcher Film gilt als erster abendfüllender Tonfilm? | The Jazz Singer | Goldrausch | Lichter der Großstadt | Metropolis | Steamboat Willie | Der blaue Engel | Er kam 1927 in die Kinos.
+Wer hat die meisten Oscars gewonnen? | Walt Disney | John Williams | Steven Spielberg | Alfred Hitchcock | Katharine Hepburn | Edith Head | 22 Stück. Hitchcock gewann nie einen als Regisseur.
+Wer spielte in „Terminator 2“ den T-1000? | Robert Patrick | Michael Biehn | Edward Furlong | Lance Henriksen | Bill Paxton | Joe Morton | Für die Rolle übte er zu laufen, ohne sichtbar zu atmen.
+In welcher Stadt spielt die Serie „The Wire“? | Baltimore | Chicago | Detroit | Philadelphia | Boston | New Orleans | Der Erfinder war dort Polizeireporter.
+Welcher Western ist ein Remake von „Die sieben Samurai“? | Die glorreichen Sieben | Zwölf Uhr mittags | Rio Bravo | Für eine Handvoll Dollar | Spiel mir das Lied vom Tod | Der Mann, der Liberty Valance erschoss | Auch „Für eine Handvoll Dollar“ ist ein Samurai-Remake, aber von „Yojimbo“.
+Wessen Tod steht im Mittelpunkt von „Twin Peaks“? | Laura Palmer | Audrey Horne | Dana Scully | Norma Jennings | Donna Hayward | Shelly Johnson | Agent Cooper ermittelt, am liebsten mit Kirschkuchen und Kaffee.
+Wie heißt der Regisseur von „Nosferatu“ aus dem Jahr 1922? | Friedrich Wilhelm Murnau | Georg Wilhelm Pabst | Josef von Sternberg | Fritz Lang | Paul Wegener | Ernst Lubitsch | Der Film kopierte „Dracula“ ohne Erlaubnis und sollte vernichtet werden.
+Welcher Film gewann 1929 bei der ersten Oscar-Verleihung als bester Film? | Wings | Metropolis | Sunrise | Der Jazzsänger | Der General | Im siebenten Himmel | Die ganze Verleihung dauerte nur rund 15 Minuten.
+Wie hieß Tony Sopranos Psychiaterin in „Die Sopranos“? | Jennifer Melfi | Carmela DeAngelis | Adriana La Cerva | Janice | Livia Soprano | Rosalie Aprile | Wegen Panikattacken geht der Mafiaboss in Therapie.
+Wie heißt der Schlitten in „Citizen Kane“? | Rosebud | Snowball | Xanadu | Bluebell | Silver Bell | Snowflake | Xanadu ist das riesige Schloss von Kane.
+Welcher Wiener drehte „Manche mögen’s heiß“ und „Das Appartement“? | Billy Wilder | Fred Zinnemann | Otto Preminger | Fritz Lang | Erich von Stroheim | Michael Curtiz | Geboren in Galizien, war er in Wien zuerst Reporter.
+Wie lautet die Nummer des Hotelzimmers, das man in „Shining“ nicht betreten soll? | 237 | 101 | 1408 | 6 | 217 | 313 | Im Buch von Stephen King ist es Zimmer 217.
+Welcher Regisseur drehte „Stalker“ und „Solaris“? | Andrei Tarkowski | Sergei Eisenstein | Akira Kurosawa | Ingmar Bergman | Sergei Bondartschuk | Andrzej Wajda | „Stalker“ entstand rund um verlassene Kraftwerke in Estland.
+Wie heißt das Computersystem, das in „WarGames“ fast den Dritten Weltkrieg auslöst? | WOPR | HAL 9000 | Skynet | MU-TH-UR | VIKI | Deep Thought | Danach interessierte sich sogar Präsident Reagan für Computersicherheit.
 
 # SPO 1
 In welchem Spiel springt man aus dem „Battle Bus“? | Fortnite | Minecraft | Roblox | Among Us | 100 Leute springen, einer oder ein Team bleibt übrig.
@@ -443,7 +487,7 @@ Wer wurde 2022 Fußball-Weltmeister? | Argentinien | Frankreich | Kroatien | Mar
 Wie lang ist ein Marathon? | 42,195 km | 40 km | 41,5 km | 45 km | Die krumme Zahl kommt von den Spielen 1908 in London.
 Wie oft wurde Niki Lauda Formel-1-Weltmeister? | 3-mal | 1-mal | 2-mal | 5-mal | 1975, 1977 und 1984.
 Mit welcher Startnummer fuhr Valentino Rossi? | 46 | 93 | 27 | 99 | Die 93 gehört Marc Márquez.
-In welcher Stadt ist KTM daheim? | Mattighofen | Steyr | Graz | Wels | KTM steht für Kronreif, Trunkenpolz und Mattighofen.
+In welcher Stadt ist KTM daheim? | Mattighofen | Schwanenstadt | Steyr | Vöcklabruck | KTM steht für Kronreif, Trunkenpolz und Mattighofen.
 Wer hat Minecraft erfunden? | Markus Persson | Gabe Newell | Shigeru Miyamoto | John Carmack | Besser bekannt als „Notch“.
 Wie heißt der Held in „The Legend of Zelda“? | Link | Zelda | Ganon | Epona | Zelda ist die Prinzessin.
 In welcher Stadt spielt „GTA V“? | Los Santos | Vice City | Liberty City | San Fierro | Vorbild ist Los Angeles.
@@ -481,7 +525,7 @@ Welches Spiel von Atari wurde 1972 zum ersten großen Automaten-Hit? | Pong | Sp
 
 # SPO 10
 Welche zwei Teams spielten 1872 das erste offizielle Fußball-Länderspiel? | Schottland und England | Österreich und Ungarn | Frankreich und Belgien | Uruguay und Argentinien | Es endete 0:0.
-Wo gewann Toni Sailer 1956 alle drei Ski-Goldmedaillen? | Cortina d’Ampezzo | St. Moritz | Oslo | Squaw Valley | Damit war er der Star der Spiele.
+Wo gewann Toni Sailer 1956 alle drei Ski-Goldmedaillen? | Cortina d’Ampezzo | Garmisch-Partenkirchen | St. Moritz | Squaw Valley | Damit war er der Star der Spiele.
 Wer war 1950 der erste Formel-1-Weltmeister? | Giuseppe Farina | Juan Manuel Fangio | Alberto Ascari | Stirling Moss | Fangio gewann die Titel danach gleich fünfmal.
 Welches missratene Spiel vergrub Atari 1983 in der Wüste? | E.T. | Pong | Centipede | Pitfall | 2014 hat man die Module wirklich ausgegraben.
 Wie beginnt der berühmte Konami-Code? | Oben, oben, unten, unten | Links, rechts, links, rechts | A, B, A, B | Start, Start, Select | Danach: links, rechts, links, rechts, B, A.
@@ -505,30 +549,30 @@ Was ist die berühmte Tetris-Melodie ursprünglich? | Russisches Volkslied | Pol
 Wie viele Punkte hat ein perfektes Spiel beim Bowling? | 300 | 147 | 200 | 500 | Dafür braucht man zwölf Strikes hintereinander.
 
 # SPO 20
-Wo fanden 1924 die ersten Olympischen Winterspiele statt? | Chamonix | St. Moritz | Lake Placid | Oslo | St. Moritz war vier Jahre später dran.
-Wer gewann 1953 die erste Vierschanzentournee? | Sepp Bradl | Toni Innauer | Helmut Recknagel | Ernst Vettori | Er war auch der erste Mensch, der über 100 Meter weit sprang.
-Für welches Team fuhr Jochen Rindt, als er 1970 Weltmeister wurde? | Lotus | Ferrari | Brabham | McLaren | Er verunglückte im Training in Monza.
-Wo holte Brad Binder 2020 den ersten MotoGP-Sieg für KTM? | Brünn | Spielberg | Assen | Mugello | In seinem erst dritten Rennen in der Klasse.
-Welcher Österreicher bekam 1978 den Goldenen Schuh als bester Torschütze Europas? | Hans Krankl | Toni Polster | Herbert Prohaska | Bruno Pezzey | 41 Tore für Rapid in einer Saison.
-Wie endete bei der WM 1954 die „Hitzeschlacht“ Österreich gegen Schweiz? | 7:5 | 3:2 | 6:4 | 4:4 | Nach 0:3-Rückstand. Bis heute das torreichste WM-Spiel.
-Wer war der erste offizielle Schachweltmeister? | Wilhelm Steinitz | Emanuel Lasker | Paul Morphy | José Raúl Capablanca | Er wurde in Prag geboren und studierte in Wien.
-Welche war die erste Spielkonsole für daheim? | Magnavox Odyssey | Atari 2600 | ColecoVision | Fairchild Channel F | Von 1972. Man klebte bunte Folien auf den Fernseher.
-In wie vielen Zügen ist jeder Zauberwürfel höchstens lösbar? | 20 | 15 | 26 | 43 | 2010 mit viel Rechenleistung von Google bewiesen.
-Woher hat die Elo-Zahl beim Schach ihren Namen? | Von einem Physiker | Von einer Stadt | Aus dem Griechischen | Von einer Abkürzung | Arpad Elo war Physikprofessor in den USA.
-Welche Zeitung gründete 1903 die Tour de France? | L’Auto | Le Monde | Le Figaro | France Soir | Sie war auf gelbem Papier gedruckt, daher das Gelbe Trikot.
-Seit welchem Jahr heißt die Königsklasse im Motorradsport MotoGP? | 2002 | 1995 | 1998 | 2006 | Davor fuhr man mit 500-Kubik-Zweitaktern.
-In welchem Spiel versteckte ein Programmierer 1980 seinen Namen als Easter Egg? | Adventure | Pitfall | Zork | Frogger | Atari wollte die Namen der Entwickler damals geheim halten.
-Gegen welches Land verlor Österreich 1990 in Landskrona blamabel mit 0:1? | Färöer | San Marino | Malta | Luxemburg | Der Tormann der Färinger trug eine weiße Pudelmütze.
-Was gewann Hermann Maier 1998 in Nagano nach seinem Horrorsturz? | Super-G und Riesentorlauf | Abfahrt und Slalom | Kombination und Slalom | Abfahrt und Super-G | Drei Tage nach dem Sturz in der Abfahrt.
-Mit welcher Weite hält Mike Powell seit 1991 den Weitsprung-Weltrekord? | 8,95 m | 8,79 m | 9,05 m | 9,12 m | Damit übertraf er Bob Beamon um fünf Zentimeter.
-Wie heißt der Erfinder von „Pokémon“? | Satoshi Tajiri | Shigeru Miyamoto | Hideo Kojima | Masahiro Sakurai | Als Kind sammelte er Insekten.
+Wo fanden 1924 die ersten Olympischen Winterspiele statt? | Chamonix | St. Moritz | Lake Placid | Oslo | Cortina d’Ampezzo | Garmisch-Partenkirchen | St. Moritz war vier Jahre später dran.
+Wer gewann 1953 die erste Vierschanzentournee? | Sepp Bradl | Toni Innauer | Helmut Recknagel | Ernst Vettori | Hubert Neuper | Andreas Goldberger | Er war auch der erste Mensch, der über 100 Meter weit sprang.
+Für welches Team fuhr Jochen Rindt, als er 1970 Weltmeister wurde? | Lotus | Ferrari | Brabham | McLaren | BRM | Tyrrell | Er verunglückte im Training in Monza.
+Wo holte Brad Binder 2020 den ersten MotoGP-Sieg für KTM? | Brünn | Spielberg | Assen | Mugello | Jerez | Misano | In seinem erst dritten Rennen in der Klasse.
+Welcher Österreicher bekam 1978 den Goldenen Schuh als bester Torschütze Europas? | Hans Krankl | Toni Polster | Herbert Prohaska | Bruno Pezzey | Walter Schachner | Kurt Jara | 41 Tore für Rapid in einer Saison.
+Wie endete bei der WM 1954 die „Hitzeschlacht“ Österreich gegen Schweiz? | 7:5 | 3:2 | 6:4 | 4:4 | 5:4 | 8:3 | Nach 0:3-Rückstand. Bis heute das torreichste WM-Spiel.
+Wer war der erste offizielle Schachweltmeister? | Wilhelm Steinitz | Emanuel Lasker | Paul Morphy | José Raúl Capablanca | Alexander Aljechin | Adolf Anderssen | Er wurde in Prag geboren und studierte in Wien.
+Welche war die erste Spielkonsole für daheim? | Magnavox Odyssey | Atari 2600 | ColecoVision | Fairchild Channel F | Intellivision | Sega SG-1000 | Von 1972. Man klebte bunte Folien auf den Fernseher.
+In wie vielen Zügen ist jeder Zauberwürfel höchstens lösbar? | 20 | 15 | 26 | 43 | 12 | 32 | 2010 mit viel Rechenleistung von Google bewiesen.
+Woher hat die Elo-Zahl beim Schach ihren Namen? | Von einem Physiker | Von einer Stadt | Aus dem Griechischen | Von einer Abkürzung | Vom ersten Weltmeister | Von einer Zeitschrift | Arpad Elo war Physikprofessor in den USA.
+Welche Zeitung gründete 1903 die Tour de France? | L’Auto | Le Monde | Le Figaro | France Soir | L’Équipe | Le Vélo | Sie war auf gelbem Papier gedruckt, daher das Gelbe Trikot.
+Seit welchem Jahr heißt die Königsklasse im Motorradsport MotoGP? | 2002 | 1995 | 1998 | 2006 | 2000 | 2004 | Davor fuhr man mit 500-Kubik-Zweitaktern.
+In welchem Spiel versteckte ein Programmierer 1980 seinen Namen als Easter Egg? | Adventure | Pitfall | Zork | Frogger | Asteroids | Defender | Atari wollte die Namen der Entwickler damals geheim halten.
+Gegen welches Land verlor Österreich 1990 in Landskrona blamabel mit 0:1? | Färöer | San Marino | Malta | Luxemburg | Liechtenstein | Andorra | Der Tormann der Färinger trug eine weiße Pudelmütze.
+Was gewann Hermann Maier 1998 in Nagano nach seinem Horrorsturz? | Super-G und Riesentorlauf | Abfahrt und Slalom | Kombination und Slalom | Abfahrt und Super-G | Abfahrt und Riesentorlauf | Super-G und Slalom | Drei Tage nach dem Sturz in der Abfahrt.
+Mit welcher Weite hält Mike Powell seit 1991 den Weitsprung-Weltrekord? | 8,95 m | 8,79 m | 9,05 m | 9,12 m | 8,86 m | 8,99 m | Damit übertraf er Bob Beamon um fünf Zentimeter.
+Wie heißt der Erfinder von „Pokémon“? | Satoshi Tajiri | Shigeru Miyamoto | Hideo Kojima | Masahiro Sakurai | Gunpei Yokoi | Ken Sugimori | Als Kind sammelte er Insekten.
 
 # KUL 1
 Welches Instrument hat normalerweise 88 Tasten? | Klavier | Akkordeon | Blockflöte | Harfe | 52 weiße und 36 schwarze.
 Welche Band sang „Bohemian Rhapsody“? | Queen | The Beatles | ABBA | U2 | Fast sechs Minuten lang und trotzdem ein Riesenhit.
 Wer sang „Thriller“? | Michael Jackson | Prince | Elvis Presley | Stevie Wonder | Das meistverkaufte Album aller Zeiten.
 Welcher Maler schnitt sich ein Ohr ab? | Vincent van Gogh | Pablo Picasso | Claude Monet | Salvador Dalí | Zu Lebzeiten verkaufte er kaum ein Bild.
-In welcher Stadt wurde Mozart geboren? | Salzburg | Wien | Linz | Prag | 1756 in der Getreidegasse.
+In welcher Stadt wurde Mozart geboren? | Salzburg | Innsbruck | Wien | Augsburg | 1756 in der Getreidegasse.
 Mit welcher Marmelade ist die Sachertorte gefüllt? | Marille | Erdbeere | Powidl | Himbeere | Das Hotel Sacher und der Demel stritten jahrelang um das Original.
 Wer schrieb „Romeo und Julia“? | William Shakespeare | Johann Wolfgang von Goethe | Charles Dickens | Molière | Die Geschichte spielt in Verona.
 Was ist die Hauptzutat von Guacamole? | Avocado | Gurke | Erbsen | Limette | Das Wort kommt von den Azteken.
@@ -585,10 +629,10 @@ Welche österreichische Band landete 1985 den Welthit „Live Is Life“? | Opus
 Wer gehört NICHT zum „Club 27“? | Freddie Mercury | Jimi Hendrix | Amy Winehouse | Janis Joplin | Er wurde 45 Jahre alt.
 Wie heißt Eminem mit bürgerlichem Namen? | Marshall Mathers | Curtis Jackson | Calvin Broadus | Shawn Carter | Curtis Jackson ist 50 Cent, Shawn Carter ist Jay-Z.
 Wer malte das Antikriegsbild „Guernica“? | Pablo Picasso | Salvador Dalí | Joan Miró | Francisco de Goya | Es ist fast acht Meter breit und hängt in Madrid.
-Wer schrieb „Im Westen nichts Neues“? | Erich Maria Remarque | Ernst Jünger | Stefan Zweig | Thomas Mann | Die Verfilmung von 2022 holte vier Oscars.
+Wer schrieb „Im Westen nichts Neues“? | Erich Maria Remarque | Carl Zuckmayer | Friedrich Dürrenmatt | Ernst Jünger | Die Verfilmung von 2022 holte vier Oscars.
 Wer ist auf der österreichischen 2-Euro-Münze? | Bertha von Suttner | Maria Theresia | Marie von Ebner-Eschenbach | Gustav Klimt | Sie war 1905 die erste Frau mit dem Friedensnobelpreis.
 Von wem ist der Radetzkymarsch? | Johann Strauss Vater | Johann Strauss Sohn | Franz Schubert | Joseph Haydn | Der Donauwalzer ist vom Sohn.
-In welchem Ort wurde „Stille Nacht“ zum ersten Mal gesungen? | Oberndorf bei Salzburg | Hallein | St. Wolfgang | Mariazell | Am Heiligen Abend 1818, mit Gitarrenbegleitung.
+In welchem Ort wurde „Stille Nacht“ zum ersten Mal gesungen? | Oberndorf bei Salzburg | Hallein | St. Wolfgang im Salzkammergut | Mariapfarr | Am Heiligen Abend 1818, mit Gitarrenbegleitung.
 Zu welcher Kunstrichtung zählt Gustav Klimt? | Jugendstil | Kubismus | Barock | Impressionismus | Er war erster Präsident der Wiener Secession.
 Was mochte Friedensreich Hundertwasser gar nicht? | Gerade Linien | Bäume | Kräftige Farben | Fenster | Er nannte sie „gottlos“.
 Wer schrieb „1984“? | George Orwell | Aldous Huxley | Ray Bradbury | H. G. Wells | Von ihm kommt der Satz über den „Großen Bruder“.
@@ -600,17 +644,17 @@ Von welchem Wiener Gebäck soll das Croissant abstammen? | Kipferl | Semmel | Kr
 Aus welcher Sprache kommt das Wort „Algebra“? | Arabisch | Griechisch | Latein | Hebräisch | Genauso wie Algorithmus, Zucker und Kaffee.
 Wie viele Silben hat ein klassisches Haiku? | 17 | 10 | 14 | 21 | Aufgeteilt in 5, 7 und 5.
 Wie heißt das Zeichen „&“? | Et-Zeichen | Asterisk | Tilde | Raute | Es ist aus den Buchstaben von „et“ entstanden, Latein für „und“.
-Wer schrieb „Der kleine Prinz“? | Antoine de Saint-Exupéry | Jules Verne | Victor Hugo | Michael Ende | Er war auch Pilot und verschwand 1944 bei einem Flug.
+Wer schrieb „Der kleine Prinz“? | Antoine de Saint-Exupéry | Jean-Paul Sartre | Alexandre Dumas der Ältere | Jules Verne | Er war auch Pilot und verschwand 1944 bei einem Flug.
 Woraus wird Tahini gemacht? | Sesam | Mandeln | Kürbiskerne | Cashews | Ohne Tahini kein richtiger Hummus.
 In welcher Stadt wurde Franz Kafka geboren? | Prag | Wien | Brünn | Krakau | Gestorben ist er 1924 in Kierling bei Klosterneuburg.
 Wessen Fresken sieht man an der Decke der Sixtinischen Kapelle? | Michelangelo | Leonardo da Vinci | Raffael | Botticelli | Er hat vier Jahre daran gemalt, im Stehen am Gerüst.
 
 # KUL 10
 Welches Ereignis inspirierte „Smoke on the Water“? | Casinobrand in Montreux | Vulkanausbruch auf Island | Schiffsunglück bei London | Waldbrand in Kalifornien | Bei einem Zappa-Konzert 1971 schoss jemand eine Leuchtpistole ab.
-Welches Musikvideo lief 1981 als erstes auf MTV? | Video Killed the Radio Star | Billie Jean | Take On Me | Money for Nothing | Von den Buggles. Sehr passend.
+Welches Musikvideo lief 1981 als erstes auf MTV? | Video Killed the Radio Star | Girls Just Want to Have Fun | Take On Me | Money for Nothing | Von den Buggles. Sehr passend.
 Bei welcher Band spielte Keith Moon Schlagzeug? | The Who | The Rolling Stones | Led Zeppelin | The Kinks | Er war das Vorbild für „Tier“ aus der Muppet Show, sagt man.
 Wie heißt Lady Gaga wirklich? | Stefani Germanotta | Katheryn Hudson | Alecia Moore | Ashley Frangipane | Katheryn Hudson ist Katy Perry, Alecia Moore ist Pink.
-Welcher Blues-Gitarrist spielte auf David Bowies „Let’s Dance“? | Stevie Ray Vaughan | Eric Clapton | Mark Knopfler | Slash | Der Texaner war damals noch fast unbekannt.
+Welcher Blues-Gitarrist spielte auf David Bowies „Let’s Dance“? | Stevie Ray Vaughan | Eric Clapton | Mark Knopfler | John Lee Hooker | Der Texaner war damals noch fast unbekannt.
 Welche Band nahm „Livin’ on a Prayer“ auf? | Bon Jovi | Europe | Guns N’ Roses | Journey | Im Lied geht es um Tommy und Gina.
 Welche Künstlergruppe gründete Gustav Klimt 1897 mit? | Wiener Secession | Der Blaue Reiter | Die Brücke | Bauhaus | Ihr Spruch: „Der Zeit ihre Kunst, der Kunst ihre Freiheit.“
 Wer bekam 2004 den Literaturnobelpreis für Österreich? | Elfriede Jelinek | Peter Handke | Ingeborg Bachmann | Thomas Bernhard | Peter Handke folgte 2019.
@@ -642,30 +686,30 @@ Welches Stilmittel ist „beredtes Schweigen“? | Oxymoron | Hyperbel | Ellipse
 Aus welcher Milch macht man Roquefort? | Schafmilch | Kuhmilch | Ziegenmilch | Büffelmilch | Er muss in den Höhlen von Roquefort reifen.
 
 # KUL 20
-Wie hieß Freddie Mercury mit bürgerlichem Namen? | Farrokh Bulsara | Reginald Dwight | David Jones | Gordon Sumner | Dwight ist Elton John, Jones war David Bowie und Sumner ist Sting.
-Wer spielte beim Woodstock-Festival 1969 als Letzter? | Jimi Hendrix | Janis Joplin | The Who | Joe Cocker | Am Montagvormittag, die meisten waren schon heimgefahren.
-Unter welchem Namen begann Led Zeppelin? | The New Yardbirds | Smile | Warlock | The Quarrymen | Aus Smile wurde Queen, aus den Quarrymen die Beatles.
-Welche ist die meistverkaufte Single aller Zeiten? | White Christmas | Candle in the Wind | We Are the World | Last Christmas | Von Bing Crosby, geschätzt 50 Millionen Stück.
-Welches Rap-Lied war das erste auf Platz 1 der US-Charts? | Ice Ice Baby | Rapper’s Delight | Walk This Way | U Can’t Touch This | 1990, die Basslinie stammt von „Under Pressure“.
-Welche Band sang 1983 die englische Version von Falcos „Der Kommissar“? | After the Fire | Duran Duran | Ultravox | Depeche Mode | In den USA kam sie bis auf Platz 5.
-Wofür steht der Bandname STS? | Für drei Namen | Steirische Tanz-Sänger | Sommer, Tau, Sonne | Straße der Sieger | Steinbäcker, Timischl und Schiffkowitz.
-Wer schrieb und sang „I Am from Austria“? | Rainhard Fendrich | Wolfgang Ambros | Georg Danzer | Udo Jürgens | Viele nennen es die heimliche Bundeshymne.
-In welcher Tonart steht „Stairway to Heaven“ am Anfang? | a-Moll | C-Dur | e-Moll | d-Moll | Das Lied wird bis zum Schluss immer schneller.
-In welcher Stadt entstand 1916 der Dadaismus? | Zürich | Berlin | Paris | Wien | Im Cabaret Voltaire.
-Welche Dur-Tonart hat drei Kreuze? | A-Dur | D-Dur | E-Dur | G-Dur | Fis, Cis und Gis.
-Welches Intervall umfasst sieben Halbtöne? | Quint | Quart | Sext | Terz | Zum Beispiel von C nach G. Powerchords bestehen daraus.
-Welchen Beinamen hat Gustav Mahlers 8. Sinfonie? | Sinfonie der Tausend | Titan | Auferstehung | Die Unvollendete | Bei der Uraufführung wirkten über 1.000 Leute mit.
-Für wen schrieb Joseph Haydn die Melodie der heutigen deutschen Hymne? | Kaiser Franz | Friedrich der Große | Napoleon | Otto von Bismarck | „Gott erhalte Franz, den Kaiser“ war Österreichs Kaiserhymne.
-Welches Stilmittel ist „nicht unbekannt“? | Litotes | Euphemismus | Hyperbel | Ellipse | Man bejaht etwas, indem man das Gegenteil verneint.
-Welches Stilmittel ist „Die Kunst ist lang, und kurz ist unser Leben“? | Chiasmus | Parallelismus | Anapher | Klimax | Die Satzteile stehen über Kreuz, wie beim griechischen Buchstaben Chi.
-Was bedeutet „ephemer“? | Kurzlebig | Uralt | Geheim | Übertrieben | So wie eine Eintagsfliege, die auf Griechisch so heißt.
-Was bedeutet „Serendipität“? | Glücklicher Zufallsfund | Innere Ruhe | Übertriebener Stolz | Heimliche Liebe | Penicillin, Post-its und die Mikrowelle sind so entstanden.
-Welche Sprache steckt hinter der alten Schrift „Linear B“? | Griechisch | Latein | Ägyptisch | Etruskisch | Entziffert wurde sie 1952 vom Architekten Michael Ventris.
-Welche überraschende Zutat steckt in Worcestersauce? | Sardellen | Kakao | Ananas | Honig | Darum ist sie auch nicht vegetarisch.
-Wer schrieb den Roman „Radetzkymarsch“? | Joseph Roth | Stefan Zweig | Robert Musil | Franz Werfel | Er erzählt vom Untergang der Monarchie anhand der Familie Trotta.
-Welches Werk beendete Stefan Zweig kurz vor seinem Tod in Brasilien? | Schachnovelle | Ungeduld des Herzens | Amok | Sternstunden der Menschheit | Sie erschien erst danach im Jahr 1942.
-Wer baute die Karlskirche in Wien? | Johann Bernhard Fischer von Erlach | Otto Wagner | Theophil Hansen | Gottfried Semper | Hansen entwarf dafür das Parlament.
-In welcher Stadt steht Bruegels „Turmbau zu Babel“ von 1563 im Museum? | Wien | Brüssel | Amsterdam | Madrid | Das Kunsthistorische Museum hat die größte Bruegel-Sammlung der Welt.
-Wie nennt man die Technik, bei der bei Caravaggio Licht und Dunkel hart aufeinandertreffen? | Chiaroscuro | Sfumato | Impasto | Grisaille | Sfumato ist das Gegenteil, das Weiche bei der Mona Lisa.
-Welche Oper schrieb Beethoven als einzige? | Fidelio | Egmont | Der Freischütz | Idomeneo | Er überarbeitete sie jahrelang und schrieb vier Ouvertüren dafür.
+Wie hieß Freddie Mercury mit bürgerlichem Namen? | Farrokh Bulsara | Reginald Dwight | David Jones | Gordon Sumner | Harold Jenkins | Steven Georgiou | Dwight ist Elton John, Jones war David Bowie und Sumner ist Sting.
+Wer spielte beim Woodstock-Festival 1969 als Letzter? | Jimi Hendrix | Janis Joplin | The Who | Joe Cocker | Santana | Creedence Clearwater Revival | Am Montagvormittag, die meisten waren schon heimgefahren.
+Unter welchem Namen begann Led Zeppelin? | The New Yardbirds | Smile | Warlock | The Quarrymen | The High Numbers | Earth | Aus Smile wurde Queen, aus den Quarrymen die Beatles.
+Welche ist die meistverkaufte Single aller Zeiten? | White Christmas | Candle in the Wind | We Are the World | Last Christmas | Bohemian Rhapsody | Rock Around the Clock | Von Bing Crosby, geschätzt 50 Millionen Stück.
+Welches Rap-Lied war das erste auf Platz 1 der US-Charts? | Ice Ice Baby | Rapper’s Delight | Walk This Way | U Can’t Touch This | Fight the Power | Wild Thing | 1990, die Basslinie stammt von „Under Pressure“.
+Welche Band sang 1983 die englische Version von Falcos „Der Kommissar“? | After the Fire | Duran Duran | Ultravox | Depeche Mode | Spandau Ballet | Eurythmics | In den USA kam sie bis auf Platz 5.
+Wofür steht der Bandname STS? | Für drei Namen | Steirische Tanz-Sänger | Sommer, Tau, Sonne | Straße der Sieger | Für drei Dörfer | Stoahoat, Tuat, Siagt | Steinbäcker, Timischl und Schiffkowitz.
+Wer schrieb und sang „I Am from Austria“? | Rainhard Fendrich | Wolfgang Ambros | Georg Danzer | Udo Jürgens | Peter Cornelius | Wilfried | Viele nennen es die heimliche Bundeshymne.
+In welcher Tonart steht „Stairway to Heaven“ am Anfang? | a-Moll | C-Dur | e-Moll | d-Moll | g-Moll | D-Dur | Das Lied wird bis zum Schluss immer schneller.
+In welcher Stadt entstand 1916 der Dadaismus? | Zürich | Berlin | Paris | Wien | New York | München | Im Cabaret Voltaire.
+Welche Dur-Tonart hat drei Kreuze? | A-Dur | D-Dur | E-Dur | G-Dur | H-Dur | F-Dur | Fis, Cis und Gis.
+Welches Intervall umfasst sieben Halbtöne? | Quint | Quart | Sext | Terz | Septim | Tritonus | Zum Beispiel von C nach G. Powerchords bestehen daraus.
+Welchen Beinamen hat Gustav Mahlers 8. Sinfonie? | Sinfonie der Tausend | Titan | Auferstehung | Die Unvollendete | Pastorale | Tragische | Bei der Uraufführung wirkten über 1.000 Leute mit.
+Für wen schrieb Joseph Haydn die Melodie der heutigen deutschen Hymne? | Kaiser Franz | Friedrich der Große | Napoleon | Otto von Bismarck | Maria Theresia | Fürst Esterházy | „Gott erhalte Franz, den Kaiser“ war Österreichs Kaiserhymne.
+Welches Stilmittel ist „nicht unbekannt“? | Litotes | Euphemismus | Hyperbel | Ellipse | Oxymoron | Paradoxon | Man bejaht etwas, indem man das Gegenteil verneint.
+Welches Stilmittel ist „Die Kunst ist lang, und kurz ist unser Leben“? | Chiasmus | Parallelismus | Anapher | Klimax | Alliteration | Ellipse | Die Satzteile stehen über Kreuz, wie beim griechischen Buchstaben Chi.
+Was bedeutet „ephemer“? | Kurzlebig | Uralt | Geheim | Übertrieben | Durchsichtig | Giftig | So wie eine Eintagsfliege, die auf Griechisch so heißt.
+Was bedeutet „Serendipität“? | Glücklicher Zufallsfund | Innere Ruhe | Übertriebener Stolz | Heimliche Liebe | Gute Menschenkenntnis | Schlafwandeln | Penicillin, Post-its und die Mikrowelle sind so entstanden.
+Welche Sprache steckt hinter der alten Schrift „Linear B“? | Griechisch | Latein | Ägyptisch | Etruskisch | Phönizisch | Hethitisch | Entziffert wurde sie 1952 vom Architekten Michael Ventris.
+Welche überraschende Zutat steckt in Worcestersauce? | Sardellen | Kakao | Ananas | Honig | Kaffee | Bananen | Darum ist sie auch nicht vegetarisch.
+Wer schrieb den Roman „Radetzkymarsch“? | Joseph Roth | Stefan Zweig | Robert Musil | Franz Werfel | Heimito von Doderer | Hermann Broch | Er erzählt vom Untergang der Monarchie anhand der Familie Trotta.
+Welches Werk beendete Stefan Zweig kurz vor seinem Tod in Brasilien? | Schachnovelle | Ungeduld des Herzens | Amok | Sternstunden der Menschheit | Brennendes Geheimnis | Angst | Sie erschien erst danach im Jahr 1942.
+Wer baute die Karlskirche in Wien? | Johann Bernhard Fischer von Erlach | Johann Lucas von Hildebrandt | Otto Wagner | Theophil Hansen | Jakob Prandtauer | Balthasar Neumann | Hansen entwarf dafür das Parlament.
+In welcher Stadt steht Bruegels „Turmbau zu Babel“ von 1563 im Museum? | Wien | Brüssel | Amsterdam | Madrid | Antwerpen | London | Das Kunsthistorische Museum hat die größte Bruegel-Sammlung der Welt.
+Wie nennt man die Technik, bei der bei Caravaggio Licht und Dunkel hart aufeinandertreffen? | Chiaroscuro | Sfumato | Impasto | Grisaille | Trompe-l’œil | Pointillismus | Sfumato ist das Gegenteil, das Weiche bei der Mona Lisa.
+Welche Oper schrieb Beethoven als einzige? | Fidelio | Egmont | Der Freischütz | Idomeneo | Euryanthe | Die Zauberflöte | Er überarbeitete sie jahrelang und schrieb vier Ouvertüren dafür.
 `;

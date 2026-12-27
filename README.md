@@ -12,7 +12,7 @@ Spielen: https://tobiass3.github.io/stiegenjagd/
 Der Host lässt die Seite offen, denn sein Handy leitet das Spiel. Lädt jemand neu oder verliert kurz das Internet, geht es danach an derselben Stelle weiter.
 
 ## Regeln
-- Jede Runde wählst du **1, 3, 5 oder 10** Stufen. 1 ist leicht, 10 ist richtig schwer. Die 10 geht nur dreimal pro Partie, Erdkunde kommt dort nie.
+- Jede Runde wählst du **1, 3, 5 oder 10** Stufen. 1 ist leicht, 10 ist richtig schwer. Die 10 geht nur dreimal pro Partie, Erdkunde kommt dort nie. Die zweite 10er-Frage hat sechs Antworten und zählt 12.
 - Richtig: Du steigst hinauf. Falsch: Der Gegner darf klauen. Richtig geklaut bringt ihm 1, 2, 3 oder 5 Stufen, falsch geklaut kostet ihn gleich viele. Er darf auch passen.
 - War vorher ein 50:50 im Spiel, bekommt der Klauer eine neue Frage.
 - Jedes neue Thema bringt ein Tortenstück und ein Extra: Turbo, Schild, Nebel, Zeitdruck oder 50:50. Die volle Torte bringt 5 Stufen.

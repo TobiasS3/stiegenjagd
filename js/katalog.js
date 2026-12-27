@@ -33,8 +33,8 @@ function dazu(f) {
     z = z.trim(); if (!z) return;
     if (z[0] === '#') { const t = z.slice(1).trim().split(' '); kat = t[0]; stufe = +t[1]; return; }
     const t = z.split('|').map(x => x.trim());
-    if (t.length !== 6) { console.warn('Zeile passt nicht:', z); return; }
-    dazu({ id: 't' + hash(t[0]), kat, stufe, art: 'text', frage: t[0], opt: t.slice(1, 5), info: t[5] });
+    if (t.length !== 6 && t.length !== 8) { console.warn('Zeile passt nicht:', z); return; }
+    dazu({ id: 't' + hash(t[0]), kat, stufe, art: 'text', frage: t[0], opt: t.slice(1, -1), info: t[t.length - 1] });
   });
   // 2. Fotos
   BILDER.forEach(b => {

@@ -135,6 +135,7 @@ h1, h2, h3, .zahl { font-family: Anybody, sans-serif; line-height: 1.05; text-wr
 .a.nur { cursor: default; }
 @keyframes puls { 50% { transform: scale(1.025); } }
 .a.richtig { animation: puls .35s 2; }
+.sechs .a { min-height: 46px; padding: 7px 9px; font-size: 15px; gap: 7px; }
 .leiste { display: flex; gap: 8px; margin-top: 11px; align-items: stretch; }
 .joker { min-height: 48px; border-radius: 11px; background: var(--email2); color: var(--tinte); font-weight: 700; font-size: 15px; padding: 6px 12px; line-height: 1.15; }
 .joker:disabled { opacity: .4; text-decoration: line-through; }

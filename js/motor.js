@@ -106,7 +106,7 @@ class Motor {
   }
   stelle(id, stufe, extra = {}) {
     const S = this.S, f = KATALOG[id]; this.P.spiel.push(id); this.merken(id); this.P.letzteArt = f.art;
-    S.q = { id, stufe, kat: f.kat, mix: mischen([0, 1, 2, 3], this.zufall), weg: [], sel: null, tipp: null, klau: null, ...extra }; S.wahl = null; const f2 = S.q.fluch === 'druck' ? .5 : 1;
+    S.q = { id, stufe, kat: f.kat, mix: mischen([...Array(extra.sechs && f.opt.length >= 6 ? 6 : 4).keys()], this.zufall), weg: [], sel: null, tipp: null, klau: null, ...extra }; S.wahl = null; const f2 = S.q.fluch === 'druck' ? .5 : 1;
     this.setz('frage', (FRAGE_ZEIT[stufe] + (f.art === 'text' ? 0 : 4)) * this.T * f2);
   }
 
@@ -136,7 +136,7 @@ class Motor {
         if (!dran) break;
         if (m.t === 'zeig' && this.offen(m.a)) { S.q.sel = m.a; this.geaendert(); }
         if (m.t === 'antwort' && this.offen(m.a)) { S.q.sel = S.q.tipp = m.a; this.setz('spannung', 1.8); this.geaendert(); }
-        if (m.t === 'fifty' && S.sp[i].joker.fifty && !S.q.weg.length) { S.sp[i].joker.fifty--; S.q.fifty = true; S.q.weg = mischen([1, 2, 3], this.zufall).slice(0, 2); if (S.q.weg.includes(S.q.sel)) S.q.sel = null; this.geaendert(); }
+        if (m.t === 'fifty' && S.sp[i].joker.fifty && !S.q.weg.length) { S.sp[i].joker.fifty--; S.q.fifty = true; S.q.weg = mischen(S.q.mix.filter(x => x > 0), this.zufall).slice(0, S.q.mix.length - 2); if (S.q.weg.includes(S.q.sel)) S.q.sel = null; this.geaendert(); }
         if (m.t === 'tausch' && S.sp[i].joker.tausch) { S.sp[i].joker.tausch--; const q = S.q; this.stelle(this.ersatz(q), q.stufe, this.behalten(q)); this.geaendert(); } break;
       case 'klau':
         if (dran) break;
@@ -152,12 +152,12 @@ class Motor {
     }
   }
   zurLobby() { const S = this.S; S.phase = 'lobby'; S.pause = null; S.ende = 0; S.q = S.wahl = S.bonus = S.zuege = null; S.sp.forEach(s => { if (s) { s.bereit = false; s.pos = 0; } }); S.sp[0].da = true; if (S.sp[1] && !S.sp[1].da) S.sp[1] = null; S.spruch = ''; }
-  offen(a) { return Number.isInteger(a) && a >= 0 && a < 4 && !this.S.q.weg.includes(a); }
+  offen(a) { return Number.isInteger(a) && this.S.q.mix.includes(a) && !this.S.q.weg.includes(a); }
   nimm(zahl) {
-    const S = this.S, w = S.wahl[zahl], d = S.doppelt && zahl !== 10, a = S.sp[S.dran]; if (d) a.joker.doppelt = 0; if (zahl === 10) a.zehner--;
-    const fluch = a.fluch; a.fluch = null; this.stelle(w.id, zahl, { doppelt: d, turbo: S.turbo, fluch }); S.spruch = '';
+    const S = this.S, w = S.wahl[zahl], d = S.doppelt && zahl !== 10, a = S.sp[S.dran]; if (d) a.joker.doppelt = 0; const sechs = zahl === 10 && Motor.sechser(a); if (zahl === 10) a.zehner--;
+    const fluch = a.fluch; a.fluch = null; this.stelle(w.id, zahl, { doppelt: d, turbo: S.turbo, fluch, sechs }); S.spruch = '';
   }
-  behalten(q) { return { gipfel: q.gipfel, doppelt: q.doppelt, turbo: q.turbo, fluch: q.fluch }; }
+  behalten(q) { return { gipfel: q.gipfel, doppelt: q.doppelt, turbo: q.turbo, fluch: q.fluch, sechs: q.sechs }; }
   ersatz(q) { return this.sucheFrage(q.kat, q.stufe, [], q.gipfel ? GIPFEL_TOPF : TOPF[q.stufe]); }
   bildfehler(id) {
     const S = this.S; if (!KATALOG[id] || KATALOG[id].art !== 'foto' || this.P.kaputt.includes(id)) return; this.P.kaputt.push(id);
@@ -247,7 +247,8 @@ class Motor {
     if (!ohneFangen) { const l = S.zuege[S.zuege.length - 1]; if (l && l.nach > l.von && l.nach < S.n && S.sp[1 - l.p].pos === l.nach) { mach(1 - l.p, l.nach - 3, 'erwischt'); S.spruch = S.zuege[S.zuege.length - 1].grund === 'schild' ? SPRUCH.schild[0] : SPRUCH.erwischt[0]; } }
     this.setz('zug', S.zuege.length ? .5 + S.zuege.reduce((s, x) => s + Motor.zugZeit(x), 0) : .3);
   }
-  static wert(q) { return q.stufe * (q.doppelt ? 2 : 1) + (q.turbo ? 3 : 0); }
+  static sechser(s) { return (ZEHNER_MAX - s.zehner) % 2 === 1; } // jede zweite 10er-Frage hat sechs Antworten und zählt 12
+  static wert(q) { return q.stufe * (q.doppelt ? 2 : 1) + (q.turbo ? 3 : 0) + (q.sechs ? 2 : 0); }
   static zugZeit(x) { return Math.min(4, .34 * Math.abs(x.nach - x.von)) + .8; }
   nachZug() {
     const S = this.S, oben = S.sp.findIndex(s => s.pos >= S.n);
