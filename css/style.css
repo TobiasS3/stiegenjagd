@@ -74,9 +74,14 @@ h1, h2, h3, .zahl { font-family: Anybody, sans-serif; line-height: 1.05; text-wr
 .wer b { display: flex; justify-content: space-between; gap: 6px; font-weight: 700; font-size: 15px; line-height: 1.2; }
 .wer b em { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wer b .zahl { font-weight: 800; font-size: 19px; line-height: 1; font-variant-numeric: tabular-nums; }
-.steine { display: flex; gap: 3px; margin-top: 5px; height: 8px; }
-.steine i { flex: 1; border-radius: 2px; background: rgba(0, 0, 0, .32); }
-.steine i.da { background: var(--k); box-shadow: 0 0 0 1px rgba(255, 255, 255, .75); }
+.stueck { display: flex; align-items: center; gap: 6px; margin-top: 3px; height: 26px; }
+.stueck .torte { width: 27px; height: 27px; }
+.stueck span { display: flex; gap: 2px; }
+.torte path { fill: #b9c6bf; stroke: #f6f8f7; stroke-width: 3; }
+.torte path.da { fill: var(--k); }
+@keyframes stueckrein { 0% { transform: translate(60px, -70px) rotate(200deg) scale(.2); opacity: 0; } 65% { transform: scale(1.35); opacity: 1; } 100% { transform: none; } }
+.torte path.neu { transform-origin: 50px 50px; animation: stueckrein .8s .25s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+.ding { width: 19px; height: 19px; fill: currentColor; flex: none; }
 .bahn { position: relative; height: 10px; border-radius: 5px; background: rgba(246, 248, 247, .2); margin: 3px 6px 2px 4px; }
 .bahn u { position: absolute; top: -2px; width: 3px; height: 14px; background: var(--messing); border-radius: 2px; transform: translateX(-50%); }
 .bahn u.weg { background: rgba(246, 248, 247, .35); }
@@ -176,6 +181,7 @@ h1, h2, h3, .zahl { font-family: Anybody, sans-serif; line-height: 1.05; text-wr
 .karte { flex: 1; min-height: 220px; position: relative; border-radius: 13px; overflow: hidden; background: #9cc7de; touch-action: none; }
 .karte svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .karte path { fill: #f3efe0; stroke: #8b9a86; stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* Österreich hell, Nachbarn grau */ .karte path.fremd { fill: #cfd8d0; } .karte path.heim { fill: #fff6dd; stroke: #7d1a17; stroke-width: 1.5; }
 .karte path.hier, .bild path.hier { fill: var(--rot); stroke: #7d1a17; }
 .bild .land { fill: #f3efe0; stroke: #8b9a86; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .bild.karte2 { background: #9cc7de; }
@@ -230,6 +236,50 @@ dialog ul { padding-left: 20px; display: grid; gap: 5px; }
 .galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; }
 .galerie figure { font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
 .galerie img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 7px; background: var(--email2); }
+
+/* Lebendig: Knalleffekte, Reaktionen, Karten, die hereinfliegen */
+#knall { position: fixed; inset: 0; z-index: 25; pointer-events: none; display: grid; place-items: center; padding: 0 12px 16vh; overflow: hidden; }
+#knall > div { text-align: center; position: relative; }
+#knall b { display: inline-flex; font: 900 clamp(38px, 14.5vw, 66px)/1 Anybody, sans-serif; font-stretch: 82%; color: #fff; paint-order: stroke; -webkit-text-stroke: 10px var(--nacht); white-space: nowrap; }
+#knall span { display: block; width: max-content; max-width: 92vw; margin: 8px auto 0; background: var(--nacht); color: #fff; border-radius: 9px; padding: 6px 14px; font-weight: 700; font-size: 18px; animation: knallklein .3s .25s backwards; }
+#knall i { font-style: normal; animation: buchstabe .42s calc(var(--n) * 28ms) cubic-bezier(.2, 1.7, .4, 1) backwards, wippe .5s calc(.5s + var(--n) * 40ms) 2; }
+#knall > div::before { content: ''; position: absolute; left: 50%; top: 34px; width: 150vmax; height: 150vmax; margin: -75vmax; border-radius: 50%; background: repeating-conic-gradient(var(--s, rgba(217, 164, 65, .4)) 0 9deg, transparent 9deg 18deg); -webkit-mask: radial-gradient(#000, transparent 42%); mask: radial-gradient(#000, transparent 42%); animation: strahl 1.65s linear both; z-index: -1; }
+#knall.gut { --s: rgba(80, 220, 130, .5); } #knall.gut b { color: #b9ffcf; } #knall.schlecht { --s: rgba(230, 60, 50, .5); } #knall.schlecht b { color: #ffc2bc; } #knall.zehn { --s: rgba(255, 190, 40, .65); } #knall.zehn b { color: #ffe08a; font-size: clamp(48px, 17vw, 84px); } #knall.bonus { --s: rgba(226, 80, 154, .55); }
+@keyframes buchstabe { from { transform: translateY(-60px) scale(2.3) rotate(-25deg); opacity: 0; } }
+@keyframes wippe { 50% { transform: translateY(-9px); } }
+@keyframes knallklein { from { transform: scale(.4); opacity: 0; } }
+@keyframes strahl { 0% { transform: scale(.1); opacity: 0; } 15% { transform: scale(1) rotate(4deg); opacity: 1; } 80% { opacity: 1; } 100% { transform: scale(1.1) rotate(24deg); opacity: 0; } }
+@keyframes karte { from { transform: translateX(46px) rotate(2deg); opacity: 0; } }
+#tafel.neu .antworten:not(.nebel) .a { animation: karte .34s cubic-bezier(.2, 1.2, .4, 1) backwards; }
+#tafel.neu .a:nth-child(1) { animation-delay: .1s !important; } #tafel.neu .a:nth-child(2) { animation-delay: .19s !important; } #tafel.neu .a:nth-child(3) { animation-delay: .28s !important; } #tafel.neu .a:nth-child(4) { animation-delay: .37s !important; }
+#tafel.neu .a.richtig { animation: karte .34s backwards, puls .4s .5s 3; }
+@keyframes schildrein { from { transform: rotateX(-95deg); } 60% { transform: rotateX(18deg); } }
+.nummern.auf .nummer { animation: schildrein .5s backwards; transform-origin: top; } .nummern.auf .nummer:nth-child(2) { animation-delay: .07s; } .nummern.auf .nummer:nth-child(3) { animation-delay: .14s; } .nummern.auf .nummer:nth-child(4) { animation-delay: .21s; }
+.nummern { perspective: 700px; }
+.nummer em { display: block; font-style: normal; font-size: 13px; font-weight: 650; color: var(--rot); }
+.nummern.zu .nummer em { display: none; }
+@keyframes herz { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.35); } }
+.uhr.knapp { animation: herz 1s infinite; transform-origin: right center; }
+@keyframes zittern { 0%, 100% { transform: translateX(-1.5px); } 50% { transform: translateX(1.5px); } }
+#tafel.spannt .a.fix { animation: zittern .09s infinite !important; } #tafel.spannt .a:not(.fix) { opacity: .45; transition: opacity .3s; }
+@keyframes nebelweg { 0%, 45% { filter: blur(9px); } 100% { filter: none; } }
+.nebel .a { animation: nebelweg 9s linear both; }
+.gruesse { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
+.gruesse button { width: 52px; height: 46px; font-size: 26px; line-height: 1; border-radius: 12px; background: var(--email2); transition: transform .1s; } .gruesse button:active { transform: scale(1.3); }
+.gruss { position: fixed; z-index: 26; top: 38%; font-size: 64px; line-height: 1; pointer-events: none; animation: steigt 1.9s ease-out both; } .gruss.p0 { left: 16%; } .gruss.p1 { right: 16%; }
+@keyframes steigt { 0% { transform: translate(0, 90px) scale(.2); opacity: 0; } 18% { transform: translate(0, 0) scale(1.25); opacity: 1; } 75% { opacity: 1; } 100% { transform: translate(var(--x), -170px) scale(.9) rotate(12deg); opacity: 0; } }
+.gewinn { display: flex; align-items: center; gap: 12px; margin-bottom: 11px; padding: 9px 12px; border-radius: 12px; background: #fff3d1; }
+.gewinn .torte { width: 66px; height: 66px; flex: none; } .gewinn b { display: block; font-family: Anybody, sans-serif; font-weight: 800; line-height: 1.15; margin-bottom: 4px; } .gewinn span { font-size: 15px; line-height: 1.3; display: block; } .gewinn .ding { vertical-align: -4px; margin-right: 5px; color: #9c6f17; }
+.stand.egal { background: #56665f; }
+@keyframes standrein { from { transform: scaleX(.2); opacity: 0; } 60% { transform: scaleX(1.04); } }
+.stand { animation: standrein .35s cubic-bezier(.2, 1.3, .4, 1); }
+.extras { flex-wrap: wrap; } .extras .joker { display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1 1 30%; } .extras .an { opacity: 1; text-decoration: none; background: var(--messing); } .extras p { width: 100%; text-align: center; font-weight: 650; color: var(--rot); } .neuding { background: #fff3d1; box-shadow: inset 0 0 0 2px var(--messing); }
+@keyframes zwinkern { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.auge { transform-origin: 50px 49px; animation: zwinkern 3.4s infinite; }
+@keyframes nicken { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+.redet svg { animation: nicken .7s infinite; transform-origin: 50% 90%; }
+@keyframes poprein { from { transform: translateX(-90px); } } #blase:not([hidden]) svg { animation: poprein .35s cubic-bezier(.2, 1.4, .4, 1); } #blase.redet svg { animation: poprein .35s cubic-bezier(.2, 1.4, .4, 1), nicken .7s .35s infinite; } @keyframes blasrein { from { transform: scale(.3); opacity: 0; } } #blase p { animation: blasrein .28s .12s backwards; transform-origin: 0 100%; }
+@keyframes hopp { 50% { transform: translate(-50%, -50%) scale(1.5); } } .bahn i { will-change: left; }
 
 /* Kleine Handys */
 @media (max-height: 640px) and (max-width: 700px) {

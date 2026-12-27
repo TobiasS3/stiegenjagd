@@ -2,17 +2,19 @@
    KATALOG[id] = {id, kat, stufe, art, frage, opt:[richtig, falsch, falsch, falsch], info, bild} */
 const KATS = {
   GEO: { name: 'Erdkunde', farbe: '#2f7de1' },
-  UNT: { name: 'Film und Musik', farbe: '#e2509a' },
+  UNT: { name: 'Filme und Serien', farbe: '#e2509a' },
   HIS: { name: 'Geschichte', farbe: '#efb71f' },
-  KUL: { name: 'Kunst und Kultur', farbe: '#8a5bd6' },
+  KUL: { name: 'Musik und Kultur', farbe: '#8a5bd6' },
   NAT: { name: 'Wissen und Technik', farbe: '#35a853' },
   SPO: { name: 'Sport und Gaming', farbe: '#f07a26' }
 };
 const KAT_FOLGE = ['GEO', 'UNT', 'HIS', 'KUL', 'NAT', 'SPO'];
 const PUNKTE = [1, 3, 5, 10];
 
+// Welche Fragen hinter welcher Zahl stecken: 5 mischt knifflig und schwer, 10 ist die Stufe 20 aus fragen.js
+const TOPF = { 1: [1], 3: [3], 5: [5, 10], 10: [20] };
 const KATALOG = {}, NACH_KAT = {};
-KAT_FOLGE.forEach(k => { NACH_KAT[k] = { 1: [], 3: [], 5: [], 10: [] }; });
+KAT_FOLGE.forEach(k => { NACH_KAT[k] = { 1: [], 3: [], 5: [], 10: [], 20: [] }; });
 
 function hash(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 // Zufall mit Startwert, damit beide Geräte dieselben falschen Antworten bekommen
