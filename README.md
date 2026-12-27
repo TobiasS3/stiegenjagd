@@ -15,11 +15,11 @@ Der Host lässt die Seite offen, denn sein Handy leitet das Spiel. Lädt jemand 
 - Jede Runde wählst du **1, 3, 5 oder 10** Stufen. 1 ist leicht, 10 ist richtig schwer. Die 10 geht nur dreimal pro Partie, Erdkunde kommt dort nie. Die zweite 10er-Frage hat sechs Antworten und zählt 12.
 - Richtig: Du steigst hinauf. Falsch: Der Gegner darf klauen. Richtig geklaut bringt ihm 1, 2, 3 oder 5 Stufen, falsch geklaut kostet ihn gleich viele. Er darf auch passen.
 - War vorher ein 50:50 im Spiel, bekommt der Klauer eine neue Frage.
-- Jedes neue Thema bringt ein Tortenstück und ein Extra: Turbo, Schild, Nebel, Zeitdruck oder 50:50. Die volle Torte bringt 5 Stufen.
+- Jedes neue Thema bringt ein Tortenstück. Die volle Torte mit sechs Stücken bringt 5 Stufen und ein Extra: Turbo, Schild, Nebel, Zeitdruck oder 50:50.
 - Ab der roten Tafel in der Mitte darfst du dreimal den Gegner zurückschicken, statt selbst zu steigen.
 - Genau auf der Stufe vom Gegner gelandet? Erwischt, er fällt 3 Stufen zurück.
 - Drei richtige in Folge bringen 2 Extrastufen.
-- In jedem Stock gibt es eine Bonusrunde: Schätzduell, Karten-Duell, Blitzrunde, Bild-Puzzle oder Reihenfolge.
+- In jedem Stock kommt die Spieltafel mit 18 Feldern. Einer tippt ein Minispiel an, es verschwindet danach, und der Gewinner sucht das nächste aus. Nach drei Spielen steigt der Sieger 4 Stufen.
 - Joker, jeder einmal: 50:50, Tauschen, Doppelt oder zurück.
 - Am Dachboden wartet die letzte Frage. Der Gegner sucht das Thema aus, außer du hast die ganze Torte.
 

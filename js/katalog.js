@@ -78,4 +78,4 @@ function fotoAdresse(b, notfall) {
 // Entfernung zweier Punkte auf der Erde in Kilometern
 function abstandKm(a, b) { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(x))); }
 
-if (typeof module !== 'undefined') module.exports = { KATS, KAT_FOLGE, PUNKTE, KATALOG, NACH_KAT, hash, mischen, abstandKm, SCHAETZEN, ORTE, BLITZ, REIHEN };
+if (typeof module !== 'undefined') module.exports = { KATS, KAT_FOLGE, PUNKTE, KATALOG, NACH_KAT, hash, mischen, abstandKm, SCHAETZEN, ORTE, BLITZ, REIHEN, FINDE };

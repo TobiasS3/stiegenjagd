@@ -238,6 +238,16 @@ dialog ul { padding-left: 20px; display: grid; gap: 5px; }
 .galerie figure { font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
 .galerie img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 7px; background: var(--email2); }
 
+/* Spieltafel */
+.brett { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.brett button { min-height: 52px; border-radius: 10px; background: var(--b); color: #fff; font-weight: 700; font-size: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; line-height: 1.1; padding: 4px; transition: transform .1s; }
+.brett button:active:not(:disabled) { transform: scale(.94); } .brett svg { width: 20px; height: 20px; fill: currentColor; }
+.brett .f-schaetzen { --b: #8a5bd6; } .brett .f-karte { --b: #2268c4; } .brett .f-bild { --b: #c93f83; } .brett .f-blitz { --b: #c25a10; } .brett .f-reihe { --b: #24823f; } .brett .f-finde { --b: var(--rot); }
+.brett [data-weg] { background: var(--email2) !important; } .brett button.gewaehlt { background: var(--messing); transform: scale(1.06); }
+.kacheln { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kacheln button { min-height: 62px; border-radius: 11px; background: #fff; box-shadow: inset 0 0 0 2px #b9c6bf; font-weight: 700; font-size: 15px; line-height: 1.15; padding: 5px; overflow-wrap: anywhere; color: var(--tinte); }
+.kacheln [aria-pressed=true] { background: #ffe7ae; box-shadow: inset 0 0 0 3px var(--messing); } .kacheln .ok { background: var(--ok); color: #fff; } .kacheln .nein { background: #f3d2d0; } .kacheln .egal { opacity: .5; }
+
 /* Lebendig: Knalleffekte, Reaktionen, Karten, die hereinfliegen */
 #knall { position: fixed; inset: 0; z-index: 25; pointer-events: none; display: grid; place-items: center; padding: 0 12px 16vh; overflow: hidden; }
 #knall > div { text-align: center; position: relative; }

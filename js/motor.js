@@ -3,9 +3,12 @@
    Alles, was der Gegner nicht wissen soll, liegt in this.P. */
 const GIPFEL_TOPF = [10, 20]; // die letzte Frage ist immer schwer
 const TEMPO = { gemuetlich: 1.6, normal: 1, schnell: .7 };
-const LAENGEN = { kurz: { n: 30, zone: 15, stock: [7, 14, 21] }, tv: { n: 50, zone: 25, stock: [8, 16, 25, 33, 41] }, normal: { n: 65, zone: 33, stock: [9, 18, 27, 36, 45, 54] } };
-const BONUS_ARTEN = ['schaetzen', 'karte', 'blitz', 'bild', 'reihe'];
-const BONUS_NAME = { schaetzen: 'Schätzduell', karte: 'Karten-Duell', blitz: 'Blitzrunde', bild: 'Bild-Puzzle', reihe: 'Reihenfolge' };
+const LAENGEN = { kurz: { n: 30, zone: 15, stock: [9, 19] }, tv: { n: 50, zone: 25, stock: [10, 20, 30, 40] }, normal: { n: 65, zone: 33, stock: [11, 23, 35, 47, 58] } };
+// Spieltafel: 18 Felder, jedes gibt es nur einmal pro Partie
+const TAFEL = [['schaetzen', 'jahr', 'Jahr schätzen'], ['schaetzen', 'laenge', 'Länge schätzen'], ['schaetzen', 'bunt', 'Zahl schätzen'], ['karte', 'welt', 'Welt'], ['karte', 'europa', 'Europa'], ['karte', 'oesterreich', 'Österreich'], ['bild', 'foto', 'Foto'], ['bild', 'flagge', 'Flagge'], ['bild', 'umriss', 'Umriss'],
+  ['blitz', 1, 'Blitz 1'], ['blitz', 2, 'Blitz 2'], ['blitz', 3, 'Blitz 3'], ['reihe', 1, 'Reihe 1'], ['reihe', 2, 'Reihe 2'], ['reihe', 3, 'Reihe 3'], ['finde', 1, 'Finde 1'], ['finde', 2, 'Finde 2'], ['finde', 3, 'Finde 3']];
+const SCHAETZ_ART = f => f[2] === 'Jahr' ? 'jahr' : /meter/i.test(f[2]) && !/pro|quadrat/i.test(f[2]) ? 'laenge' : 'bunt';
+const BONUS_NAME = { schaetzen: 'Schätzduell', karte: 'Karten-Duell', blitz: 'Blitzrunde', bild: 'Bild-Puzzle', reihe: 'Reihenfolge', finde: 'Finde alle' };
 const ZEHNER_MAX = 3; // so oft darf jeder pro Partie die 10 nehmen
 const DINGE = ['turbo', 'schild', 'nebel', 'druck', 'fifty']; // Extras, die es für ein neues Tortenstück gibt
 const FRAGE_ZEIT = { 1: 25, 3: 30, 5: 35, 10: 45 };
@@ -23,21 +26,22 @@ const SPRUCH = {
   klauNix: ['Kein Risiko, keine Stufen. Weiter geht’s.', 'Passiert nix. Merkt’s euch fürs nächste Mal.'],
   richtung: ['{a}, selber rauf oder {b} hinunterschicken?'],
   erwischt: ['Erwischt! Auf einer Stufe ist nur Platz für einen.'],
-  torte: ['Die ganze Torte beisammen! Das macht fünf Stufen extra.'],
+  torte: ['Die ganze Torte beisammen! Fünf Stufen und ein Extra dazu.'],
   schild: ['Der Schild hält! Da fällt keiner hinunter.'],
   serie: ['Drei in Folge! Zwei Extrastufen dazu.'],
   gipfelwahl: ['{a} steht vor der Dachbodentür! Aber die geht nur mit einer letzten Frage auf.'],
   gipfelfrage: ['Jetzt gilt’s, {a}. Richtig heißt gewonnen!'],
   gipfelfalsch: ['Knapp daneben! Fünf Stufen zurück, {a}.'],
   ende: ['Die Tür ist offen! {a} gewinnt die Stiegenjagd!'],
-  bonus: { schaetzen: 'Bonusrunde! Wer besser schätzt, holt den Punkt.', karte: 'Bonusrunde! Setzt eure Nadel auf die Karte. Wer näher dran ist, punktet.', blitz: 'Bonusrunde! Zehn Behauptungen: stimmt’s oder stimmt’s nicht?', bild: 'Bonusrunde! Das Bild wird langsam scharf. Wer es zuerst erkennt, punktet.', reihe: 'Bonusrunde! Bringt alles in die richtige Reihenfolge.' },
+  bonus: ['Duellzeit! Drei Minispiele. {a} darf das erste aussuchen.', 'Kurze Pause vom Stiegensteigen: Es wird gespielt! {a} sucht aus.'],
+  tafel: ['{a}, tipp ein Spiel an!', '{a} sucht das nächste Spiel aus.'],
   bonusSieg: ['{a} holt die Bonusrunde und darf 4 Stufen rauf!'], bonusGleich: ['Unentschieden! Beide dürfen 2 Stufen rauf.']
 };
 
 class Motor {
   constructor(o = {}) { this.zufall = o.zufall || Math.random; this.jetzt = o.jetzt || (() => Date.now()); this.melden = o.melden || (() => { }); this.S = null; this.P = { benutzt: [], kaputt: [], spiel: [] }; }
   neu(code, host) {
-    this.S = { v: 2, epoche: Math.floor(this.jetzt()), rev: 0, code, phase: 'lobby', ende: 0, dauer: 0, pause: null, opt: { laenge: 'normal', tempo: 'normal' }, sp: [this.spieler(host), null], siege: [0, 0], dran: 0, zugNr: 0, spruch: '' };
+    this.S = { v: 3, epoche: Math.floor(this.jetzt()), rev: 0, code, phase: 'lobby', ende: 0, dauer: 0, pause: null, opt: { laenge: 'normal', tempo: 'normal' }, sp: [this.spieler(host), null], siege: [0, 0], dran: 0, zugNr: 0, spruch: '' };
     this.geaendert();
   }
   spieler(s) { return { id: s.id, name: String(s.name || 'Gast').slice(0, 14), da: true, bereit: false, pos: 0, steine: [], joker: { fifty: 1, tausch: 1, doppelt: 1 }, zurueck: 3, zehner: ZEHNER_MAX, serie: 0, dinge: [], schild: 0, fluch: null, st: { ok: 0, nein: 0, klau: 0, bonus: 0, best: 0, kat: {} } }; }
@@ -74,7 +78,7 @@ class Motor {
     const L = this.L; S.n = L.n; S.zone = L.zone; S.stock = L.stock.map(p => ({ p, weg: false }));
     S.dran = this.P.letzterStart === undefined ? (this.zufall() < .5 ? 0 : 1) : 1 - this.P.letzterStart; this.P.letzterStart = S.dran;
     S.zugNr = 0; S.q = null; S.wahl = null; S.zuege = null; S.bonus = null; S.sieger = null; S.von = this.jetzt(); S.protokoll = [];
-    this.P.spiel = []; this.P.letzteArt = ''; this.P.arten = mischen(BONUS_ARTEN, this.zufall).concat(mischen(BONUS_ARTEN, this.zufall));
+    this.P.spiel = []; this.P.letzteArt = ''; S.brett = TAFEL.map(() => 0); this.P.zehnerThema = [[], []]; this.P.duellSieger = null;
     this.sag('intro'); this.setz('intro', 14);
   }
   kategorie(pos) { return KAT_FOLGE[pos % 6]; }
@@ -100,7 +104,10 @@ class Motor {
     const S = this.S, a = S.sp[S.dran]; S.wahl = {}; const schon = [];
     PUNKTE.forEach(p => {
       let kat = this.kategorie(a.pos + p);
-      if (p === 10 && kat === 'GEO') { const da = [1, 3, 5].map(x => this.kategorie(a.pos + x)); kat = this.wahlAus(KAT_FOLGE.filter(k => k !== 'GEO' && !da.includes(k))); } // Erdkunde ist nie eine 10er-Frage
+      if (p === 10) { // nie Erdkunde, und jede Runde ein anderes Thema: das, was am längsten nicht da war
+        const da = [1, 3, 5].map(x => this.kategorie(a.pos + x)), alt = this.P.zehnerThema[S.dran] || (this.P.zehnerThema[S.dran] = []), moegl = mischen(KAT_FOLGE.filter(k => k !== 'GEO' && !da.includes(k)), this.zufall);
+        kat = moegl.sort((x, y) => alt.lastIndexOf(x) - alt.lastIndexOf(y))[0]; alt.push(kat);
+      }
       const id = this.sucheFrage(kat, p, schon); schon.push(id); S.wahl[p] = { kat, id }; });
     this.sag(a.pos + 9 < S.sp[1 - S.dran].pos && this.zufall() < .6 ? 'wahlHinten' : 'wahl'); this.setz('wahl', 30 * this.T);
   }
@@ -147,6 +154,7 @@ class Motor {
         if (dran && m.t === 'richtung') { this.richtung(m.wohin === 'zurueck'); this.geaendert(); } break;
       case 'gipfelwahl':
         if (i === S.waehler && m.t === 'kat' && KATS[m.kat]) { this.gipfelfrage(m.kat); this.geaendert(); } break;
+      case 'spielwahl': if (i === S.bonus.waehler && m.t === 'feld' && S.brett[m.feld] === 0) { this.feldNehmen(m.feld); this.geaendert(); } break;
       case 'bonus': this.bonusEingabe(i, m); break;
       case 'ende': if (m.t === 'nochmal') { S.weiter[i] = true; if (S.weiter[0] && S.weiter[1] && S.sp[0].da && S.sp[1].da) this.start(); this.geaendert(); } if (m.t === 'lobby' && i === 0) { this.zurLobby(); this.geaendert(); }
     }
@@ -186,8 +194,9 @@ class Motor {
       case 'richtung': return this.richtung(false);
       case 'zug': return this.nachZug();
       case 'gipfelwahl': return this.gipfelfrage(this.wahlAus(KAT_FOLGE));
-      case 'bonusintro': return this.bonusRunde();
-      case 'bonus': return S.bonus.zeig ? (S.bonus.runde < S.bonus.runden ? this.bonusRunde() : this.bonusFertig()) : this.bonusAuswerten();
+      case 'bonusintro': return this.spielWahl();
+      case 'spielwahl': { const frei = S.brett.map((x, i) => x ? -1 : i).filter(i => i >= 0); return this.feldNehmen(this.wahlAus(frei)); }
+      case 'bonus': return S.bonus.zeig ? (S.bonus.runde < S.bonus.runden ? this.spielWahl() : this.bonusFertig()) : this.bonusAuswerten();
       case 'bonusende': return this.bonusZug();
     }
   }
@@ -211,10 +220,10 @@ class Motor {
     if (q.klau === 0) { q.ok = 'b'; b.st.klau++; this.stein(1 - S.dran, q.kat); this.sag('klauOk'); } else { q.ok = '-'; this.sag(q.klau > 0 ? 'klauFehler' : 'klauNix'); }
     this.setz('aufloesung', 13 * Math.max(1, this.T));
   }
-  stein(i, k) { // neues Tortenstück: gibt immer ein Extra dazu
-    const S = this.S, s = S.sp[i]; if (s.steine.includes(k)) return; s.steine.push(k); const ding = this.wahlAus(DINGE);
-    if (ding === 'schild') s.schild++; else if (ding === 'fifty') s.joker.fifty++; else s.dinge.push(ding);
-    S.q.neu = { p: i, kat: k, ding, voll: s.steine.length === 6 };
+  stein(i, k) { // neues Tortenstück. Erst die volle Torte bringt Stufen und ein Extra
+    const S = this.S, s = S.sp[i]; if (s.steine.includes(k)) return; s.steine.push(k); const voll = s.steine.length === 6; let ding = null;
+    if (voll) { ding = this.wahlAus(DINGE); if (ding === 'schild') s.schild++; else if (ding === 'fifty') s.joker.fifty++; else s.dinge.push(ding); }
+    S.q.neu = { p: i, kat: k, ding, voll, n: s.steine.length };
   }
   dingNehmen(i, d) {
     const S = this.S, s = S.sp[i], g = S.sp[1 - i], k = s.dinge.indexOf(d); if (k < 0) return;
@@ -261,31 +270,37 @@ class Motor {
   gewonnen(i) { const S = this.S; S.sieger = i; S.siege[i]++; S.bis = this.jetzt(); this.sag('ende', i); this.setz('ende', 0); }
 
   // ---------- Bonusrunden ----------
-  bonusStart(stock) {
-    const S = this.S, typ = this.P.arten.shift() || 'schaetzen';
-    S.q = null; S.bonus = { typ, stock: stock + 1, runde: 0, runden: { schaetzen: 3, karte: 3, blitz: 1, bild: 3, reihe: 2 }[typ], punkte: [0, 0], hat: [false, false], verlauf: [] };
-    S.spruch = SPRUCH.bonus[typ]; this.setz('bonusintro', 12);
+  bonusStart(stock) { // drei Minispiele von der Spieltafel, der Gewinner wählt immer das nächste
+    const S = this.S, hinten = S.sp[0].pos === S.sp[1].pos ? 1 - S.dran : S.sp[0].pos < S.sp[1].pos ? 0 : 1;
+    S.q = null; S.bonus = { typ: null, stock: stock + 1, runde: 0, runden: 3, punkte: [0, 0], hat: [false, false], waehler: this.P.duellSieger ?? hinten, letzter: null };
+    this.sag('bonus', S.bonus.waehler); this.setz('bonusintro', 9);
   }
-  frisch(topf, laenge, key) { const alt = new Set(this.P.benutzt); let l = [...Array(laenge).keys()].filter(i => !alt.has(key + i) && !topf.includes(i)); if (!l.length) { l = [...Array(laenge).keys()].filter(i => !topf.includes(i)); l.sort((a, b) => this.P.benutzt.indexOf(key + a) - this.P.benutzt.indexOf(key + b)); l = l.slice(0, 6); } const i = this.wahlAus(l); this.merken(key + i); return i; }
+  spielWahl() { const S = this.S, b = S.bonus; b.zeig = null; b.runde++; b.typ = null; b.aufgabe = null; this.sag('tafel', b.waehler); this.setz('spielwahl', 16 * this.T); }
+  feldNehmen(f) { const S = this.S; S.brett[f] = 1; S.bonus.typ = TAFEL[f][0]; S.bonus.art = TAFEL[f][1]; S.bonus.feld = f; this.bonusRunde(); }
+  frisch(liste, key) { // eine Aufgabe, die am längsten nicht dran war
+    const alt = this.P.benutzt, neu = liste.filter(i => !alt.includes(key + i)), l = neu.length ? neu : liste.slice().sort((a, b) => alt.indexOf(key + a) - alt.indexOf(key + b)).slice(0, 4), i = this.wahlAus(l); this.merken(key + i); return i;
+  }
   bonusRunde() {
-    const S = this.S, b = S.bonus; if (b.zeig || !b.runde) b.runde++; b.zeig = null; b.hat = [false, false]; b.bis = null; this.P.abgabe = [null, null]; const v = b.verlauf; let z;
-    if (b.typ === 'schaetzen') { const i = this.frisch(v, SCHAETZEN.length, 's'); v.push(i); b.aufgabe = { i }; z = 35; }
-    if (b.typ === 'karte') { const i = this.frisch(v, ORTE.length, 'o'); v.push(i); b.aufgabe = { i }; z = 25; }
-    if (b.typ === 'reihe') { const i = this.frisch(v, REIHEN.length, 'r'); v.push(i); let m; do m = mischen([0, 1, 2, 3, 4], this.zufall); while (m.every((x, j) => x === j)); b.aufgabe = { i, mix: m }; z = 50; }
-    if (b.typ === 'blitz') { const l = []; for (let j = 0; j < 10; j++) l.push(this.frisch(l, BLITZ.length, 'w')); b.aufgabe = { l }; this.P.abgabe = [{}, {}]; z = 50; }
+    const S = this.S, b = S.bonus, alle = l => [...l.keys()]; b.zeig = null; b.hat = [false, false]; b.bis = null; b.stand = null; this.P.abgabe = [null, null]; let z;
+    if (b.typ === 'schaetzen') { b.aufgabe = { i: this.frisch(alle(SCHAETZEN).filter(i => SCHAETZ_ART(SCHAETZEN[i]) === b.art), 's') }; z = 32; }
+    if (b.typ === 'karte') { b.aufgabe = { i: this.frisch(alle(ORTE).filter(i => ORTE[i][1] === b.art), 'o') }; z = 25; }
+    if (b.typ === 'reihe') { let m; do m = mischen([0, 1, 2, 3, 4], this.zufall); while (m.every((x, j) => x === j)); b.aufgabe = { i: this.frisch(alle(REIHEN), 'r'), mix: m }; z = 45; }
+    if (b.typ === 'finde') { b.aufgabe = { i: this.frisch(alle(FINDE), 'd'), mix: mischen([0, 1, 2, 3, 4, 5, 6, 7, 8], this.zufall) }; z = 30; }
+    if (b.typ === 'blitz') { const l = []; for (let j = 0; j < 8; j++) l.push(this.frisch(alle(BLITZ).filter(i => !l.includes(i)), 'w')); b.aufgabe = { l }; this.P.abgabe = [{}, {}]; z = 40; }
     if (b.typ === 'bild') {
-      const kaputt = new Set(this.P.kaputt), alt = new Set(this.P.benutzt), da = new Set(this.P.spiel); let l = Object.keys(KATALOG).filter(id => ['foto', 'umriss', 'flagge'].includes(KATALOG[id].art) && KATALOG[id].stufe <= 5 && !kaputt.has(id) && !da.has(id));
-      const neu = l.filter(id => !alt.has(id)); if (neu.length > 5) l = neu; const art = this.wahlAus(['foto', 'foto', 'foto', 'flagge', 'umriss']); const nurArt = l.filter(id => KATALOG[id].art === art); const id = this.wahlAus(nurArt.length ? nurArt : l); this.P.spiel.push(id); this.merken(id);
+      const kaputt = new Set(this.P.kaputt), alt = new Set(this.P.benutzt), da = new Set(this.P.spiel); let l = Object.keys(KATALOG).filter(id => KATALOG[id].art === b.art && KATALOG[id].stufe <= 5 && !kaputt.has(id) && !da.has(id));
+      if (!l.length) l = Object.keys(KATALOG).filter(id => KATALOG[id].art === 'umriss' && KATALOG[id].stufe <= 5); const neu = l.filter(id => !alt.has(id)); if (neu.length > 3) l = neu; const id = this.wahlAus(l); this.P.spiel.push(id); this.merken(id);
       b.aufgabe = { id, mix: mischen([0, 1, 2, 3], this.zufall) }; z = 24;
     }
     S.spruch = ''; this.setz('bonus', b.typ === 'bild' ? z : z * this.T);
   }
   bonusEingabe(i, m) {
     const S = this.S, b = S.bonus; if (b.zeig || m.t !== 'bonus' || m.runde !== b.runde || b.hat[i]) return; const A = this.P.abgabe, t = Math.max(0, +m.ms || 0);
-    if (b.typ === 'blitz') { const k = +m.i; if (!(k >= 0 && k < 10) || A[i][k] !== undefined) return; A[i][k] = m.a ? 1 : 0; const n = Object.keys(A[i]).length; b.stand = b.stand || [0, 0]; b.stand[i] = n; if (n === 10) b.hat[i] = true; }
+    if (b.typ === 'blitz') { const k = +m.i; if (!(k >= 0 && k < 8) || A[i][k] !== undefined) return; A[i][k] = m.a ? 1 : 0; const n = Object.keys(A[i]).length; b.stand = b.stand || [0, 0]; b.stand[i] = n; if (n === 8) b.hat[i] = true; }
     else if (b.typ === 'schaetzen') { const w = +m.w; if (!isFinite(w)) return; A[i] = { w, t }; b.hat[i] = true; }
     else if (b.typ === 'karte') { if (!isFinite(m.lat) || !isFinite(m.lon)) return; A[i] = { p: [+m.lat, +m.lon], t }; b.hat[i] = true; }
     else if (b.typ === 'reihe') { if (!Array.isArray(m.l) || m.l.slice().sort().join() !== '0,1,2,3,4') return; A[i] = { l: m.l, t }; b.hat[i] = true; }
+    else if (b.typ === 'finde') { if (!Array.isArray(m.l) || m.l.some(x => !(x >= 0 && x < 9))) return; A[i] = { l: [...new Set(m.l)], t }; b.hat[i] = true; }
     else if (b.typ === 'bild') { A[i] = { a: +m.a, t }; b.hat[i] = true; if (A[i].a === 0 && !b.hat[1 - i]) { b.bis = [null, null]; b.bis[1 - i] = this.jetzt() + 1500; } }
     if (b.hat[0] && b.hat[1]) this.bonusAuswerten(); this.geaendert();
   }
@@ -294,9 +309,10 @@ class Motor {
     if (b.typ === 'schaetzen') { const r = SCHAETZEN[b.aufgabe.i][1]; A.forEach((x, i) => { if (x) e[i] = { w: x.w, d: Math.abs(x.w - r) }; }); g = this.naeher(e); }
     if (b.typ === 'karte') { const o = ORTE[b.aufgabe.i]; A.forEach((x, i) => { if (x) e[i] = { p: x.p, d: Math.round(abstandKm(x.p, [o[2], o[3]])) }; }); g = this.naeher(e); }
     if (b.typ === 'reihe') { A.forEach((x, i) => { if (x) e[i] = { l: x.l, ok: x.l.filter((v, j) => v === j).length, t: x.t }; }); const w = i => e[i] ? e[i].ok * 1e7 - Math.min(e[i].t, 1e6) : -1; if (w(0) !== w(1)) g[w(0) > w(1) ? 0 : 1] = 1; z = 11; }
-    if (b.typ === 'blitz') { A.forEach((x, i) => { e[i] = { l: x, ok: b.aufgabe.l.filter((w, j) => x[j] === BLITZ[w][1]).length }; }); g = [e[0].ok, e[1].ok]; z = 14; }
+    if (b.typ === 'blitz') { A.forEach((x, i) => { e[i] = { l: x, ok: b.aufgabe.l.filter((w, j) => x[j] === BLITZ[w][1]).length }; }); if (e[0].ok !== e[1].ok) g[e[0].ok > e[1].ok ? 0 : 1] = 1; z = 13; }
+    if (b.typ === 'finde') { const r = FINDE[b.aufgabe.i][1].length; A.forEach((x, i) => { if (x) e[i] = { l: x.l, ok: x.l.filter(v => v < r).length - x.l.filter(v => v >= r).length, t: x.t }; }); const w = i => e[i] ? e[i].ok * 1e7 - Math.min(e[i].t, 1e6) : -1e12; if (w(0) !== w(1)) g[w(0) > w(1) ? 0 : 1] = 1; z = 11; }
     if (b.typ === 'bild') { A.forEach((x, i) => { if (x) e[i] = { a: x.a, t: x.t }; }); const w = i => e[i] && e[i].a === 0 ? e[i].t : 1e12; if (w(0) !== w(1)) g[w(0) < w(1) ? 0 : 1] = 1; z = 7; }
-    b.punkte = b.punkte.map((p, i) => p + g[i]); b.zeig = { e, g }; b.bis = null; this.setz('bonus', z * Math.max(1, this.T));
+    b.punkte = b.punkte.map((p, i) => p + g[i]); b.zeig = { e, g }; b.bis = null; if (g[0] !== g[1]) b.waehler = g[0] > g[1] ? 0 : 1; this.P.duellSieger = b.waehler; /* Gewinner sucht das nächste Spiel aus */ this.setz('bonus', z * Math.max(1, this.T));
   }
   naeher(e) { const d = i => e[i] ? e[i].d : Infinity; if (d(0) === d(1)) return d(0) === Infinity ? [0, 0] : [1, 1]; return d(0) < d(1) ? [1, 0] : [0, 1]; }
   bonusFertig() {
