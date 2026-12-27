@@ -1,0 +1,79 @@
+/* Stiegenjagd – baut aus allen Quellen einen Fragenkatalog
+   KATALOG[id] = {id, kat, stufe, art, frage, opt:[richtig, falsch, falsch, falsch], info, bild} */
+const KATS = {
+  GEO: { name: 'Erdkunde', farbe: '#2f7de1' },
+  UNT: { name: 'Film und Musik', farbe: '#e2509a' },
+  HIS: { name: 'Geschichte', farbe: '#efb71f' },
+  KUL: { name: 'Kunst und Kultur', farbe: '#8a5bd6' },
+  NAT: { name: 'Wissen und Technik', farbe: '#35a853' },
+  SPO: { name: 'Sport und Gaming', farbe: '#f07a26' }
+};
+const KAT_FOLGE = ['GEO', 'UNT', 'HIS', 'KUL', 'NAT', 'SPO'];
+const PUNKTE = [1, 3, 5, 10];
+
+const KATALOG = {}, NACH_KAT = {};
+KAT_FOLGE.forEach(k => { NACH_KAT[k] = { 1: [], 3: [], 5: [], 10: [] }; });
+
+function hash(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+// Zufall mit Startwert, damit beide Geräte dieselben falschen Antworten bekommen
+function zufallAus(t) { let s = parseInt(hash(t), 36) || 1; return () => { s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909); s >>>= 0; return s / 4294967296; }; }
+function mischen(a, z) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function dazu(f) {
+  if (KATALOG[f.id]) { console.warn('Doppelte Frage:', f.frage); return; }
+  KATALOG[f.id] = f; NACH_KAT[f.kat][f.stufe].push(f.id);
+}
+
+(function bauen() {
+  // 1. Textfragen
+  let kat, stufe;
+  FRAGEN_TEXT.split('\n').forEach(z => {
+    z = z.trim(); if (!z) return;
+    if (z[0] === '#') { const t = z.slice(1).trim().split(' '); kat = t[0]; stufe = +t[1]; return; }
+    const t = z.split('|').map(x => x.trim());
+    if (t.length !== 6) { console.warn('Zeile passt nicht:', z); return; }
+    dazu({ id: 't' + hash(t[0]), kat, stufe, art: 'text', frage: t[0], opt: t.slice(1, 5), info: t[5] });
+  });
+  // 2. Fotos
+  BILDER.forEach(b => {
+    const [pfad, klein, von, lizenz, k, s, frage, r, a, c, d, info] = b;
+    dazu({ id: 'p' + hash(pfad), kat: k, stufe: s, art: 'foto', frage, opt: [r, a, c, d], info, bild: { pfad, klein, von, lizenz } });
+  });
+  // 3. Flaggen, Umrisse, markierte Länder
+  const aehnlich = { nl: 'lu', lu: 'nl', ro: 'md', md: 'ro', ie: 'it', pl: 'id', id: 'pl', no: 'is', is: 'no', dk: 'no', si: 'sk', sk: 'si', rs: 'hr', hr: 'rs', au: 'nz', nz: 'au', ve: 'co', co: 'ec', ec: 've', sn: 'gh', gh: 'sn', jo: 'ae', ae: 'jo', bg: 'hu', hu: 'bg', bd: 'jp' };
+  const name = {}; LAENDER.forEach(l => { name[l[0]] = l[1]; });
+  const andere = (l, wozu) => {
+    const z = zufallAus(wozu + l[0]);
+    let p = mischen(LAENDER.filter(x => x[2] === l[2] && x[0] !== l[0]), z);
+    if (wozu === 'm') p = p.filter(x => x[5]);
+    if (p.length < 3) p = p.concat(mischen(LAENDER.filter(x => x[2] !== l[2]), z));
+    let n = p.map(x => x[1]);
+    if (wozu === 'f' && aehnlich[l[0]]) n = [name[aehnlich[l[0]]]].concat(n.filter(x => x !== name[aehnlich[l[0]]]));
+    return n.slice(0, 3);
+  };
+  const region = { eu: 'europa', we: 'welt', sa: 'suedamerika', as: 'asien', af: 'afrika' };
+  LAENDER.forEach(l => {
+    if (l[3]) dazu({ id: 'f' + l[0], kat: 'GEO', stufe: l[3], art: 'flagge', land: l[0], frage: 'Welches Land hat diese Flagge?', opt: [l[1], ...andere(l, 'f')], info: 'Das ist die Flagge von ' + l[1] + '.', bild: { datei: 'flaggen/' + l[0] + '.svg' } });
+    if (l[4] && UMRISSE[l[0]]) dazu({ id: 'u' + l[0], kat: 'GEO', stufe: l[4], art: 'umriss', land: l[0], frage: 'Welches Land hat diesen Umriss?', opt: [l[1], ...andere(l, 'u')], info: 'Gesucht war ' + l[1] + '.', bild: { umriss: l[0] } });
+    if (l[5] && region[l[2]]) {
+      const karte = l[0] === 'ca' || l[0] === 'au' || l[0] === 'nz' || l[0] === 'mx' || l[0] === 'cu' ? 'welt' : region[l[2]];
+      if (KARTEN[karte].l[l[0]]) dazu({ id: 'm' + l[0], kat: 'GEO', stufe: l[5], art: 'karte', land: l[0], frage: 'Welches Land ist hier markiert?', opt: [l[1], ...andere(l, 'm')], info: 'Markiert war ' + l[1] + '.', bild: { karte, land: l[0] } });
+    }
+  });
+  // 4. Bundesländer
+  const bl = { Burgenland: ['Burgenland', 1], Carinthia: ['Kärnten', 3], 'Lower Austria': ['Niederösterreich', 3], Salzburg: ['Salzburg', 1], Styria: ['Steiermark', 3], Tyrol: ['Tirol', 1], 'Upper Austria': ['Oberösterreich', 1], Vienna: ['Wien', 1], Vorarlberg: ['Vorarlberg', 1] };
+  Object.keys(bl).forEach(k => {
+    const alle = Object.values(bl).map(x => x[0]).filter(n => n !== bl[k][0]);
+    dazu({ id: 'b' + hash(k), kat: 'GEO', stufe: bl[k][1], art: 'karte', land: 'at-' + k, frage: 'Welches Bundesland ist hier markiert?', opt: [bl[k][0], ...mischen(alle, zufallAus(k)).slice(0, 3)], info: 'Markiert war ' + bl[k][0] + '.', bild: { bundesland: k } });
+  });
+})();
+
+function fotoAdresse(b, notfall) {
+  if (notfall) return 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(b.pfad.slice(5)) + '?width=960';
+  const [a, c, ...rest] = b.pfad.split('/'); const n = encodeURIComponent(rest.join('/'));
+  return b.klein ? `https://upload.wikimedia.org/wikipedia/commons/${a}/${c}/${n}` : `https://thumb.wikimedia.org/wikipedia/commons/thumb/${a}/${c}/${n}/960px-${n}`;
+}
+// Entfernung zweier Punkte auf der Erde in Kilometern
+function abstandKm(a, b) { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.min(1, Math.sqrt(x))); }
+
+if (typeof module !== 'undefined') module.exports = { KATS, KAT_FOLGE, PUNKTE, KATALOG, NACH_KAT, hash, mischen, abstandKm, SCHAETZEN, ORTE, BLITZ, REIHEN };
