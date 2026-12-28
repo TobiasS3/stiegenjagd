@@ -1,5 +1,5 @@
 /* Stiegenjagd – Oberfläche: zeigt immer genau den Spielstand an, den der Host verschickt */
-import Buehne from './buehne.js?v=20261228h';
+import Buehne from './buehne.js?v=20261228i';
 
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const esc = t => String(t).replace(/[&<>"']/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]));
