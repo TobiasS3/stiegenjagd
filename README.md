@@ -30,7 +30,7 @@ Der Host lässt die Seite offen, denn sein Handy leitet das Spiel. Lädt jemand 
 - **Zurückschicken:** Ab dem HTL-Labor darf man dreimal den Gegner hinunterschicken, statt selbst zu steigen.
 - **Erwischt:** Wer genau beim Gegner landet, wirft ihn 3 Stufen zurück.
 - **Finale:** Ganz oben wartet die letzte Frage. Der Gegner sucht das Thema aus, außer man hat schon ein volles Rad geschafft.
-- **GeoProfi:** In der Lobby für jeden Spieler einschaltbar. Er bekommt in Erdkunde nur extrem schwere Fragen mit sechs Antworten.
+- **GeoProfi:** In der Lobby für jeden Spieler einschaltbar. Er bekommt in Erdkunde nur extrem schwere Fragen mit sechs Antworten. Flaggen gibt es nur bei ihm, auch von US-Bundesstaaten, Kantonen, Regionen und Inselgebieten.
 
 ## Eigene Fragen
 In `js/fragen.js` unter der passenden Überschrift eine Zeile dazuschreiben:
@@ -57,4 +57,4 @@ Die Überschriften heißen zum Beispiel `# UNT 3`. Stufe 1 ist leicht, Stufe 20 
 Zum Testen in zwei Tabs ohne Internet: `?local` an die Adresse hängen. Die Dateien brauchen einen Webserver, zum Beispiel Live Server in VS Code.
 
 ## Quellen
-Fotos: Wikimedia Commons (Urheber und Lizenz stehen im Spiel unter „Bilder und Quellen“). Karten: Natural Earth. Bundesländer: @svg-maps/austria (CC BY 4.0). Flaggen: flag-icons (MIT). three.js (MIT), MQTT.js (MIT). Schriften: Anybody und Instrument Sans (OFL).
+Fotos: Wikimedia Commons (Urheber und Lizenz stehen im Spiel unter „Bilder und Quellen“). Karten: Natural Earth. Bundesländer: @svg-maps/austria (CC BY 4.0). Flaggen: flag-icons (MIT), region-flags und Wikimedia Commons (gemeinfrei). three.js (MIT), MQTT.js (MIT). Schriften: Anybody und Instrument Sans (OFL).

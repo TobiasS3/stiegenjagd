@@ -6,7 +6,6 @@
    Die Antworten werden im Spiel automatisch gemischt. */
 const FRAGEN_TEXT = `
 # GEO 1
-Welches Land hat ein rotes Ahornblatt auf der Flagge? | Kanada | Schweiz | Japan | Norwegen | Aus dem Saft vom Ahorn macht man dort Sirup.
 Welcher See liegt zwischen Österreich, Deutschland und der Schweiz? | Bodensee | Neusiedler See | Gardasee | Chiemsee | Bregenz liegt direkt am Ufer.
 Welches Bundesland ist flächenmäßig das größte in Österreich? | Niederösterreich | Steiermark | Tirol | Oberösterreich | Rund 19.200 Quadratkilometer, die Steiermark ist Zweite.
 Durch welche Hauptstadt fließt die Seine? | Paris | London | Rom | Madrid | Die Seine mündet bei Le Havre in den Ärmelkanal.
@@ -51,7 +50,6 @@ Welcher Staat ist flächenmäßig der größte Afrikas? | Algerien | Sudan | Lib
 Welcher See ist der tiefste der Erde? | Baikalsee | Tanganjikasee | Oberer See | Bodensee | 1.642 Meter tief, er enthält ein Fünftel des flüssigen Süßwassers der Erde.
 Mit welchem Nachbarland hat Österreich die längste Grenze? | Deutschland | Italien | Tschechien | Ungarn | Rund 800 Kilometer.
 Welches Land hieß früher Ceylon? | Sri Lanka | Myanmar | Thailand | Malaysia | Der Name lebt im Ceylon-Tee weiter.
-Welches Land hat als einziges eine Staatsflagge, die nicht viereckig ist? | Nepal | Bhutan | Katar | Mongolei | Sie besteht aus zwei übereinanderliegenden Wimpeln.
 Wie heißt der höchste Berg Oberösterreichs? | Hoher Dachstein | Großer Priel | Traunstein | Schafberg | 2.995 Meter, die Grenze zur Steiermark läuft über den Gipfel.
 Zu welchem Land gehört die Osterinsel? | Chile | Peru | Neuseeland | Ecuador | Von der chilenischen Küste sind es über 3.500 Kilometer.
 Was ist die Hauptstadt der Mongolei? | Ulaanbaatar | Astana | Pjöngjang | Duschanbe | Gilt als kälteste Hauptstadt der Welt.
@@ -59,7 +57,6 @@ Welches Land hat die längste Küste der Erde? | Kanada | Australien | Russland 
 In welchem afrikanischen Land ist Portugiesisch Amtssprache? | Mosambik | Kenia | Senegal | Namibia | Genauso in Angola, beide waren portugiesische Kolonien.
 
 # GEO 10
-Welcher Staat hat als einziger ein Gewehr auf der Flagge? | Mosambik | Angola | Simbabwe | Kenia | Es ist eine Kalaschnikow, daneben sind ein Buch und eine Hacke.
 Wie heißt die Hauptstadt von Suriname? | Paramaribo | Georgetown | Cayenne | Port of Spain | Die Altstadt aus Holz ist Weltkulturerbe.
 Welches Land hat mit seinen Überseegebieten die meisten Zeitzonen? | Frankreich | Russland | USA | China | Zwölf Zeitzonen, Russland kommt auf elf, China hat offiziell nur eine.
 Was ist die Hauptstadt von Burkina Faso? | Ouagadougou | Nouakchott | Antananarivo | Yamoussoukro | Dort findet Afrikas größtes Filmfestival statt.

@@ -63,7 +63,7 @@ HTL_SCHNAPP.forEach(x => SCHNAPP.push(x));
   };
   const region = { eu: 'europa', we: 'welt', sa: 'suedamerika', as: 'asien', af: 'afrika' };
   LAENDER.forEach(l => {
-    if (l[3]) dazu({ id: 'f' + l[0], kat: 'GEO', stufe: l[3], art: 'flagge', land: l[0], frage: 'Welches Land hat diese Flagge?', opt: [l[1], ...andere(l, 'f')], info: 'Das ist die Flagge von ' + l[1] + '.', bild: { datei: 'flaggen/' + l[0] + '.svg' } });
+/* Länderflaggen gibt es nur noch für den GeoProfi */
     if (l[4] && UMRISSE[l[0]]) dazu({ id: 'u' + l[0], kat: 'GEO', stufe: l[4], art: 'umriss', land: l[0], frage: 'Welches Land hat diesen Umriss?', opt: [l[1], ...andere(l, 'u')], info: 'Gesucht war ' + l[1] + '.', bild: { umriss: l[0] } });
     if (l[5] && region[l[2]]) {
       const karte = l[0] === 'ca' || l[0] === 'au' || l[0] === 'nz' || l[0] === 'mx' || l[0] === 'cu' ? 'welt' : region[l[2]];
@@ -76,6 +76,10 @@ HTL_SCHNAPP.forEach(x => SCHNAPP.push(x));
     l.forEach(([x, y]) => { const q = frage.replace('{x}', x); dazu({ id: 'x' + hash(q), kat: 'GEO', stufe: 30, art: 'text', frage: q, opt: [y, ...mischen(l.map(e => e[1]).filter(e => e !== y), zufallAus(q)).slice(0, 5)], info: info.replaceAll('{x}', x).replaceAll('{y}', y) }); });
   });
   PROFI_FLAGGEN.forEach(([c, n]) => dazu({ id: 'y' + c, kat: 'GEO', stufe: 30, art: 'flagge', land: c, frage: 'Welches Land hat diese Flagge?', opt: [n, ...mischen(PROFI_FLAGGEN.map(e => e[1]).filter(e => e !== n), zufallAus('y' + c)).slice(0, 5)], info: 'Das ist die Flagge von ' + n + '.', bild: { datei: 'flaggen/' + c + '.svg' } }));
+  PROFI_REGIONEN.forEach(([frage, info, text]) => { // Bundesländer, Regionen und Gebiete
+    const l = text.split('|').map(z => { const i = z.indexOf(' '); return [z.slice(0, i), z.slice(i + 1)]; });
+    l.forEach(([c, n]) => { const fern = c.includes('/'); dazu({ id: 'r' + hash(c), kat: 'GEO', stufe: 30, art: fern ? 'foto' : 'flagge', land: c, frage, opt: [n, ...mischen(l.map(e => e[1]).filter(e => e !== n), zufallAus('r' + c)).slice(0, 5)], info: 'Das ist ' + info.replace('{n}', n) + '.', bild: fern ? { pfad: c, klein: 1, von: 'Wikimedia Commons', lizenz: 'gemeinfrei' } : { datei: 'flaggen/' + c + '.svg' } }); });
+  });
   PROFI_TEXT.trim().split('\n').forEach(z => { const t = z.split('|').map(x => x.trim()); if (t.length !== 8) { console.warn('GeoProfi-Zeile passt nicht:', z); return; } dazu({ id: 'z' + hash(t[0]), kat: 'GEO', stufe: 30, art: 'text', frage: t[0], opt: t.slice(1, 7), info: t[7] }); });
   // 4. Bundesländer
   const bl = { Burgenland: ['Burgenland', 1], Carinthia: ['Kärnten', 3], 'Lower Austria': ['Niederösterreich', 3], Salzburg: ['Salzburg', 1], Styria: ['Steiermark', 3], Tyrol: ['Tirol', 1], 'Upper Austria': ['Oberösterreich', 1], Vienna: ['Wien', 1], Vorarlberg: ['Vorarlberg', 1] };

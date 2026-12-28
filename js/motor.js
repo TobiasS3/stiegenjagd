@@ -105,7 +105,7 @@ class Motor {
     if (!pool.length) pool = alle.filter(id => !benutzt.has(id));
     if (!pool.length) pool = alle.slice().sort((a, b) => alt.indexOf(a) - alt.indexOf(b)).slice(0, 5); // am längsten nicht gespielt
     if (!pool.length) pool = vorrat.filter(id => !kaputt.has(id));
-    const gew = { text: 3, foto: kat === 'GEO' ? 3.2 : 1.4, flagge: 1.3, umriss: 1.2, karte: 1.2 }, arten = [...new Set(pool.map(id => KATALOG[id].art))];
+    const gew = { text: 3, foto: topf[0] === 30 ? 1.1 : kat === 'GEO' ? 3.2 : 1.4, flagge: 1.3, umriss: 1.2, karte: 1.2 }, arten = [...new Set(pool.map(id => KATALOG[id].art))];
     let summe = 0; const g = arten.map(a => summe += gew[a] * (a !== 'text' && a === this.P.letzteArt && arten.length > 1 ? .15 : 1)); const w = this.zufall() * summe, art = arten[g.findIndex(x => w < x)] || arten[0];
     return this.wahlAus(pool.filter(id => KATALOG[id].art === art));
   }
