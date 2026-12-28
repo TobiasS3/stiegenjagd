@@ -48,7 +48,7 @@ Die Überschriften heißen zum Beispiel `# UNT 3`. Stufe 1 ist leicht, Stufe 20 
 | `js/geo.js` | Karten und Länderumrisse (erzeugt) |
 | `js/katalog.js` | baut daraus den Fragenkatalog |
 | `js/motor.js` | Spielleitung, läuft beim Host |
-| `js/netz.js` | Verbindung über mehrere öffentliche MQTT-Server gleichzeitig |
+| `js/netz.js` | Direktverbindung von Handy zu Handy (WebRTC), öffentliche MQTT-Server zum Finden und als Reserve |
 | `js/buehne.js` | 3D-Neontreppe |
 | `js/welten.js` | gemalte Wandbilder der Welten |
 | `js/ton.js`, `musik/` | Geräusche und Vorlesestimme, fertige Musikschleifen |

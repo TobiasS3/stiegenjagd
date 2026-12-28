@@ -20,6 +20,7 @@ h1, h2, h3, .zahl { font-family: Anybody, sans-serif; line-height: 1.05; text-wr
 #buehne { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 #funken { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 27; pointer-events: none; }
 .rund { position: fixed; z-index: 30; right: 10px; top: calc(10px + var(--sa)); width: 44px; height: 44px; border-radius: 50%; background: var(--glas); box-shadow: inset 0 0 0 2px var(--rand); display: grid; place-items: center; }
+#mehr[data-netz]:not([data-netz=''])::after { content: ''; position: absolute; right: 1px; top: 1px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--nacht); background: var(--ok); } #mehr[data-netz=mittel]::after { background: var(--gold); } #mehr[data-netz=schlecht]::after { background: var(--rot); }
 .rund svg { width: 24px; height: 24px; }
 
 /* Knöpfe */

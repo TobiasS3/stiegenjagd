@@ -1,5 +1,5 @@
 /* Stiegenjagd – Oberfläche: zeigt immer genau den Spielstand an, den der Host verschickt */
-import Buehne from './buehne.js?v=20261228j';
+import Buehne from './buehne.js?v=20261228k';
 
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const esc = t => String(t).replace(/[&<>"']/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]));
@@ -14,8 +14,8 @@ const vib = m => { try { Ton.an.effekte && navigator.vibrate && navigator.vibrat
 /* ---------- Verbindung ---------- */
 function hostStarten(name, alt) {
   G.rolle = 'host'; G.ich = 0; G.versatz = 0; G.key = ''; const code = alt ? alt.code : Netz.codeMachen();
-  G.motor = new Motor({ melden: S => { const t = JSON.stringify(S); empfangen(JSON.parse(t)); Netz.raus({ t: 'S', S }); sichern(); } });
-  Netz.beiNachricht = hostNachricht; Netz.beiStatus = () => statusZeigen(); Netz.start(code, true, G.id);
+  G.motor = new Motor({ melden: S => { const t = JSON.stringify(S); empfangen(JSON.parse(t)); Netz.raus({ t: 'S', S }); G.sWann = Date.now(); G.sMal = 0; sichern(); } });
+  Netz.darf = id => !!(G.motor && G.motor.S.sp[1] && G.motor.S.sp[1].id === id); G.sDa = null; Netz.beiNachricht = hostNachricht; Netz.beiStatus = () => statusZeigen(); Netz.start(code, true, G.id);
   if (alt) { G.motor.laden(alt.stand); if (G.motor.S.sp[1]) { G.motor.S.sp[1].da = true; G.gastDa = Date.now(); } }
   else { G.motor.P.benutzt = speicher.hol('benutzt') || []; G.motor.neu(code, { id: G.id, name }); }
   MERK.setz(code); taktStarten(); wachBleiben();
@@ -26,7 +26,8 @@ function hostNachricht(m) {
   const M = G.motor, S = M.S, istGast = S.sp[1] && S.sp[1].id === m.von;
   if (m.t === 'hallo') { const r = M.beitreten({ id: m.von, name: m.name, benutzt: m.benutzt }); if (r === 'voll') return Netz.raus({ t: 'voll', fuer: m.von }); G.gastDa = Date.now(); if (m.k) Ton.spiel('waehlen'); return; }
   if (!istGast) return; G.gastDa = Date.now();
-  if (m.t === 'ping') { if (!S.sp[1].da) M.wiederDa(1); Netz.raus({ t: 'pong', z: m.z, jetzt: Date.now(), rev: S.rev }); if (m.rev !== S.rev || m.ep !== S.epoche) Netz.raus({ t: 'S', S: M.S }); }
+  if (m.t === 'sda') { G.sDa = { ep: m.ep, rev: m.rev }; return; }
+  if (m.t === 'ping') { if (m.l !== undefined) G.lauf = m.l; if (!S.sp[1].da) M.wiederDa(1); Netz.raus({ t: 'pong', z: m.z, jetzt: Date.now(), rev: S.rev }); if (m.rev !== S.rev || m.ep !== S.epoche) Netz.raus({ t: 'S', S: M.S }); }
   if (m.t === 'a') { Netz.raus({ t: 'ack', k: m.k }); const s = 'g' + m.k; if (G.offen.has(s)) return; G.offen.set(s, 1); if (G.offen.size > 300) G.offen.delete(G.offen.keys().next().value); M.aktion(1, m.a); }
   if (m.t === 'gruss') grussZeigen(1, m.e);
   if (m.t === 'tschuess') { G.gastDa = 0; M.weg(1); }
@@ -36,8 +37,8 @@ function gastStarten(code, name) {
   const hallo = () => Netz.raus({ t: 'hallo', name, benutzt: (speicher.hol('benutzt') || []).slice(-900), k: 1 });
   Netz.beiNachricht = m => {
     if (m.t === 'voll' && m.fuer === G.id) { G.abgelehnt = true; MERK.weg(); Netz.stop(); return startSeite('Diese Lobby ist schon voll. Lass dir einen neuen Link schicken.'); }
-    if (m.t === 'S') { G.hostDa = Date.now(); if (!m.S.sp[1] || m.S.sp[1].id !== G.id) return; if (G.S && m.S.epoche === G.S.epoche && m.S.rev < G.S.rev) return; if (m.S.v !== 5) { if (!sessionStorage.sjneu5) { sessionStorage.sjneu5 = 1; location.reload(); } return; } empfangen(m.S); }
-    if (m.t === 'pong') { G.hostDa = Date.now(); const l = Date.now() - m.z; if (l < 4000) { const v = m.jetzt + l / 2 - Date.now(); if (G.lauf === undefined || l <= G.lauf + 40) { G.versatz = v; G.lauf = l; } else G.lauf += 8; } }
+    if (m.t === 'S') { G.hostDa = Date.now(); if (!m.S.sp[1] || m.S.sp[1].id !== G.id) return; if (G.S && m.S.epoche === G.S.epoche && m.S.rev < G.S.rev) return; if (m.S.v !== 5) { if (!sessionStorage.sjneu5) { sessionStorage.sjneu5 = 1; location.reload(); } return; } Netz.raus({ t: 'sda', rev: m.S.rev, ep: m.S.epoche }); empfangen(m.S); }
+    if (m.t === 'pong') { G.hostDa = Date.now(); const l = Date.now() - m.z; if (l < 4000) { G.pings = [...(G.pings || []), l].slice(-7); const v = m.jetzt + l / 2 - Date.now(); if (G.lauf === undefined || l <= G.lauf + 40) { G.versatz = v; G.lauf = l; } else G.lauf += 8; } }
     if (m.t === 'ack') G.offen.delete(m.k);
     if (m.t === 'gruss') { G.hostDa = Date.now(); grussZeigen(0, m.e); }
   };
@@ -48,12 +49,23 @@ function tun(a) { // Eingabe an die Spielleitung schicken
   if (G.S && G.S.phase !== 'lobby') a = { ...a, zug: G.S.zugNr };
   if (G.rolle === 'host') { setTimeout(() => G.motor && G.motor.aktion(0, a), 0); return; } /* erst den Klick fertig verarbeiten, dann neu zeichnen */ const k = ++G.k + '-' + G.id.slice(0, 4) + (G.start || (G.start = Date.now() % 1e6)); G.offen.set(k, { a, t: Date.now(), n: 0 }); Netz.raus({ t: 'a', k, a });
 }
+const pingMs = () => G.rolle === 'host' ? G.lauf ?? null : G.pings && G.pings.length ? G.pings.slice().sort((a, b) => a - b)[G.pings.length >> 1] : null;
+function netzText() { if (!G.rolle || !G.S || !G.S.sp[1]) return ''; const p = pingMs(); return `${Netz.direkt() ? 'Direkt von Handy zu Handy' : 'Über den Server'}${p === null ? '' : `, ${Math.round(p)} ms`}`; }
+function netzPunkt() { const p = pingMs(), b = $('#mehr'), n = !G.rolle || !G.S || !G.S.sp[1] || p === null ? '' : p < 120 ? 'gut' : p < 350 ? 'mittel' : 'schlecht'; if (b.dataset.netz !== n) b.dataset.netz = n; const e = $('#netzinfo'); if (e) e.textContent = netzText(); }
 let takter = null;
 function taktStarten() {
   if (takter) return; let letzte = 0; const takt = () => {
     const t = Date.now();
     if (G.rolle === 'host' && G.motor) { G.motor.tick(); if (G.motor.S.sp[1] && G.motor.S.sp[1].da && t - G.gastDa > 20000) G.motor.weg(1); }
-    if (G.rolle === 'gast' && t - letzte > 2200) { letzte = t; if (G.S && G.S.sp[1] && G.S.sp[1].id === G.id) Netz.raus({ t: 'ping', z: t, rev: G.S.rev, ep: G.S.epoche }); else if (G.hallo) G.hallo(); for (const [k, o] of G.offen) { if (++o.n > 6) G.offen.delete(k); else Netz.raus({ t: 'a', k, a: o.a }); } }
+    // Spielstand noch nicht bestätigt? Gleich noch einmal schicken, statt auf den nächsten Ping zu warten
+    if (G.rolle === 'host' && G.motor && G.sDa && G.motor.S.sp[1] && G.motor.S.sp[1].da) { const S = G.motor.S; if ((G.sDa.rev !== S.rev || G.sDa.ep !== S.epoche) && G.sMal < 6 && t - G.sWann > 450 * (1 + G.sMal)) { G.sMal++; G.sWann = t; Netz.raus({ t: 'S', S }); } }
+    if (G.rolle === 'gast') {
+      const drin = G.S && G.S.sp[1] && G.S.sp[1].id === G.id;
+      if (t - letzte > (drin ? 1100 : 2200)) { letzte = t; if (drin) Netz.raus({ t: 'ping', z: t, rev: G.S.rev, ep: G.S.epoche, l: pingMs() ?? undefined }); else if (G.hallo) G.hallo(); }
+      for (const [k, o] of G.offen) if (o.a && t - (o.zuletzt || o.t) > Math.min(3000, 400 * (o.n + 1))) { if (++o.n > 10) G.offen.delete(k); else { o.zuletzt = t; Netz.raus({ t: 'a', k, a: o.a }); } }
+      if (drin) Netz.rtcFragen().catch(() => { });
+    }
+    netzPunkt();
     if (G.S && G.S.phase !== 'lobby' && G.S.sp[1]) Netz.wache(); uhrStellen(); statusZeigen();
   };
   try { const w = new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),200)'], { type: 'text/javascript' }))); w.onmessage = takt; takter = w; } catch (e) { takter = setInterval(takt, 200); }
@@ -136,7 +148,7 @@ const link = () => location.origin + location.pathname + '?raum=' + G.S.code + (
 async function teilen() { const u = link(), d = { title: 'Stiegenjagd', text: `${G.S.sp[0].name} fordert dich zur Stiegenjagd heraus!`, url: u }; if (navigator.share) { try { await navigator.share(d); return; } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(u); meldung('Link kopiert. Jetzt nur noch einfügen und schicken.'); } catch (e) { prompt('Diesen Link schicken:', u); } }
 function meldung(t) { fenster.innerHTML = `<p style="font-weight:650;margin-bottom:14px">${esc(t)}</p><button class="knopf" data-zu>Okay</button>`; fenster.showModal(); $('[data-zu]').onclick = () => fenster.close(); }
 $('#mehr').onclick = () => {
-  const s = (k, t) => `<button class="schalter" role="switch" aria-checked="${Ton.an[k]}" data-k="${k}">${t}</button>`; fenster.innerHTML = `<h2>Menü</h2>${s('musik', 'Musik')}${s('effekte', 'Geräusche')}${s('stimme', 'Poldi liest vor')}<button class="schalter" role="switch" aria-checked="${!!Buehne.sparsam}" id="spar">Sparmodus, falls es ruckelt</button><div class="stapel" style="margin-top:16px"><button class="knopf hell" id="r2">So geht’s</button>${G.rolle ? '<button class="link" id="raus">Spiel verlassen</button>' : ''}<button class="knopf" data-zu>Weiter</button></div>`;
+  const s = (k, t) => `<button class="schalter" role="switch" aria-checked="${Ton.an[k]}" data-k="${k}">${t}</button>`; fenster.innerHTML = `<h2>Menü</h2><p class="hinweis" id="netzinfo" style="margin-bottom:10px">${netzText()}</p>${s('musik', 'Musik')}${s('effekte', 'Geräusche')}${s('stimme', 'Poldi liest vor')}<button class="schalter" role="switch" aria-checked="${!!Buehne.sparsam}" id="spar">Sparmodus, falls es ruckelt</button><div class="stapel" style="margin-top:16px"><button class="knopf hell" id="r2">So geht’s</button>${G.rolle ? '<button class="link" id="raus">Spiel verlassen</button>' : ''}<button class="knopf" data-zu>Weiter</button></div>`;
   if (!fenster.open) fenster.showModal(); $('#spar').onclick = e => { Buehne.sparen(!Buehne.sparsam); e.target.setAttribute('aria-checked', !!Buehne.sparsam); Ton.spiel('klick'); }; $$('.schalter[data-k]', fenster).forEach(b => b.onclick = () => { const an = !Ton.an[b.dataset.k]; Ton.setze(b.dataset.k, an); b.setAttribute('aria-checked', an); Ton.spiel('klick'); }); $('[data-zu]').onclick = () => fenster.close(); $('#r2').onclick = () => { fenster.close(); regeln(); }; const r = $('#raus'); if (r) r.onclick = () => { if (r.dataset.s) { fenster.close(); verlassen(); } else { r.dataset.s = 1; r.textContent = 'Wirklich verlassen? Noch einmal tippen'; } };
 };
 
