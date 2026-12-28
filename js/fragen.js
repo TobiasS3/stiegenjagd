@@ -362,14 +362,12 @@ Von wem ist „Pulp Fiction“? | Quentin Tarantino | Martin Scorsese | Guy Ritc
 Wie viele Harry-Potter-Kinofilme gibt es? | 8 | 7 | 9 | 10 | Sieben Bücher, aber das letzte wurde auf zwei Filme aufgeteilt.
 Welche Fischart ist Nemo? | Clownfisch | Goldfisch | Doktorfisch | Kugelfisch | Dorie ist ein Paletten-Doktorfisch.
 Welches Haus hat in „Game of Thrones“ den Schattenwolf im Wappen? | Stark | Lennister | Targaryen | Baratheon | Ihr Spruch: „Der Winter naht.“
-Wie heißt der Drogenboss mit den Hühner-Restaurants in „Breaking Bad“? | Gustavo Fring | Saul Goodman | Hank Schrader | Tuco Salamanca | Seine Kette heißt Los Pollos Hermanos.
 In welcher Stadt spielt „Peaky Blinders“? | Birmingham | London | Liverpool | Dublin | Die Bande gab es um 1900 wirklich.
 Wie heißt der Ort, in dem „Stranger Things“ spielt? | Hawkins | Riverdale | Derry | Sunnydale | In Derry treibt der Clown aus „Es“ sein Unwesen.
 Welcher Superheld hat ein Schild aus Vibranium? | Captain America | Doctor Strange | Black Widow | Thor | Thor hat seinen Hammer Mjölnir.
 Wer spielt Jack Sparrow in „Fluch der Karibik“? | Johnny Depp | Orlando Bloom | Brad Pitt | Keanu Reeves | Vorbild für die Rolle war Gitarrist Keith Richards.
 Wie heißt die Firma in der Serie „The Office“ (US)? | Dunder Mifflin | Initech | Sterling Cooper | Wernham Hogg | Sie verkauft Papier in Scranton.
 Wer spielte in „Joker“ von 2019 die Hauptrolle? | Joaquin Phoenix | Heath Ledger | Jared Leto | Jack Nicholson | Er bekam dafür den Oscar, genau wie Ledger vor ihm.
-Wie heißt der Anwalt aus „Breaking Bad“, der eine eigene Serie bekam? | Saul Goodman | Mike Ehrmantraut | Jesse Pinkman | Harvey Specter | Die Serie heißt „Better Call Saul“.
 
 # UNT 5
 Wie heißt das Café in „Friends“? | Central Perk | MacLaren’s | Café Nervosa | Monk’s | MacLaren’s ist das Pub aus „How I Met Your Mother“.
@@ -403,11 +401,9 @@ Wer spielte 1961 den „Herrn Karl“? | Helmut Qualtinger | Fritz Muliar | Hein
 Welcher österreichische Regisseur drehte „Das weiße Band“ und „Liebe“? | Michael Haneke | Ulrich Seidl | Stefan Ruzowitzky | Wolfgang Murnberger | „Liebe“ bekam 2013 den Oscar als bester fremdsprachiger Film.
 Wie heißt der Bordcomputer in „2001: Odyssee im Weltraum“? | HAL 9000 | Skynet | Mother | WOPR | Verschiebt man jeden Buchstaben um eins, wird aus HAL genau IBM.
 Welcher österreichische Film gewann 2008 den Oscar? | Die Fälscher | Revanche | Komm, süßer Tod | Hundstage | Regie: Stefan Ruzowitzky.
-Welche Serie hat eine Folge mit dem Titel „Ozymandias“, die oft als beste Serienfolge gilt? | Breaking Bad | Die Sopranos | Lost | The Wire | Benannt nach einem Gedicht über einen gefallenen Herrscher.
 Wie heißt die Insel in „Jurassic Park“? | Isla Nublar | Isla Sorna | Skull Island | Tortuga | Isla Sorna ist die zweite Insel und kommt erst in Teil zwei vor.
 Wer komponierte die Filmmusik zu „Der Herr der Ringe“? | Howard Shore | Hans Zimmer | John Williams | James Horner | Er bekam dafür drei Oscars.
 Welcher Film gewann 2020 als erster nicht englischsprachiger den Oscar als bester Film? | Parasite | Roma | Liebe | Tiger & Dragon | Von Bong Joon-ho aus Südkorea.
-In welcher Stadt spielt „Breaking Bad“? | Albuquerque | El Paso | Phoenix | Las Vegas | Im Bundesstaat New Mexico.
 Wer führte bei „Alien“ und „Blade Runner“ Regie? | Ridley Scott | James Cameron | Stanley Kubrick | John Carpenter | James Cameron drehte erst „Aliens“, den zweiten Teil.
 Welcher Österreicher spielte 1981 die Hauptrolle in „Mephisto“? | Klaus Maria Brandauer | Oskar Werner | Maximilian Schell | Curd Jürgens | Der Film gewann den Oscar für Ungarn.
 Wie heißt die Hauptfigur in „Taxi Driver“? | Travis Bickle | Jake LaMotta | Tony Montana | Henry Hill | Gespielt von Robert De Niro, der dafür wirklich Taxi fuhr.

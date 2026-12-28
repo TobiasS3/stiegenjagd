@@ -179,7 +179,7 @@ const GREIF = [
 ['Welche Lieder sind von Metallica?',['One','Enter Sandman','Fuel','Nothing Else Matters','Battery','The Unforgiven','Seek & Destroy'],['Thunderstruck','Paranoid','Ace of Spades','Chop Suey!','Bohemian Rhapsody']],
 ['Was sind olympische Wintersportarten?',['Biathlon','Curling','Skeleton','Bob','Eishockey','Skispringen','Snowboard'],['Judo','Rudern','Klettern','Squash','Fechten']],
 ['Welche Spiele sind von Nintendo?',['Mario Kart','Zelda','Splatoon','Animal Crossing','Metroid','Donkey Kong','Super Smash Bros.'],['Sonic','Crash Bandicoot','Halo','God of War','Tomb Raider']],
-['Welche Formel-1-Fahrer wurden Weltmeister?',['Max Verstappen','Lewis Hamilton','Niki Lauda','Sebastian Vettel','Kimi Räikkönen','Nico Rosberg','Jochen Rindt'],['Gerhard Berger','Charles Leclerc','Daniel Ricciardo','Mick Schumacher','Alexander Wurz']],
+['Welche Formel-1-Fahrer wurden Weltmeister?',['Max Verstappen','Lewis Hamilton','Niki Lauda','Sebastian Vettel','Kimi Räikkönen','Nico Rosberg','Jochen Rindt'],['Gerhard Berger','Juan Pablo Montoya','Daniel Ricciardo','Mick Schumacher','Alexander Wurz']],
 ['Welche Pokémon gibt es seit der ersten Generation?',['Pikachu','Glurak','Mewtu','Relaxo','Evoli','Gengar','Karpador'],['Lucario','Togepi','Garchomp','Rayquaza','Plinfa']],
 ['Was gibt es in Minecraft wirklich?',['Creeper','Enderdrache','Redstone','Lohe','Netherit','Axolotl','Amboss'],['Kupferdrache','Vampir','Laserschwert','Einhorn','Rubinschwert']],
 ['Was sind Linux-Befehle?',['ls','grep','chmod','mkdir','sudo','cat','touch'],['dir /w','ipconfig','cls','select','regedit'],'SYTB'],

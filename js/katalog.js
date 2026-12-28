@@ -38,7 +38,7 @@ SCHNAPP.push(...HTL_SCHNAPP, ...SCHNAPP_MEHR, ...HTL_SCHNAPP2); GREIF.push(...GR
 (function bauen() {
   // 1. Textfragen
   let kat, stufe;
-  (FRAGEN_TEXT + '\n' + HTL_TEXT + '\n' + HTL_TEXT2).split('\n').forEach(z => {
+  (FRAGEN_TEXT + '\n' + HTL_TEXT + '\n' + HTL_TEXT2 + '\n' + FILM_TEXT).split('\n').forEach(z => {
     z = z.trim(); if (!z) return;
     if (z[0] === '#') { const t = z.slice(1).trim().split(' '); kat = t[0]; stufe = +t[1]; return; }
     const t = z.split('|').map(x => x.trim());
