@@ -1,6 +1,6 @@
 # Stiegenjagd
 
-**Das Quizduell für zwei bis vier am Handy.** Wer zuerst oben ist, gewinnt.
+**Das Quizduell für zwei bis fünf am Handy.** Wer zuerst oben ist, gewinnt.
 
 Spielen: https://tobiass3.github.io/stiegenjagd/
 
@@ -16,6 +16,8 @@ Der Host lässt die Seite offen, denn sein Handy leitet das Spiel. Lädt jemand 
 - **HTL-Höllenlabor:** Im 3. Stock wählt man ein Fach statt einem Thema: Netzwerktechnik, SYTB (Betriebssysteme), SYTE (Elektronik), IT-Sicherheit, Programmieren oder Medientechnik.
 - **Falsch:** Der Gegner darf die Frage übernehmen. Richtig bringt ihm Stufen, falsch schickt ihn ans **Strafrad**. Er darf auch passen. War ein 50:50 im Spiel, bekommt er eine neue Frage. **Ab drei Spielern** dürfen alle anderen übernehmen. Wollen mehrere, entscheidet eine schnelle Kopfrechnung.
 - **Risiko:** Nach dem Betreten einer neuen Welt wählt man einmal 1, 3, 5 oder 10 Stufen. Die 10 geht dreimal pro Partie und ist nie Erdkunde. Die zweite 10er hat sechs Antworten und zählt 12.
+- **Blitz, Gold, Automat:** Schnelle richtige Antworten bringen 1 Stufe extra, Goldene Fragen zählen doppelt, und wer ein Spiel gewinnt, dreht am Glücksautomat.
+- **Level und Erfolge** bleiben am eigenen Handy gespeichert.
 - **Jackpot:** Ab und zu gibt es für eine richtige Antwort 1 bis 3 Stufen geschenkt.
 - **Serie:** Ab der zweiten richtigen Antwort in Folge gibt es 1, 2, dann 3 Stufen extra.
 - **Rad:** Jedes Thema bringt ein Stück. Alle sechs bringen 6 Stufen, ein Extra (Turbo, Zweite Chance, Nebel, Zeitdruck oder 50:50) und die nächste Frage zählt doppelt, dann beginnt ein neues Rad.
@@ -27,6 +29,7 @@ Der Host lässt die Seite offen, denn sein Handy leitet das Spiel. Lädt jemand 
   - K.-o.-Runde: zwei Antworten, zwei Leben
   - Greif zu: 15 Felder, acht stimmen, wer falsch greift, ist raus
   - Heiße Kette: Punkte sammeln und rechtzeitig sichern
+  - Die Bombe, Münzregen, Reaktion, Stopp die Uhr, Merk dir das, Zahlenjagd, Emoji-Rätsel, Wortsalat, Farbenchaos, Tipp-Schlacht
   - Schätzduell, Blitzrunde, Bild-Puzzle, Reihenfolge, Finde alle und selten das Karten-Duell
 - **Zurückschicken:** Ab dem HTL-Höllenlabor darf man dreimal einen Gegner hinunterschicken, statt selbst zu steigen.
 - **Erwischt:** Wer genau beim Gegner landet, wirft ihn 3 Stufen zurück.

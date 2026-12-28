@@ -1,4 +1,4 @@
-/* Stiegenjagd – Verbindung zwischen zwei bis vier Geräten
+/* Stiegenjagd – Verbindung zwischen zwei bis fünf Geräten
    1. Alle finden sich über öffentliche MQTT-Server. Fällt einer aus, läuft es über den anderen weiter.
    2. Danach baut jeder Gast eine Direktverbindung zum Handy vom Host auf (WebRTC). Die ist viel schneller, die Server sind dann nur noch Reserve.
    ?local  -> Testmodus im selben Browser (zwei Tabs), ohne Internet */

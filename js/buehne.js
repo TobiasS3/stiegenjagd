@@ -1,11 +1,11 @@
 /* Stiegenjagd – die 3D-Neontreppe (three.js)
    Fast alles leuchtet selbst, es braucht also kaum Licht und bleibt schnell.
    Alles ist auf wenige Zeichenaufrufe zusammengefasst, damit es am Handy flüssig bleibt. */
-import * as T from '../lib/three.min.js?v=20261228v';
-import { WELT, wandbild, neon } from './welten.js?v=20261228v';
+import * as T from '../lib/three.min.js?v=20261228x';
+import { WELT, wandbild, neon } from './welten.js?v=20261228x';
 
 const INNEN = 2.7, AUSSEN = 5, WAND = 5.05, PRO_RUNDE = 20, HOCH = .36, SCHRITT = Math.PI * 2 / PRO_RUNDE, MITTE = (INNEN + AUSSEN) / 2;
-const FIGUR = ['#ff3d6e', '#16c8ff', '#d0ff2b', '#ff9b21'];
+const FIGUR = ['#ff3d6e', '#16c8ff', '#d0ff2b', '#ff9b21', '#b98aff'];
 const SPEZ = { aufzug: ['#2bff88', 'Aufzug'], rutsche: ['#ff3d3d', 'Rutsche'], geschenk: ['#ffd23f', 'Geschenk'], wackel: ['#c9a2ff', 'Wackelstufe'] };
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -18,7 +18,7 @@ const B = {
     const s = this.s = new T.Scene(); s.background = new T.Color(WELT[1].dunst); s.fog = new T.Fog(WELT[1].dunst, 7, 24);
     this.k = new T.PerspectiveCamera(58, 1, .1, 60); this.kPos = new T.Vector3(0, 3, 0); this.kZiel = new T.Vector3(0, 2, 4); this.k.position.copy(this.kPos);
     s.add(new T.HemisphereLight('#ffffff', '#b48cff', 2.7)); const d = new T.DirectionalLight('#ffffff', 1.7); d.position.set(2, 10, 3); s.add(d); this.welle = { value: new T.Vector4(-99, 0, 0, 0) }; this.wt = [];
-    this.haus = new T.Group(); s.add(this.haus); [0, 1, 2, 3].forEach(i => this.figuren.push(this.figurBauen(i))); this.extrasBauen(); this.figurArt(0, 0); this.figurArt(1, 1); this.figurArt(2, 2); this.figurArt(3, 3);
+    this.haus = new T.Group(); s.add(this.haus); [0, 1, 2, 3, 4].forEach(i => this.figuren.push(this.figurBauen(i))); this.extrasBauen(); this.figurArt(0, 0); this.figurArt(1, 1); this.figurArt(2, 2); this.figurArt(3, 3); this.figurArt(4, 4);
     this.zielSchilder = [1, 3, 5, 10].map(n => { const sp = new T.Sprite(new T.SpriteMaterial({ map: this.schildText(String(n), '#12062a', '#ffd23f', 128), depthTest: false, transparent: true })); sp.scale.set(.62, .62, 1); sp.visible = false; sp.renderOrder = 5; s.add(sp); return sp; });
     addEventListener('resize', () => this.groesse()); this.groesse(); this.weltNr = 1; this.aufbauen(68, [6, 14, 35, 45, 56], {});
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.verloren = true; }); canvas.addEventListener('webglcontextrestored', () => { this.verloren = false; });
@@ -155,7 +155,7 @@ const B = {
     const lauf = f.sprung ? Math.sin(performance.now() / 55) * .1 : 0; f.fuesse[0].position.z = .04 + lauf; f.fuesse[1].position.z = .04 - lauf; const zu = (t * .31 + i * .4) % 1 < .035 || f.art === 'lachen'; f.augen.forEach(a => a.scale.y = zu ? .12 : f.art === 'bang' ? 1.35 : 1); f.mund.rotation.z = ['traurig', 'bang'].includes(f.art) || (f.sprung && f.sprung.nach < f.sprung.von) ? 0 : Math.PI; f.mund.scale.setScalar(['jubel', 'lachen'].includes(f.art) ? 1.5 : 1);
   },
   spieler(i, name) { if (!this.ok) return; const f = this.figuren[i]; f.g.visible = !!name; if (f.nameText === name || !name) return; f.nameText = name; if (f.name) { f.g.remove(f.name); f.name.material.map.dispose(); f.name.material.dispose(); } f.name = new T.Sprite(new T.SpriteMaterial({ map: this.schildText(name, FIGUR[i], '#ffffff', 96, 380), transparent: true, depthTest: false })); f.name.scale.set(1.18, .3, 1); f.name.position.y = 1.95; f.name.renderOrder = 4; f.g.add(f.name); this.stelle(f, f.pos); },
-  stelle(f, p) { const l = this.figuren.filter(x => x === f || (x.g.visible && Math.abs(x.pos - p) < .6)), n = l.length, k = l.indexOf(f), o = this.ort(p + (k - (n - 1) / 2) * (n > 3 ? .29 : n > 2 ? .36 : .58), MITTE + (n > 2 && k % 2 ? .52 : .3)); /* stehen mehrere auf einer Stufe, rücken sie zusammen */ f.g.position.set(o.x, Math.round(p) * HOCH, o.z); if (f.name) f.name.position.y = 1.98 + k * (n > 3 ? .29 : .32); const w = p * SCHRITT; f.g.rotation.y = -w + Math.PI + Math.PI / 2 + (f.drehung || 0); },
+  stelle(f, p) { const l = this.figuren.filter(x => x === f || (x.g.visible && Math.abs(x.pos - p) < .6)), n = l.length, k = l.indexOf(f), o = this.ort(p + (k - (n - 1) / 2) * (n > 4 ? .23 : n > 3 ? .29 : n > 2 ? .36 : .58), MITTE + (n > 2 && k % 2 ? .52 : .3)); /* stehen mehrere auf einer Stufe, rücken sie zusammen */ f.g.position.set(o.x, Math.round(p) * HOCH, o.z); if (f.name) f.name.position.y = 1.98 + k * (n > 3 ? .29 : .32); const w = p * SCHRITT; f.g.rotation.y = -w + Math.PI + Math.PI / 2 + (f.drehung || 0); },
   setze(i, p) { if (!this.ok) return; const f = this.figuren[i]; if (f.sprung) f.sprung = null; f.pos = p; this.figuren.forEach(x => this.stelle(x, x.pos)); },
   bewege(i, von, nach, beiSchritt, gleit) { // hüpft Stufe für Stufe, Dauer passt zur Spielleitung
     const n = Math.abs(nach - von), dauer = Math.min(3.6, .3 * n) * 1000; return new Promise(ok => { const f = this.ok ? this.figuren[i] : {}; f.pos = von; const j = { von, nach, t0: performance.now(), dauer, n, letzte: 0, fertig: ok, beiSchritt, gleit }; if (gleit && this.ok) this.gefuehl(i, gleit === 'rutsche' ? 'sitz' : 'jubel', dauer / 1000); if (this.ok) { f.sprung = j; } const l = setInterval(() => { const q = Math.min(1, (performance.now() - j.t0) / dauer), s = Math.floor(q * n + .02); while (j.letzte < s) { j.letzte++; if (this.ok) { const wo = von + Math.sign(nach - von) * j.letzte; this.ring(wo); if (nach > von) this.funken(i, { n: 7, kraft: .5, hoch: .15, dauer: .7, gross: .13, farben: [WELT[this.weltBei(wo)].a, WELT[this.weltBei(wo)].b, '#ffffff'] }); } beiSchritt && beiSchritt(j.letzte, von + Math.sign(nach - von) * j.letzte); } if (q >= 1) { clearInterval(l); if (this.ok && f.sprung === j) { f.sprung = null; f.pos = nach; this.figuren.forEach(x => this.stelle(x, x.pos)); } ok(); } }, 30); });
@@ -174,7 +174,7 @@ const B = {
   wackeln(x) { if (!ruhig) this.wackel = x; },
   zoom(x) { this.zoomSoll = x; },
   extrasBauen() {
-    this.regen = []; this.ringNr = 0; this.zoomIst = this.zoomSoll = 1; this.wackel = 0; this.ringe = [0, 1, 2, 3].map(() => { const m = new T.Mesh(new T.TorusGeometry(.42, .035, 5, 24), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending })); m.rotation.x = Math.PI / 2; m.visible = false; this.s.add(m); return m; });
+    this.regen = []; this.ringNr = 0; this.zoomIst = this.zoomSoll = 1; this.wackel = 0; this.ringe = [0, 1, 2, 3, 4].map(() => { const m = new T.Mesh(new T.TorusGeometry(.42, .035, 5, 24), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending })); m.rotation.x = Math.PI / 2; m.visible = false; this.s.add(m); return m; });
     this.schutz = new T.Mesh(new T.SphereGeometry(.85, 20, 14), new T.MeshBasicMaterial({ color: '#7fd4ff', transparent: true, opacity: .35, depthWrite: false, blending: T.AdditiveBlending })); this.schutz.visible = false; this.s.add(this.schutz);
     const v = []; for (let i = 0; i < 90; i++) v.push((Math.random() - .5) * 7, Math.random() * 7, (Math.random() - .5) * 7); const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); this.staub = new T.Points(g, new T.PointsMaterial({ color: '#ffe9b8', size: .11, map: this.punktBild(), transparent: true, opacity: .9, depthWrite: false, blending: T.AdditiveBlending })); this.staub.frustumCulled = false; this.s.add(this.staub);
     // Scheinwerferstrahlen, die durch den Schacht schwenken
@@ -183,7 +183,7 @@ const B = {
     // Krone für den, der gerade vorne liegt
     const kr = this.krone = new T.Group(), gm = new T.MeshLambertMaterial({ color: '#ffd23f', emissive: '#a86e00' }); kr.add(new T.Mesh(new T.CylinderGeometry(.15, .13, .09, 14, 1, true), new T.MeshLambertMaterial({ color: '#ffd23f', emissive: '#a86e00', side: T.DoubleSide }))); for (let k = 0; k < 6; k++) { const z = new T.Mesh(new T.SphereGeometry(.036, 6, 5), gm), w = k * Math.PI / 3; z.position.set(Math.cos(w) * .15, .085, Math.sin(w) * .15); kr.add(z); } const ks = this.halo('#ffd23f'); ks.scale.set(.9, .9, 1); kr.add(ks); kr.visible = false; this.s.add(kr);
     // Flammen für Spieler mit einer Serie
-    this.feuer = [0, 1, 2, 3].map(() => { const N = 26, g = new T.BufferGeometry(), p = [], c = []; for (let k = 0; k < N; k++) { p.push(0, -99, 0); const f = new T.Color(['#ff3d1f', '#ff8a1f', '#ffd23f'][k % 3]); c.push(f.r, f.g, f.b); } g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); const m = new T.Points(g, new T.PointsMaterial({ size: .34, map: this.punktBild(), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); m.frustumCulled = false; m.visible = false; this.s.add(m); return { m, an: false }; });
+    this.feuer = [0, 1, 2, 3, 4].map(() => { const N = 26, g = new T.BufferGeometry(), p = [], c = []; for (let k = 0; k < N; k++) { p.push(0, -99, 0); const f = new T.Color(['#ff3d1f', '#ff8a1f', '#ffd23f'][k % 3]); c.push(f.r, f.g, f.b); } g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); const m = new T.Points(g, new T.PointsMaterial({ size: .34, map: this.punktBild(), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); m.frustumCulled = false; m.visible = false; this.s.add(m); return { m, an: false }; });
   },
   tuerAuf(an) { this.tuerSoll = an ? 1 : 0; },
 
