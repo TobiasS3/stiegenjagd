@@ -398,3 +398,4 @@ dialog ul { padding-left: 20px; display: grid; gap: 5px; }
 @media (max-height: 700px) { #tafel:has(.warte.knapp) .bild { height: 16dvh; } #tafel:has(.warte.knapp) .stand { padding: 6px 12px; margin-bottom: 7px; } }
 @media (max-height: 700px) { .liste.klein.drei:not(.vier) div { padding: 2px 10px; font-size: 13px; line-height: 1.15; } .liste.klein.drei { gap: 3px !important; } .bonuskopf.drei ~ .erg div { padding: 6px 12px; } #tafel:has(.warte.knapp) .warte.knapp { padding: 0; } }
 .warte.knapp { padding: 0; }
+.werte.drei th i { display: block; margin: 0 auto 3px; } .werte.vier th { font-size: 12px; } .topkat svg { width: 24px; height: 24px; vertical-align: middle; }
