@@ -231,6 +231,8 @@ Welche Stadt zerstörten die Römer 146 vor Christus nach drei Kriegen? | Kartha
 Wie hieß das Flugzeug, das die Atombombe auf Hiroshima abwarf? | Enola Gay | Bockscar | Memphis Belle | Spruce Goose | Lucky Lady | Air Force One | Benannt nach der Mutter des Piloten. Bockscar flog nach Nagasaki.
 
 # NAT 1
+Welche Sprache gestaltet das Aussehen einer Webseite? | CSS | SQL | HTML | PHP | HTML baut die Struktur, CSS macht sie schön.
+Wie viele Bit hat ein Byte? | 8 | 4 | 10 | 16 | Damit gehen 256 verschiedene Werte.
 Wie heißt der Stecker an einem normalen Netzwerkkabel? | RJ45 | HDMI | USB-C | VGA | Im LAN steckt er in Router, Switch und PC.
 Wie nennt man Betrug mit gefälschten E-Mails? | Phishing | Fishing | Streaming | Hosting | Man soll dabei Passwörter „herausfischen“.
 Wofür steht LAN? | Local Area Network | Large Access Node | Long Air Network | Linked App Net | WLAN ist dasselbe ohne Kabel.
@@ -254,6 +256,13 @@ Wie viele Planeten hat unser Sonnensystem? | 8 | 7 | 9 | 12 | Pluto zählt seit 
 Welches Organ pumpt das Blut durch den Körper? | Herz | Lunge | Leber | Niere | Rund 100.000 Schläge pro Tag.
 
 # NAT 3
+Welche dieser IP-Adressen ist privat? | 192.168.1.10 | 8.8.8.8 | 172.217.4.1 | 1.1.1.1 | Der ganze Bereich 192.168 ist für Heimnetze reserviert.
+Wie viele Hosts passen in ein /24-Netz? | 254 | 256 | 128 | 512 | Netzadresse und Broadcast fallen weg.
+Auf welcher OSI-Schicht arbeitet ein normaler Switch? | Schicht 2 | Schicht 1 | Schicht 3 | Schicht 7 | Er schaut auf die MAC-Adressen.
+Wie lang ist eine IPv6-Adresse? | 128 Bit | 32 Bit | 48 Bit | 64 Bit | Eine IPv4-Adresse hat 32 Bit, eine MAC-Adresse 48.
+Welcher Linux-Befehl ändert die Rechte einer Datei? | chmod | chown | ls | sudo | chown ändert den Besitzer.
+Was ist hexadezimal FF in dezimal? | 255 | 256 | 128 | 15 | 15 mal 16 plus 15.
+Welche RAID-Art spiegelt die Daten auf zwei Platten? | RAID 1 | RAID 0 | RAID 5 | RAID 6 | Fällt eine Platte aus, ist alles noch da.
 Wie viele Schichten hat das OSI-Modell? | 7 | 4 | 5 | 8 | Ganz oben steht die Anwendungsschicht.
 Welche ist die unterste Schicht im OSI-Modell? | Bitübertragung | Vermittlung | Transport | Anwendung | Kabel, Stecker und Signale.
 Auf welcher OSI-Schicht arbeiten TCP und UDP? | Schicht 4 | Schicht 2 | Schicht 3 | Schicht 7 | Das ist die Transportschicht.

@@ -14,7 +14,7 @@ const PUNKTE = [1, 3, 5, 10];
 // Welche Fragen hinter welcher Zahl stecken: 5 mischt knifflig und schwer, 10 ist die Stufe 20 aus fragen.js
 const TOPF = { 1: [1], 3: [3], 5: [5, 10], 10: [20] };
 const KATALOG = {}, NACH_KAT = {};
-KAT_FOLGE.forEach(k => { NACH_KAT[k] = { 1: [], 3: [], 5: [], 10: [], 20: [] }; });
+KAT_FOLGE.forEach(k => { NACH_KAT[k] = { 1: [], 3: [], 5: [], 10: [], 20: [], 30: [] }; });
 
 function hash(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 // Zufall mit Startwert, damit beide Geräte dieselben falschen Antworten bekommen
@@ -62,6 +62,13 @@ function dazu(f) {
       if (KARTEN[karte].l[l[0]]) dazu({ id: 'm' + l[0], kat: 'GEO', stufe: l[5], art: 'karte', land: l[0], frage: 'Welches Land ist hier markiert?', opt: [l[1], ...andere(l, 'm')], info: 'Markiert war ' + l[1] + '.', bild: { karte, land: l[0] } });
     }
   });
+  // GeoProfi: Tabellen, Flaggen und Einzelfragen (Stufe 30)
+  PROFI_TABELLEN.forEach(([frage, info, text]) => {
+    const l = text.split('|').map(z => { const i = z.includes('=') ? z.indexOf('=') : z.indexOf(' '); return [z.slice(0, i), z.slice(i + 1)]; });
+    l.forEach(([x, y]) => { const q = frage.replace('{x}', x); dazu({ id: 'x' + hash(q), kat: 'GEO', stufe: 30, art: 'text', frage: q, opt: [y, ...mischen(l.map(e => e[1]).filter(e => e !== y), zufallAus(q)).slice(0, 5)], info: info.replaceAll('{x}', x).replaceAll('{y}', y) }); });
+  });
+  PROFI_FLAGGEN.forEach(([c, n]) => dazu({ id: 'y' + c, kat: 'GEO', stufe: 30, art: 'flagge', land: c, frage: 'Welches Land hat diese Flagge?', opt: [n, ...mischen(PROFI_FLAGGEN.map(e => e[1]).filter(e => e !== n), zufallAus('y' + c)).slice(0, 5)], info: 'Das ist die Flagge von ' + n + '.', bild: { datei: 'flaggen/' + c + '.svg' } }));
+  PROFI_TEXT.trim().split('\n').forEach(z => { const t = z.split('|').map(x => x.trim()); if (t.length !== 8) { console.warn('GeoProfi-Zeile passt nicht:', z); return; } dazu({ id: 'z' + hash(t[0]), kat: 'GEO', stufe: 30, art: 'text', frage: t[0], opt: t.slice(1, 7), info: t[7] }); });
   // 4. Bundesländer
   const bl = { Burgenland: ['Burgenland', 1], Carinthia: ['Kärnten', 3], 'Lower Austria': ['Niederösterreich', 3], Salzburg: ['Salzburg', 1], Styria: ['Steiermark', 3], Tyrol: ['Tirol', 1], 'Upper Austria': ['Oberösterreich', 1], Vienna: ['Wien', 1], Vorarlberg: ['Vorarlberg', 1] };
   Object.keys(bl).forEach(k => {

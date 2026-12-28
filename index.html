@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Stiegenjagd – das Quizduell für zwei</title>
-<meta name="description" content="Zwei Spieler, ein Stiegenhaus: Wer zuerst am Dachboden ist, gewinnt. Über 800 Fragen, Bonusrunden und ein Link zum Mitspielen.">
-<meta name="theme-color" content="#0d2723">
+<meta name="description" content="Fünf Welten, eine Neontreppe, zwei Spieler. Über 1200 Fragen, Duelle und ein Link zum Mitspielen.">
+<meta name="theme-color" content="#0b0420">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="Stiegenjagd – spiel mit!">
-<meta property="og:description" content="Das Quizduell im Stiegenhaus. Link antippen und los.">
+<meta property="og:description" content="Die Neon-Quizshow für zwei. Link antippen und los.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261228e">
+<link rel="stylesheet" href="css/style.css?v=20261228f">
 </head>
 <body>
 <canvas id="buehne" aria-hidden="true"></canvas>
@@ -22,21 +22,25 @@
 <main id="app"></main>
 <div id="blase" hidden></div>
 <section id="tafel" hidden aria-live="polite"></section>
+<div id="blitz" aria-hidden="true"></div>
+<canvas id="funken" aria-hidden="true"></canvas>
 <div id="knall" hidden aria-hidden="true"></div>
 <div id="decke" hidden></div>
 <dialog id="fenster"></dialog>
 <div id="drehen">Bitte dreh dein Handy ins Hochformat.</div>
 <noscript>Für die Stiegenjagd muss JavaScript eingeschaltet sein.</noscript>
 <script src="lib/mqtt.min.js"></script>
-<script src="js/fragen.js?v=20261228e"></script>
-<script src="js/bilder.js?v=20261228e"></script>
-<script src="js/geo.js?v=20261228e"></script>
-<script src="js/bonus.js?v=20261228e"></script>
-<script src="js/katalog.js?v=20261228e"></script>
-<script src="js/motor.js?v=20261228e"></script>
-<script src="js/netz.js?v=20261228e"></script>
-<script src="js/ton.js?v=20261228e"></script>
-<script type="module" src="js/buehne.js?v=20261228e"></script>
-<script type="module" src="js/app.js?v=20261228e"></script>
+<script src="js/fragen.js?v=20261228f"></script>
+<script src="js/bilder.js?v=20261228f"></script>
+<script src="js/geo.js?v=20261228f"></script>
+<script src="js/bonus.js?v=20261228f"></script>
+<script src="js/schnapp.js?v=20261228f"></script>
+<script src="js/geoprofi.js?v=20261228f"></script>
+<script src="js/katalog.js?v=20261228f"></script>
+<script src="js/motor.js?v=20261228f"></script>
+<script src="js/netz.js?v=20261228f"></script>
+<script src="js/ton.js?v=20261228f"></script>
+<script type="module" src="js/buehne.js?v=20261228f"></script>
+<script type="module" src="js/app.js?v=20261228f"></script>
 </body>
 </html>

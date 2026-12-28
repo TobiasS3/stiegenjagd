@@ -1,0 +1,73 @@
+/* Stiegenjagd – die Wandbilder der fünf Welten, live auf ein Canvas gemalt (keine Bilddateien nötig).
+   Jedes Bild ist 1024×1024 groß und lässt sich nahtlos aneinanderreihen. */
+export const WELT = [
+  { name: 'Keller', a: '#ff8a1f', b: '#ffd23f', dunst: '#190a12', stein: '#3a1626', teil: '#ffb347' },
+  { name: 'Neon-Disco', a: '#ff2fd0', b: '#21e6ff', dunst: '#17052e', stein: '#35105a', teil: '#ff8df0' },
+  { name: 'Dschungel', a: '#2bff88', b: '#c8ff3d', dunst: '#03200f', stein: '#0c4128', teil: '#d7ff70' },
+  { name: 'Eispalast', a: '#4fd8ff', b: '#e6fbff', dunst: '#062445', stein: '#13508a', teil: '#ffffff' },
+  { name: 'Weltall', a: '#a66bff', b: '#ffcf3d', dunst: '#08051f', stein: '#2a1a6b', teil: '#ffffff' }
+];
+const G = 1024;
+let z = 1; const zu = () => (z = (z * 16807) % 2147483647) / 2147483647, zw = (a, b) => a + zu() * (b - a);
+
+function rund(g, x, y, r, mal) { // am Rand auch auf der Gegenseite malen, damit keine Naht entsteht
+  for (const dx of [-G, 0, G]) for (const dy of [-G, 0, G]) if (x + dx > -r && x + dx < G + r && y + dy > -r && y + dy < G + r) { g.save(); g.translate(x + dx, y + dy); mal(g); g.restore(); }
+}
+function neon(g, farbe, dick, pfad) { // Leuchtröhre: weicher Schein, Farbe, heller Kern
+  g.lineCap = g.lineJoin = 'round'; g.beginPath(); pfad(g); g.strokeStyle = farbe;
+  g.globalAlpha = .13; g.lineWidth = dick * 6; g.stroke(); g.lineWidth = dick * 3.6; g.stroke(); g.globalAlpha = .3; g.lineWidth = dick * 2; g.stroke();
+  g.globalAlpha = 1; g.lineWidth = dick; g.stroke(); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = dick * .35; g.stroke();
+}
+function schein(g, x, y, r, farbe, staerke = .5) { rund(g, x, y, r, g => { const v = g.createRadialGradient(0, 0, 0, 0, 0, r); v.addColorStop(0, farbe); v.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'lighter'; g.globalAlpha = staerke; g.fillStyle = v; g.fillRect(-r, -r, r * 2, r * 2); }); }
+const stern = (g, r, n = 5, q = .45) => { for (let i = 0; i <= n * 2; i++) { const w = i * Math.PI / n - Math.PI / 2, s = i % 2 ? r * q : r; g[i ? 'lineTo' : 'moveTo'](Math.cos(w) * s, Math.sin(w) * s); } };
+
+const MALE = [
+  g => { // Keller: Ziegel, Rohre und Leuchtschilder
+    for (let y = 0; y < 32; y++) for (let x = -1; x < 16; x++) { const v = zu(); g.fillStyle = `hsl(${338 + v * 26},${38 + v * 16}%,${10 + v * 8}%)`; g.fillRect(x * 64 + (y % 2) * 32 + 2, y * 32 + 2, 60, 28); }
+    schein(g, 220, 300, 330, '#ff7a1a', .55); schein(g, 760, 760, 360, '#ff3d6e', .45); schein(g, 800, 200, 260, '#ffb347', .4);
+    [[118, '#5b2f3c'], [900, '#4b2a45']].forEach(([x, f]) => { const v = g.createLinearGradient(x - 26, 0, x + 26, 0); v.addColorStop(0, '#1a0a12'); v.addColorStop(.35, f); v.addColorStop(.5, '#b9788a'); v.addColorStop(1, '#14070d'); g.fillStyle = v; g.fillRect(x - 26, 0, 52, G); for (let y = 90; y < G; y += 256) { g.fillStyle = '#2b1019'; g.fillRect(x - 34, y, 68, 26); g.fillStyle = '#ffb347'; g.fillRect(x - 34, y + 11, 68, 4); } });
+    rund(g, 330, 330, 200, g => neon(g, '#ff8a1f', 9, g => { g.moveTo(-90, 60); g.lineTo(0, -70); g.lineTo(90, 60); g.moveTo(-90, 120); g.lineTo(0, -10); g.lineTo(90, 120); }));
+    rund(g, 700, 250, 200, g => { neon(g, '#ffd23f', 8, g => { g.moveTo(30, -110); g.lineTo(-45, 15); g.lineTo(5, 15); g.lineTo(-25, 110); g.lineTo(60, -25); g.lineTo(8, -25); g.closePath(); }); });
+    rund(g, 560, 760, 240, g => { neon(g, '#ff3d6e', 9, g => { g.arc(0, 0, 105, 0, 7); }); neon(g, '#ffd23f', 7, g => { g.moveTo(-38, -32); g.arc(0, -32, 38, Math.PI, .6); g.lineTo(2, 22); g.moveTo(2, 58); g.lineTo(2, 60); }); });
+    rund(g, 250, 830, 160, g => neon(g, '#21e6ff', 7, g => { g.rect(-70, -46, 140, 92); g.moveTo(-40, 0); g.lineTo(-10, 0); g.moveTo(-25, -15); g.lineTo(-25, 15); g.moveTo(28, 8); g.arc(24, 8, 5, 0, 7); g.moveTo(52, -8); g.arc(47, -8, 5, 0, 7); }));
+  },
+  g => { // Neon-Disco: Equalizer, Platten, Noten, Lichtstreifen
+    const v = g.createLinearGradient(0, 0, 0, G); v.addColorStop(0, '#2a0850'); v.addColorStop(.5, '#4a0d6e'); v.addColorStop(1, '#2a0850'); g.fillStyle = v; g.fillRect(0, 0, G, G);
+    for (let i = 0; i < 8; i++) { g.globalAlpha = .12; g.fillStyle = i % 2 ? '#21e6ff' : '#ff2fd0'; g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128 + 60, 0); g.lineTo(i * 128 + 60, G); g.lineTo(i * 128, G); g.fill(); } g.globalAlpha = 1;
+    [0, 512].forEach(o => { for (let i = 0; i < 32; i++) { const h = 3 + Math.floor(Math.abs(Math.sin(i * .7 + o)) * 7 + zu() * 3); for (let k = 0; k < h; k++) { g.fillStyle = `hsl(${310 - k * 13},100%,${62 - k}%)`; g.globalAlpha = .9; g.fillRect(i * 32 + 4, o + 500 - k * 16, 24, 11); } } }); g.globalAlpha = 1;
+    schein(g, 250, 200, 300, '#ff2fd0', .5); schein(g, 760, 700, 340, '#21e6ff', .45); schein(g, 780, 130, 240, '#7a3dff', .6);
+    [[230, 170, '#ff2fd0'], [770, 690, '#21e6ff']].forEach(([x, y, f]) => rund(g, x, y, 200, g => { g.fillStyle = '#0c0318'; g.beginPath(); g.arc(0, 0, 118, 0, 7); g.fill(); for (let r = 50; r < 112; r += 12) { g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); } neon(g, f, 8, g => g.arc(0, 0, 120, 0, 7)); g.fillStyle = f; g.beginPath(); g.arc(0, 0, 36, 0, 7); g.fill(); g.fillStyle = '#0c0318'; g.beginPath(); g.arc(0, 0, 7, 0, 7); g.fill(); }));
+    rund(g, 740, 170, 170, g => neon(g, '#ffe23f', 9, g => { g.moveTo(-40, 70); g.lineTo(-40, -70); g.lineTo(60, -95); g.lineTo(60, 45); g.moveTo(-40, 70); g.ellipse(-64, 72, 24, 17, -.3, 0, 7); g.moveTo(60, 45); g.ellipse(36, 47, 24, 17, -.3, 0, 7); }));
+    rund(g, 270, 690, 170, g => { neon(g, '#ff2fd0', 9, g => { g.moveTo(0, 80); g.bezierCurveTo(-130, -10, -80, -105, 0, -42); g.bezierCurveTo(80, -105, 130, -10, 0, 80); }); });
+    for (let i = 0; i < 16; i++) rund(g, zu() * G, zu() * G, 40, g => { g.fillStyle = zu() < .5 ? '#fff' : '#ffe23f'; g.beginPath(); stern(g, zw(6, 17), 4, .25); g.fill(); });
+  },
+  g => { // Dschungel: Blätter in Schichten, Lianen, Leuchtpilze, Augen
+    const v = g.createLinearGradient(0, 0, 0, G); v.addColorStop(0, '#04301c'); v.addColorStop(.5, '#0a5a34'); v.addColorStop(1, '#04301c'); g.fillStyle = v; g.fillRect(0, 0, G, G);
+    schein(g, 300, 260, 340, '#2bff88', .4); schein(g, 800, 700, 340, '#c8ff3d', .32); schein(g, 720, 160, 220, '#21e6ff', .3);
+    const blatt = (g, l, b, f, rand) => { g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(b, l * .4, 0, l); g.quadraticCurveTo(-b, l * .4, 0, 0); g.fillStyle = f; g.fill(); if (rand) { g.strokeStyle = rand; g.lineWidth = 3; g.stroke(); g.beginPath(); g.moveTo(0, 8); g.lineTo(0, l * .9); g.lineWidth = 2; g.stroke(); } };
+    [['#063d22', null, 46, 190], ['#0b6638', null, 34, 160], ['#0f8a48', '#2bff88', 17, 150]].forEach(([f, r, n, l]) => { for (let i = 0; i < n; i++) { const x = zu() * G, y = zu() * G, w = zu() * 6.3; rund(g, x, y, l + 20, g => { for (let k = -2; k <= 2; k++) { g.save(); g.rotate(w + k * .42); blatt(g, l * (1 - Math.abs(k) * .14), l * .28, f, r); g.restore(); } }); } });
+    [90, 420, 690, 930].forEach((x, i) => { g.strokeStyle = i % 2 ? '#7dff9f' : '#0a7a3f'; g.lineWidth = 7; g.beginPath(); for (let y = -20; y <= G + 20; y += 16) g.lineTo(x + Math.sin(y / G * Math.PI * 4 + i) * 26, y); g.stroke(); });
+    [[210, 560, '#ff5ec4'], [600, 880, '#21e6ff'], [860, 380, '#ffd23f'], [500, 330, '#ff5ec4']].forEach(([x, y, f]) => { schein(g, x, y, 130, f, .7); rund(g, x, y, 90, g => { g.fillStyle = '#eafff0'; g.beginPath(); g.roundRect(-13, 0, 26, 56, 10); g.fill(); g.fillStyle = f; g.beginPath(); g.arc(0, 6, 52, Math.PI, 0); g.fill(); g.fillStyle = '#fff'; [[-26, -12, 7], [4, -26, 9], [28, -8, 6]].forEach(p => { g.beginPath(); g.arc(p[0], p[1], p[2], 0, 7); g.fill(); }); }); });
+    [[330, 120], [780, 560], [120, 860]].forEach(([x, y]) => rund(g, x, y, 60, g => { g.fillStyle = '#021a0d'; g.beginPath(); g.ellipse(0, 0, 52, 30, 0, 0, 7); g.fill(); [-22, 22].forEach(s => { g.fillStyle = '#ffe23f'; g.beginPath(); g.ellipse(s, 0, 15, 17, 0, 0, 7); g.fill(); g.fillStyle = '#111'; g.beginPath(); g.ellipse(s, 0, 4, 13, 0, 0, 7); g.fill(); }); }));
+  },
+  g => { // Eispalast: Kristalle, Schneeflocken, Eiszapfen
+    const v = g.createLinearGradient(0, 0, 0, G); v.addColorStop(0, '#0a3a74'); v.addColorStop(.5, '#1a78c2'); v.addColorStop(1, '#0a3a74'); g.fillStyle = v; g.fillRect(0, 0, G, G);
+    for (let i = 0; i < 70; i++) { const x = zu() * G, y = zu() * G, r = zw(60, 190), w = zu() * 6.3; rund(g, x, y, r, g => { g.rotate(w); g.globalAlpha = .16; g.fillStyle = ['#ffffff', '#7fe3ff', '#0b4a92'][i % 3]; g.beginPath(); g.moveTo(-r, 0); g.lineTo(-r * .2, -r * .5); g.lineTo(r, -r * .1); g.lineTo(r * .1, r * .55); g.fill(); }); }
+    schein(g, 280, 300, 330, '#9beaff', .5); schein(g, 780, 760, 330, '#b48cff', .4);
+    [0, 512].forEach(o => { for (let i = 0; i < 22; i++) { const x = i * 46.5, l = zw(50, 170); g.fillStyle = 'rgba(225,250,255,.75)'; g.beginPath(); g.moveTo(x, o); g.lineTo(x + 34, o); g.lineTo(x + 17, o + l); g.fill(); g.fillStyle = 'rgba(120,215,255,.8)'; g.beginPath(); g.moveTo(x + 17, o); g.lineTo(x + 34, o); g.lineTo(x + 17, o + l); g.fill(); } g.fillStyle = '#f4fdff'; g.fillRect(0, o - 9, G, 18); });
+    const flocke = (x, y, r, f, d) => rund(g, x, y, r * 1.5, g => neon(g, f, d, g => { for (let i = 0; i < 6; i++) { const w = i * Math.PI / 3, c = Math.cos(w), s = Math.sin(w); g.moveTo(0, 0); g.lineTo(c * r, s * r); for (const t of [.45, .72]) for (const q of [-.6, .6]) { g.moveTo(c * r * t, s * r * t); g.lineTo(c * r * t + Math.cos(w + q) * r * .26, s * r * t + Math.sin(w + q) * r * .26); } } }));
+    flocke(250, 330, 105, '#e6fbff', 8); flocke(770, 360, 80, '#4fd8ff', 7); flocke(500, 800, 115, '#b48cff', 8); flocke(900, 860, 66, '#e6fbff', 6); flocke(80, 760, 60, '#4fd8ff', 6);
+    for (let i = 0; i < 110; i++) { g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.arc(zu() * G, zu() * G, zw(1.5, 5), 0, 7); g.fill(); }
+  },
+  g => { // Weltall: Nebel, Sterne, Planeten, Rakete
+    g.fillStyle = '#0a0628'; g.fillRect(0, 0, G, G);
+    [['#5a1fd1', 250, 300, 420, .8], ['#d1208f', 700, 620, 400, .6], ['#1f6bd1', 820, 150, 360, .7], ['#1fb8c9', 180, 850, 320, .5]].forEach(([f, x, y, r, s]) => schein(g, x, y, r, f, s));
+    for (let i = 0; i < 420; i++) { g.globalAlpha = zw(.35, 1); g.fillStyle = ['#fff', '#fff', '#ffe9a8', '#a9d8ff'][i % 4]; const r = zw(.8, 2.8); g.beginPath(); g.arc(zu() * G, zu() * G, r, 0, 7); g.fill(); } g.globalAlpha = 1;
+    for (let i = 0; i < 12; i++) rund(g, zu() * G, zu() * G, 40, g => { g.fillStyle = '#fff'; g.beginPath(); stern(g, zw(12, 28), 4, .13); g.fill(); });
+    const planet = (x, y, r, a, b, ring) => { schein(g, x, y, r * 2, a, .4); rund(g, x, y, r * 2, g => { const v = g.createRadialGradient(-r * .4, -r * .4, r * .1, 0, 0, r * 1.1); v.addColorStop(0, '#fff'); v.addColorStop(.25, a); v.addColorStop(1, b); const rg = o => { g.save(); g.rotate(-.35); g.scale(1, .28); g.lineWidth = r * .26; g.strokeStyle = ring; g.beginPath(); g.arc(0, 0, r * 1.55, o ? 0 : Math.PI, o ? Math.PI : Math.PI * 2); g.stroke(); g.restore(); }; if (ring) rg(0); g.fillStyle = v; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.save(); g.clip(); g.globalAlpha = .25; g.fillStyle = b; for (let k = -2; k < 3; k++) { g.beginPath(); g.ellipse(0, k * r * .42, r * 1.1, r * .09, .2, 0, 7); g.fill(); } g.restore(); if (ring) rg(1); }); };
+    planet(260, 260, 95, '#ffb347', '#b3341f', 'rgba(255,226,160,.85)'); planet(790, 720, 120, '#7a5cff', '#1c0c66', null); planet(700, 200, 48, '#2bffb0', '#064a5a', null); planet(150, 760, 62, '#ff5ec4', '#5a0a4a', 'rgba(255,190,240,.7)');
+    rund(g, 500, 520, 160, g => { g.rotate(.6); g.fillStyle = '#ff8a1f'; g.beginPath(); g.moveTo(-22, 78); g.lineTo(0, 150); g.lineTo(22, 78); g.fill(); g.fillStyle = '#ffe23f'; g.beginPath(); g.moveTo(-11, 78); g.lineTo(0, 118); g.lineTo(11, 78); g.fill(); g.fillStyle = '#ff3d6e'; g.beginPath(); g.moveTo(-34, 20); g.lineTo(-68, 82); g.lineTo(-24, 76); g.moveTo(34, 20); g.lineTo(68, 82); g.lineTo(24, 76); g.fill(); g.fillStyle = '#f1f0ff'; g.beginPath(); g.moveTo(0, -110); g.quadraticCurveTo(52, -30, 32, 80); g.lineTo(-32, 80); g.quadraticCurveTo(-52, -30, 0, -110); g.fill(); g.fillStyle = '#21c4ff'; g.beginPath(); g.arc(0, -14, 19, 0, 7); g.fill(); g.strokeStyle = '#6b5cff'; g.lineWidth = 6; g.stroke(); });
+  }
+];
+export function wandbild(i) { const c = document.createElement('canvas'); c.width = c.height = G; const g = c.getContext('2d'); z = 77 + i * 1013; MALE[i](g); return c; }
+export { neon };
