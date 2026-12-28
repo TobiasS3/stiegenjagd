@@ -1,12 +1,12 @@
 /* Stiegenjagd – die 3D-Neontreppe (three.js)
    Fast alles leuchtet selbst, es braucht also kaum Licht und bleibt schnell.
    Alles ist auf wenige Zeichenaufrufe zusammengefasst, damit es am Handy flüssig bleibt. */
-import * as T from '../lib/three.min.js?v=20261228y';
-import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261228y';
+import * as T from '../lib/three.min.js?v=20261229a';
+import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261229a';
 
 const INNEN = 2.7, AUSSEN = 5, WAND = 5.05, PRO_RUNDE = 20, HOCH = .36, SCHRITT = Math.PI * 2 / PRO_RUNDE, MITTE = (INNEN + AUSSEN) / 2;
 const FIGUR = ['#ff3d6e', '#16c8ff', '#d0ff2b', '#ff9b21', '#b98aff'];
-const SPEZ = { aufzug: ['#2bff88', 'Aufzug'], rutsche: ['#ff3d3d', 'Rutsche'], geschenk: ['#ffd23f', 'Geschenk'], wackel: ['#c9a2ff', 'Wackelstufe'] };
+const SPEZ = { aufzug: ['#2bff88', 'Aufzug'], rutsche: ['#ff3d3d', 'Rutsche'], geschenk: ['#ffd23f', 'Geschenk'], wackel: ['#c9a2ff', 'Wackelstufe'], automat: ['#ff2fd0', 'Automat'] };
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const B = {
@@ -51,10 +51,11 @@ const B = {
       if (art === 'rutsche') { g.moveTo(-34, -26); g.bezierCurveTo(0, -26, -12, 24, 36, 24); g.stroke(); g.beginPath(); g.moveTo(22, 8); g.lineTo(38, 24); g.lineTo(22, 38); g.stroke(); }
       if (art === 'geschenk') { g.strokeRect(-28, -10, 56, 36); g.moveTo(0, -10); g.lineTo(0, 26); g.moveTo(0, -12); g.bezierCurveTo(-34, -42, -34, -6, 0, -12); g.bezierCurveTo(34, -42, 34, -6, 0, -12); g.stroke(); }
       if (art === 'wackel') { g.moveTo(-44, -30); g.lineTo(-16, -8); g.lineTo(-30, 10); g.lineTo(4, 14); g.lineTo(-6, 36); g.moveTo(-16, -8); g.lineTo(14, -22); g.lineTo(42, -10); g.moveTo(4, 14); g.lineTo(40, 28); g.stroke(); }
+      if (art === 'automat') { g.font = '800 58px Anybody, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('777', 0, 4); }
     } else { g.fillStyle = '#fff'; g.font = `800 ${p === 0 || ziel ? 46 : 74}px Anybody, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = f; g.shadowBlur = 16; g.fillText(p === 0 ? 'Start' : ziel ? 'Ziel' : p, mx, my + 4); }
     g.restore();
   },
-  symbolBild(art) { this.symbole = this.symbole || {}; if (!this.symbole[art]) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), f = SPEZ[art][0]; g.translate(64, 64); g.fillStyle = 'rgba(10,4,24,.82)'; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fill(); neon(g, f, 6, g => g.arc(0, 0, 50, 0, 7)); g.font = '58px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText({ aufzug: '🚀', rutsche: '🛝', geschenk: '🎁', wackel: '💥' }[art], 0, 5); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; this.symbole[art] = t; } return this.symbole[art]; },
+  symbolBild(art) { this.symbole = this.symbole || {}; if (!this.symbole[art]) { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), f = SPEZ[art][0]; g.translate(64, 64); g.fillStyle = 'rgba(10,4,24,.82)'; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fill(); neon(g, f, 6, g => g.arc(0, 0, 50, 0, 7)); g.font = '58px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText({ aufzug: '🚀', rutsche: '🛝', geschenk: '🎁', wackel: '💥', automat: '🎰' }[art], 0, 5); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; this.symbole[art] = t; } return this.symbole[art]; },
   spezial(sp) { // Spezialstufen aktualisieren, zum Beispiel wenn ein Geschenk schon offen ist
     if (!this.ok) return; const neu = JSON.stringify(sp); if (neu === this.spKey) return; this.spKey = neu; const g = this.atlas.getContext('2d'); let anders = false;
     for (let p = 1; p < this.n; p++) if ((this.sp[p] || '') !== (sp[p] || '')) { this.kachel(g, p, sp[p]); anders = true; const alt = this.spBild[p]; if (alt) { this.haus.remove(alt); alt.material.map = null; alt.material.dispose(); delete this.spBild[p]; } if (sp[p]) this.symbolAn(p, sp[p]); }
@@ -66,14 +67,14 @@ const B = {
     if (WELT.length !== tore.length + 1) { weltenOrdnen(tore.length); (this.wt || []).forEach((t, k) => { if (t && k > 2) { t.dispose(); this.wt[k] = null; } }); if (this.weltNr >= WELT.length) this.weltNr = 1; }
     if (!this.ok) return; const key = n + '|' + tore; if (this.key === key) return this.spezial(spezial); this.key = key; this.n = n; this.tore = tore;
     this.haus.traverse(o => { o.geometry && !o.isSprite && o.geometry.dispose(); if (o.material) { o.material.map && !o.userData.behalten && o.material.map.dispose(); o.material.dispose(); } }); this.haus.clear(); const H = this.haus;
-    this.sp = {}; this.spBild = {}; this.spKey = '{}'; this.zh = Math.floor(1024 / Math.max(6, Math.ceil((n + 1) / 6)));
-    const a = this.atlas = document.createElement('canvas'); a.width = a.height = 1024; const g = a.getContext('2d'), Z = 170, zh = this.zh;
+    this.sp = {}; this.spBild = {}; this.spKey = '{}'; this.ah = n > 72 ? 2048 : 1024; /* lange Stiegen brauchen ein höheres Bild */ this.zh = Math.floor(this.ah / Math.max(6, Math.ceil((n + 1) / 6)));
+    const a = this.atlas = document.createElement('canvas'); a.width = 1024; a.height = this.ah; const ah = this.ah, g = a.getContext('2d'), Z = 170, zh = this.zh;
     const sv = [], sc = [], ss = [], si = [], ov = [], ou = [], os = [], oi = [], P = (w, r, y) => [Math.cos(w) * r, y, Math.sin(w) * r], TEILE = 3, C = (h, d = 1) => { const c = new T.Color(h); return [c.r * d, c.g * d, c.b * d]; };
     for (let p = 0; p <= n; p++) {
       const w0 = (p - .5) * SCHRITT, w1 = (p + .5) * SCHRITT, y = p * HOCH, yu = y - HOCH * 1.15, cx = p % 6, cy = Math.floor(p / 6), W = WELT[this.weltBei(p)], hell = C(p === n ? '#ffd23f' : p % 2 ? W.a : W.b), dunkel = C(W.stein, .3), unten = C(W.stein, .55); this.kachel(g, p);
       for (let i = 0; i < TEILE; i++) { // Oberseite
         const u0 = i / TEILE, u1 = (i + 1) / TEILE, a0 = w0 + (w1 - w0) * u0, a1 = w0 + (w1 - w0) * u1, b = ov.length / 3; ov.push(...P(a0, INNEN, y), ...P(a0, AUSSEN, y), ...P(a1, AUSSEN, y), ...P(a1, INNEN, y)); os.push(p, p, p, p);
-        const U = u => (cx * Z + 2 + u * (Z - 4)) / 1024, V = v => 1 - (cy * zh + 2 + v * (zh - 4)) / 1024; ou.push(U(u0), V(1), U(u0), V(0), U(u1), V(0), U(u1), V(1)); oi.push(b, b + 2, b + 1, b, b + 3, b + 2);
+        const U = u => (cx * Z + 2 + u * (Z - 4)) / 1024, V = v => 1 - (cy * zh + 2 + v * (zh - 4)) / ah; ou.push(U(u0), V(1), U(u0), V(0), U(u1), V(0), U(u1), V(1)); oi.push(b, b + 2, b + 1, b, b + 3, b + 2);
       }
       const quad = (q, c) => { const b = sv.length / 3; q.forEach(x => sv.push(...x)); c.forEach(x => sc.push(...x)); ss.push(p, p, p, p); si.push(b, b + 1, b + 2, b, b + 2, b + 3); };
       quad([P(w0, INNEN, yu), P(w0, INNEN, y), P(w0, AUSSEN, y), P(w0, AUSSEN, yu)], [dunkel, hell, hell, dunkel]); // Setzstufe mit Leuchtkante

@@ -5,10 +5,10 @@ const GIPFEL_TOPF = [10, 20]; // die letzte Frage ist immer schwer
 const TEMPO = { gemuetlich: 1.6, normal: 1, schnell: .7 };
 // Stufen pro Stock. Eine normale Frage zählt im 1. Stock 1 Stufe, im 2. Stock 2, ... im 5. Stock 5
 // Der letzte Stock ist in jeder Länge das Dopamin-Reich
-const LAENGEN = { kurz: [4, 4, 9, 5, 5], tv: [4, 5, 13, 6, 7, 7], normal: [6, 8, 19, 10, 10, 11, 10] };
-const LAENGEN3 = { kurz: [3, 3, 6, 4, 4], tv: [3, 4, 8, 4, 5, 5], normal: [4, 6, 13, 7, 7, 7, 7] }; // zu dritt kürzer, weil jeder seltener dran ist
-const LAENGEN4 = { kurz: [3, 3, 5, 3, 4], tv: [3, 3, 6, 3, 4, 4], normal: [3, 5, 10, 6, 6, 6, 6] };
-const LAENGEN5 = { kurz: [2, 3, 5, 3, 3], tv: [3, 3, 5, 3, 3, 3], normal: [3, 4, 8, 5, 5, 5, 6] };
+const LAENGEN = { kurz: [4, 5, 14, 5, 5], tv: [7, 9, 22, 10, 10, 9], normal: [9, 12, 31, 14, 14, 14, 11] };
+const LAENGEN3 = { kurz: [3, 3, 9, 4, 4], tv: [5, 6, 14, 7, 7, 6], normal: [6, 8, 20, 10, 9, 9, 8] }; // zu dritt kürzer, weil jeder seltener dran ist
+const LAENGEN4 = { kurz: [3, 3, 7, 3, 4], tv: [4, 5, 11, 5, 5, 5], normal: [4, 6, 16, 8, 7, 7, 6] };
+const LAENGEN5 = { kurz: [2, 3, 6, 3, 3], tv: [3, 4, 7, 4, 4, 3], normal: [4, 5, 12, 5, 5, 5, 5] };
 const MAX_SPIELER = 5;
 const HTL_WELT = 2; // im 3. Stock wählt man HTL-Fächer statt der normalen Themen
 const STOCK_TOPF = [[1, 1, 3], [3], [3, 5, 5], [3, 5], [5, 10], [5, 10, 10, 20], [5, 10, 10, 20]]; // Fragen werden nach oben hin schwerer
@@ -22,8 +22,8 @@ const BONUS_NAME = { schaetzen: 'Schätzduell', karte: 'Karten-Duell', blitz: 'B
 const RUNDEN = { buzzer: 4, ko: 9, ...Object.fromEntries(Object.entries(SPIELE).map(([k, x]) => [k, x.runden])) };
 const BLITZ_ZEIT = 6000; // wer schneller richtig antwortet, bekommt 1 Stufe extra
 const AUTOMAT = ['🍒', '⭐', '💎', '7️⃣', '😈']; // Glücksautomat nach jedem gewonnenen Spiel
-const MINIS = ['schaetzen', 'blitz', 'kette', 'reihe', 'bild', 'finde', 'reaktion', 'stopp', 'merken', 'zahlen', 'emoji', 'muenzen', 'wort', 'farben', 'tippen', 'bombe', 'ko', 'buzzer', 'greif'];
-const DUELLE = ['schnapp', 'ko', 'buzzer', 'greif', 'bombe', 'muenzen', 'tippen', 'reaktion', 'emoji'], HTL_SPIELE = ['buzzer', 'greif', 'ko', 'kette', 'bombe', 'wort', 'emoji'];
+const MINIS = ['schaetzen', 'blitz', 'kette', 'reihe', 'bild', 'finde', 'emoji', 'bombe', 'ko', 'buzzer', 'greif', 'wette', 'sprint', 'knapp', 'luege', 'werbin', 'paare', 'tippen'];
+const DUELLE = ['schnapp', 'ko', 'buzzer', 'greif', 'bombe', 'wette', 'sprint', 'werbin'], HTL_SPIELE = ['buzzer', 'greif', 'ko', 'kette', 'bombe', 'emoji', 'wette', 'sprint', 'werbin', 'paare'];
 const STRAFEN = ['minus2', 'minus4', 'minus6', 'rad', 'druck', 'gegner']; // Strafrad nach einer falschen Übernahme
 const ZEHNER_MAX = 3; // so oft darf jeder pro Partie die 10 nehmen
 const DINGE = ['turbo', 'chance', 'nebel', 'druck', 'fifty']; // Extras für ein volles Rad
@@ -64,7 +64,7 @@ const SPRUCH = {
 class Motor {
   constructor(o = {}) { this.zufall = o.zufall || Math.random; this.jetzt = o.jetzt || (() => Date.now()); this.melden = o.melden || (() => { }); this.S = null; this.P = { benutzt: [], kaputt: [], spiel: [] }; }
   neu(code, host) {
-    this.S = { v: 10, epoche: Math.floor(this.jetzt()), rev: 0, code, phase: 'lobby', ende: 0, dauer: 0, pause: null, opt: { laenge: 'normal', tempo: 'normal' }, sp: [this.spieler(host)], dran: 0, zugNr: 0, spruch: '' };
+    this.S = { v: 12, epoche: Math.floor(this.jetzt()), rev: 0, code, phase: 'lobby', ende: 0, dauer: 0, pause: null, opt: { laenge: 'normal', tempo: 'normal' }, sp: [this.spieler(host)], dran: 0, zugNr: 0, spruch: '' };
     this.geaendert();
   }
   spieler(s) { return { level: s.level || 1, id: s.id, name: String(s.name || 'Gast').slice(0, 14), da: true, bereit: false, pos: 0, steine: [], joker: { fifty: 1, doppelt: 1 }, zurueck: 3, zehner: ZEHNER_MAX, serie: 0, rad: 0, welt: 0, risiko: false, geoprofi: !!s.geoprofi, figur: s.figur ?? null, siege: s.siege || 0, raus: false, dinge: [], gestossen: null, radDoppel: false, chance: 0, fluch: null, st: { ok: 0, nein: 0, klau: 0, bonus: 0, best: 0, kat: {} } }; }
@@ -109,10 +109,10 @@ class Motor {
     const S = this.S; if (S.sp.filter(s => s.da).length < 2) return;
     S.sp = S.sp.filter(s => s.da).map(s => this.spieler(s)); // wer nicht da ist, spielt nicht mit
     const L = this.L; S.n = L.reduce((a, b) => a + b, 0); S.tore = []; L.slice(0, -1).reduce((a, b) => { S.tore.push(a + b); return a + b; }, 0);
-    S.stock = S.tore.map(p => ({ p, weg: false })); S.event = S.tore.flatMap((p, i) => (i + 1 === HTL_WELT && L[i + 1] > 12 || L[i + 1] >= [11, 8, 7, 6][S.sp.length - 2] ? [1 / 3, 2 / 3] : [1 / 2]).map(q => ({ p: p + Math.ceil(L[i + 1] * q), weg: false }))); /* das HTL-Labor ist der längste Stock und hat zwei Minispiele */ S.zone = S.tore[1];
+    S.stock = S.tore.map(p => ({ p, weg: false })); S.event = S.tore.flatMap((p, i) => (i + 1 === HTL_WELT ? (L[i + 1] > 14 ? [.2, .4, .6, .8] : [1 / 3, 2 / 3]) : L[i + 1] >= [15, 10, 8, 7][S.sp.length - 2] ? [1 / 3, 2 / 3] : [1 / 2]).map(q => ({ p: p + Math.ceil(L[i + 1] * q), weg: false }))); /* das HTL-Labor ist der längste Stock und hat die meisten Spiele */ S.zone = S.tore[1];
     // Spezialstufen zufällig verteilen, nie direkt vor oder auf einem Tor
     S.spezial = {}; const frei = mischen([...Array(S.n - 4).keys()].map(i => i + 3).filter(p => !S.tore.includes(p)), this.zufall), anzahl = Math.round(S.n * .24); let k = 0;
-    for (const p of frei) { if (k >= anzahl) break; if (S.spezial[p - 1] || S.spezial[p + 1]) continue; const art = SPEZIAL[k % 4]; if (art === 'rutsche' && p < 5) continue; S.spezial[p] = art; k++; }
+    for (const p of frei) { if (k >= anzahl) break; if (S.spezial[p - 1] || S.spezial[p + 1]) continue; const art = k % 9 === 7 ? 'automat' : SPEZIAL[k % 4]; /* das Automaten-Feld ist selten */ if (art === 'rutsche' && p < 5) continue; S.spezial[p] = art; k++; }
     S.dran = this.P.letzterStart === undefined ? Math.floor(this.zufall() * S.sp.length) : (this.P.letzterStart + 1) % S.sp.length; this.P.letzterStart = S.dran;
     S.zugNr = 0; S.q = null; S.wahl = null; S.zuege = null; S.bonus = null; S.sieger = null; S.von = this.jetzt();
     this.P.spiel = []; this.P.letzteArt = ''; this.P.zehnerThema = this.jeder(() => []); this.P.themen = this.jeder(() => []); this.P.genommen = this.jeder(() => []);
@@ -145,7 +145,7 @@ class Motor {
     const fehlt = mischen(this.frei(i, KAT_FOLGE).filter(k => !a.steine.includes(k)), this.zufall).sort((x, y) => rang(x) - rang(y)), rest = mischen(this.frei(i, KAT_FOLGE).filter(k => a.steine.includes(k)), this.zufall).sort((x, y) => rang(x) - rang(y));
     const k = htl ? mischen(this.frei(i, HTL_FOLGE), this.zufall).sort((x, y) => rang(x) - rang(y)).slice(0, 3) : [...fehlt.slice(0, 2), ...rest.slice(0, 1), ...fehlt.slice(2), ...rest.slice(1)].slice(0, 3); k.forEach(x => alt.push(x));
     const felder = mischen(k, this.zufall).map(kat => { const id = this.sucheFrage(kat, this.topfFuer(i, kat, STOCK_TOPF[w]), schon); schon.push(id); return { kat, id }; });
-    S.wahl = { art: 'thema', welt: w, wert: w === S.tore.length ? 3 : w + 1, /* im Dopamin-Reich weniger pro Frage, dafür kommt immer der Automat dazu */ felder, chaos: w > 0 && this.zufall() < .34 ? this.wahlAus(HINDERNISSE) : null }; S.wahl.gold = !S.wahl.chaos && this.zufall() < (w === S.tore.length ? .5 : .16); /* Goldene Frage zählt doppelt */
+    S.wahl = { art: 'thema', welt: w, wert: w + 1, felder, chaos: w > 0 && this.zufall() < .34 ? this.wahlAus(HINDERNISSE) : null }; 
     this.sag(htl ? 'htl' : 'thema'); this.setz('wahl', 22 * this.T);
   }
   risikoPhase() { // beim Betreten einer neuen Welt: 1, 3, 5 oder 10
@@ -283,7 +283,7 @@ class Motor {
     const S = this.S, q = S.q, a = S.sp[S.dran], n = q.stufe;
     if (q.klau === null) {
       if (q.tipp === 0) { // Antwort 0 ist immer die richtige, gemischt wird nur die Anzeige
-        q.ok = 'a'; a.serie++; a.st.serie = Math.max(a.st.serie || 0, a.serie); a.st.ok++; a.st.best = Math.max(a.st.best, n); if (!q.gipfel) this.stein(S.dran, q.kat); a.st.kat[q.kat] = (a.st.kat[q.kat] || 0) + 1; if (!q.gipfel) q.serie = Math.max(0, Math.min(SERIE_MAX, a.serie - 1)); q.lauf = a.serie; q.blitz = !!q.schnell; if (!q.gipfel && this.zufall() < .16) q.glueck = this.wahlAus([1, 1, 2, 2, 3]); /* Jackpot: ab und zu gibt es Stufen geschenkt */ this.sag(n === 10 ? 'richtig10' : q.serie ? 'serie' : 'richtig');
+        q.ok = 'a'; a.serie++; a.st.serie = Math.max(a.st.serie || 0, a.serie); a.st.ok++; a.st.best = Math.max(a.st.best, n); if (!q.gipfel) this.stein(S.dran, q.kat); a.st.kat[q.kat] = (a.st.kat[q.kat] || 0) + 1; if (!q.gipfel) q.serie = Math.max(0, Math.min(SERIE_MAX, a.serie - 1)); q.lauf = a.serie; q.blitz = !!q.schnell; this.sag(n === 10 ? 'richtig10' : q.serie ? 'serie' : 'richtig');
         return this.setz('aufloesung', 13 * Math.max(1, this.T));
       }
       if (q.tipp > 0 && a.chance > 0) { // Zweite Chance: falsche Antwort fällt weg, noch ein Versuch
@@ -343,11 +343,12 @@ class Motor {
       const von = S.sp[p].pos; if (grund === 'zurueck' || grund === 'erwischt') { if (Motor.sicher(S, p)) return; S.sp[p].gestossen = S.zugNr; nach = Math.max(S.zone, nach); }
       nach = Math.max(0, Math.min(S.n, nach)); S.sp[p].pos = nach; if (von !== nach || extra) S.zuege.push({ p, von, nach, grund, ...extra });
     };
-    z.forEach(x => mach(x.p, x.plus ? Math.min(x.grund === 'geschenkt' || x.grund === 'automat' ? S.n - 1 : S.n, S.sp[x.p].pos + x.plus) : x.nach, x.grund, x.rollen ? { rollen: x.rollen, plus: x.plus } : x.was ? { was: x.was } : undefined)); { const h = !ohneFangen && S.q && (S.q.ok === 'a' ? S.dran : S.q.ok === 'b' ? S.q.klauer : -1), s = h !== false && S.sp[h]; if (s && s.pos >= S.tore[S.tore.length - 1] && s.pos < S.n && z.some(x => x.p === h)) { const a = this.automat(h); mach(h, Math.min(S.n - 1, s.pos + a.plus), 'automat', { rollen: a.rollen, plus: a.plus }); } } /* im Dopamin-Reich dreht jede richtige Antwort am Glücksautomat */ const l = S.zuege[S.zuege.length - 1];
+    z.forEach(x => mach(x.p, x.plus ? Math.min(x.grund === 'geschenkt' || x.grund === 'automat' ? S.n - 1 : S.n, S.sp[x.p].pos + x.plus) : x.nach, x.grund, x.rollen ? { rollen: x.rollen, plus: x.plus } : x.was ? { was: x.was } : undefined)); const l = S.zuege[S.zuege.length - 1];
     if (!ohneFangen && l && l.nach > l.von && l.nach < S.n) {
       const p = l.p, art = S.spezial[S.sp[p].pos], hier = S.sp[p].pos;
       this.andere(p).forEach(x => { if (hier > 0 && S.sp[x].pos === hier) mach(x, hier - 3, 'erwischt'); });
       if (art === 'rutsche') mach(p, hier - 3, 'rutsche');
+      if (art === 'automat') { const a = this.automat(p); mach(p, Math.min(S.n - 1, hier + a.plus), 'automat', { rollen: a.rollen, plus: a.plus }); }
       if (art === 'aufzug') mach(p, Math.min(S.n - 1, hier + 4), 'aufzug');
       if (art === 'geschenk') {
         delete S.spezial[hier]; const was = this.wahlAus(['plus3', 'plus5', 'minus2', 'ding', 'chance', ...(Motor.sicher(S, this.fuehrt(this.andere(p))) ? [] : ['gegner'])]);
@@ -395,7 +396,7 @@ class Motor {
   miniStart(art, tor) { const S = this.S, w = this.weltVon(Math.max(...this.aktiv.map(i => S.sp[i].pos))); S.q = null; S.bonus = { modus: 'mini', typ: art, tor: tor || 0, htl: w === HTL_WELT, welt: w, runde: 1, runden: RUNDEN[art] || 1, punkte: this.jeder(0), hat: this.zuschauer(), waehler: 0 }; this.sag('mini'); this.setz('bonusintro', 9); }
   ohneGeo(liste, text) { return liste.filter(i => !/Länd|Hauptst|Bundesl|Flüss|Fluss|Städte|Westen|Norden|Einwohner|Berg/.test(text(i))); } // Erdkunde kommt in Minispielen kaum vor
   static gespielt(b) { // Schlüssel der Aufgabe, damit sich auch die Gäste merken, was schon dran war
-    const a = b.aufgabe, k = { schaetzen: 's', karte: 'o', reihe: 'r', finde: 'd', greif: 'g', schnapp: 'c' }[b.typ], p = x => x.id || 'k' + x.k; if (!a) return []; return ['T:' + b.typ].concat(b.typ === 'emoji' ? ['E' + a.i] : b.typ === 'wort' ? ['W' + a.i] : b.typ === 'blitz' ? a.l.map(i => 'w' + i) : b.typ === 'kette' ? a.l.map(p) : b.typ === 'ko' || b.typ === 'bombe' ? [p(a)] : k ? [k + a.i] : a.id ? [a.id] : []);
+    const a = b.aufgabe, k = { schaetzen: 's', karte: 'o', reihe: 'r', finde: 'd', greif: 'g', schnapp: 'c' }[b.typ], p = x => x.id || 'k' + x.k; if (!a) return []; return ['T:' + b.typ].concat(b.typ === 'emoji' ? ['E' + a.i] : b.typ === 'werbin' ? ['N' + a.i] : b.typ === 'paare' ? ['A' + a.i] : b.typ === 'knapp' ? ['s' + a.i] : b.typ === 'sprint' ? a.l.map(x => x.id) : b.typ === 'luege' ? a.l.map(i => 'L' + i) : b.typ === 'blitz' ? a.l.map(i => 'w' + i) : b.typ === 'kette' ? a.l.map(p) : b.typ === 'ko' || b.typ === 'bombe' ? [p(a)] : k ? [k + a.i] : a.id ? [a.id] : []);
   }
   frisch(liste, key) { // eine Aufgabe, die am längsten nicht dran war
     const alt = this.P.benutzt, neu = liste.filter(i => !alt.includes(key + i)), l = neu.length ? neu : liste.slice().sort((a, b) => alt.indexOf(key + a) - alt.indexOf(key + b)).slice(0, Math.max(3, Math.ceil(liste.length / 4))), i = this.wahlAus(l); this.merken(key + i); return i;
@@ -415,9 +416,17 @@ class Motor {
       b.leben = b.leben || S.sp.map(s => s.raus ? 0 : this.aktiv.length > 2 ? 1 : 2); if (b.leben.every((x, i) => x < 1 || S.sp[i].raus)) return this.bonusFertig(); b.nr = (b.nr || 0) + 1; b.dranp = b.dranp === undefined ? this.hinten() : this.mitLeben(b.dranp); b.aufgabe = this.paar(3); S.spruch = ''; return this.setz('bonus', 11 + this.zufall() * 15);
     }
     if (SPIELE[b.typ]) {
-      const z1 = (a, c) => Math.floor(a + this.zufall() * (c - a)), l = b.typ === 'emoji' ? EMOJI : WORTE, i = b.typ === 'emoji' || b.typ === 'wort' ? this.frisch(alle(l).filter(i => b.typ === 'emoji' ? (l[i][5] === 'htl') === b.htl : (l[i][2] === 'htl') === b.htl), b.typ === 'emoji' ? 'E' : 'W') : 0;
-      b.aufgabe = { reaktion: () => ({ warte: z1(1500, 5200) }), stopp: () => ({ ziel: z1(8, 17) * 500 }), merken: () => ({ l: Array.from({ length: 14 }, () => z1(0, 6)) }), zahlen: () => ({ mix: mischen([...Array(16).keys()], this.zufall) }), emoji: () => ({ i, mix: mischen([0, 1, 2, 3], this.zufall) }), muenzen: () => ({ seed: z1(1, 1e9) }), farben: () => ({ seed: z1(1, 1e9) }), tippen: () => ({ x: 1 }),
-        wort: () => { let m; do m = mischen([...WORTE[i][0]], this.zufall).join(''); while (m === WORTE[i][0]); return { i, m }; } }[b.typ](); S.spruch = ''; return this.setz('bonus', SPIELE[b.typ].z);
+      const mix = () => mischen([0, 1, 2, 3], this.zufall), frage = (kat, topf) => { const id = this.sucheFrage(kat, topf, [], true); this.P.spiel.push(id); this.merken(id); return id; }, faecher = b.htl ? HTL_FOLGE : KAT_FOLGE, passend = (l, n) => alle(l).filter(i => (l[i][n] === 'htl') === b.htl);
+      b.aufgabe = {
+        emoji: () => ({ i: this.frisch(passend(EMOJI, 5), 'E'), mix: mix() }),
+        wette: () => { b.themen = b.themen || []; const kat = this.wahlAus(faecher.filter(k => k !== 'GEO' && !b.themen.includes(k))); b.themen.push(kat); return { id: frage(kat, [[3], [5], [5, 10], [10]][b.runde - 1]), mix: mix() }; },
+        sprint: () => ({ l: mischen(faecher.filter(k => k !== 'GEO'), this.zufall).slice(0, 7).map(k => ({ id: frage(k, [3, 5]), mix: mix() })) }),
+        knapp: () => { const i = this.frisch(alle(SCHAETZEN), 's'), w = SCHAETZEN[i][1], jahr = !SCHAETZEN[i][2] || /jahr/i.test(SCHAETZEN[i][2]) && w > 1000, l = [w]; for (const f of mischen([.5, .66, .8, 1.22, 1.45, 1.8], this.zufall).slice(0, 5)) { let x = jahr ? w + Math.round((f - 1) * (w > 1700 ? 45 : 160)) : w < 30 ? Math.round(w * f) : Math.round(w * f * (.96 + this.zufall() * .08)); while (l.includes(x) || x < 0) x++; l.push(x); } return { i, l: mischen(l, this.zufall) }; },
+        luege: () => { const l = []; for (let j = 0; j < 4; j++) l.push(this.frisch(alle(LUEGEN).filter(i => !l.includes(i) && LUEGEN[i][1] === (j ? 1 : 0)), 'L')); return { l: mischen(l, this.zufall) }; },
+        tippen: () => ({ x: 1 }),
+        werbin: () => ({ i: this.frisch(passend(WERBIN, 5), 'N'), mix: mix() }),
+        paare: () => ({ i: this.frisch(passend(PAARE, 2), 'A'), a: mischen([0, 1, 2, 3, 4], this.zufall), b: mischen([0, 1, 2, 3, 4], this.zufall) })
+      }[b.typ](); S.spruch = ''; return this.setz('bonus', SPIELE[b.typ].z);
     }
     if (b.typ === 'bild') {
       const kaputt = new Set(this.P.kaputt), alt = new Set(this.P.benutzt), da = new Set(this.P.spiel); let l = Object.keys(KATALOG).filter(id => KATALOG[id].art === 'foto' && KATALOG[id].kat !== 'GEO' && KATALOG[id].stufe <= 5 && !kaputt.has(id) && !da.has(id));
@@ -473,7 +482,7 @@ class Motor {
     if (b.typ === 'bild') { A.forEach((x, i) => { if (x) e[i] = { a: x.a, t: x.t }; }); g = this.beste(i => e[i] && e[i].a === 0 ? -e[i].t : null); z = 7; }
     if (b.typ === 'bombe') { b.leben[b.dranp]--; l.forEach(i => { e[i] = { opfer: i === b.dranp }; }); z = 4.2; }
     else if (b.typ === 'emoji') { A.forEach((x, i) => { if (x) e[i] = { a: x.a, t: x.t }; }); g = this.beste(i => e[i] && e[i].a === 0 ? -e[i].t : null); z = 5; }
-    else if (SPIELE[b.typ]) { const s = SPIELE[b.typ]; A.forEach((x, i) => { if (x) e[i] = { p: x.p }; }); if (s.art === 'mehr') l.forEach(i => { g[i] = e[i] && e[i].p > 0 ? e[i].p : 0; }); else g = this.beste(i => e[i] && e[i].p !== null ? -e[i].p : null); z = s.runden > 1 ? 4.5 : 7; }
+    else if (SPIELE[b.typ]) { const s = SPIELE[b.typ]; A.forEach((x, i) => { if (x) e[i] = { p: x.p }; }); if (s.art === 'mehr') l.forEach(i => { g[i] = e[i] && e[i].p !== null ? Math.max(-3, Math.min(5, e[i].p)) : 0; }); else if (s.art === 'best') g = this.beste(i => e[i] && e[i].p > (b.typ === 'sprint' ? 99 : 0) ? e[i].p : null); else g = this.beste(i => e[i] && e[i].p !== null ? -e[i].p : null); z = b.typ === 'sprint' ? 11 : b.typ === 'paare' ? 8 : 7; }
     b.punkte = b.typ === 'ko' || b.typ === 'bombe' ? b.leben.slice() : b.punkte.map((p, i) => p + g[i]); b.zeig = { e, g }; b.bis = null; const top = Math.max(...l.map(i => g[i])), vorn = l.filter(i => g[i] === top); if (vorn.length === 1) b.waehler = vorn[0]; /* Gewinner sucht das nächste Thema aus */ this.setz('bonus', z * Math.max(1, this.T));
   }
   beste(wert) { // zu zweit bekommt der Bessere 1 Punkt, sonst der Erste am meisten und der Letzte 0. Gleich gut heißt gleich viele Punkte
@@ -485,7 +494,7 @@ class Motor {
     else { b.sieger = vorn[0]; b.vorn = vorn; b.plus[vorn[0]] = 4; S.sp[vorn[0]].st.bonus++; if (l.length > 2) { const rest = l.filter(i => i !== vorn[0]), zwei = Math.max(...rest.map(i => b.punkte[i])), z = rest.filter(i => b.punkte[i] === zwei); if (z.length === 1) b.plus[z[0]] = 2; } /* ab drei Spielern steigt auch der Zweite */ this.sag('bonusSieg', b.sieger); }
     this.setz('bonusende', 9);
   }
-  bonusZug() { const S = this.S; this.ziehen(this.aktiv.filter(p => S.bonus.plus[p]).sort((a, b) => S.bonus.plus[b] - S.bonus.plus[a]).map(p => ({ p, nach: Math.max(S.sp[p].pos, Math.min(S.n - 1, S.sp[p].pos + S.bonus.plus[p])), grund: 'bonus' })).concat(S.bonus.sieger >= 0 ? [this.automat(S.bonus.sieger)] : []), true); }
+  bonusZug() { const S = this.S; this.ziehen(this.aktiv.filter(p => S.bonus.plus[p]).sort((a, b) => S.bonus.plus[b] - S.bonus.plus[a]).map(p => ({ p, nach: Math.max(S.sp[p].pos, Math.min(S.n - 1, S.sp[p].pos + S.bonus.plus[p])), grund: 'bonus' })), true); }
   automat(p) { // drei gleiche bringen 5 (Siebener 7), zwei gleiche 2, sonst 1 zum Trost
     const z = this.zufall(), a = this.wahlAus(AUTOMAT), b = this.wahlAus(AUTOMAT.filter(x => x !== a)), c = this.wahlAus(AUTOMAT.filter(x => x !== a && x !== b)), rollen = z < .12 ? [a, a, a] : z < .55 ? mischen([a, a, b], this.zufall) : [a, b, c];
     return { p, plus: z < .12 ? (a === '7️⃣' ? 7 : 5) : z < .55 ? 2 : 1, grund: 'automat', rollen };

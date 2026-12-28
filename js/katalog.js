@@ -8,6 +8,7 @@ const KATS = {
   NAT: { name: 'Wissen und Technik', farbe: '#35a853' },
   SPO: { name: 'Sport und Gaming', farbe: '#f07a26' },
   NET: { name: 'Internet und Marken', farbe: '#0fb5b0' },
+  ESS: { name: 'Essen und Trinken', farbe: '#d6453d' },
   // Fächer im HTL-Stockwerk
   NWT: { name: 'Netzwerktechnik', farbe: '#1fa8d8', htl: true },
   SYTB: { name: 'SYTB Betriebssysteme', farbe: '#e0792b', htl: true },
@@ -17,7 +18,7 @@ const KATS = {
   MEDT: { name: 'Medientechnik', farbe: '#1fae7a', htl: true }
 };
 const HTL_FOLGE = ['NWT', 'SYTB', 'SYTE', 'ITSI', 'SEW', 'MEDT'];
-const KAT_FOLGE = ['GEO', 'UNT', 'HIS', 'KUL', 'NAT', 'SPO', 'NET'];
+const KAT_FOLGE = ['GEO', 'UNT', 'HIS', 'KUL', 'NAT', 'SPO', 'NET', 'ESS'];
 const PUNKTE = [1, 3, 5, 10];
 
 // Welche Fragen hinter welcher Zahl stecken: 5 mischt knifflig und schwer, 10 ist die Stufe 20 aus fragen.js
@@ -36,16 +37,18 @@ function dazu(f) {
 }
 
 // Neues immer hinten anhängen: Die Geräte merken sich an der Nummer, was schon gespielt wurde
-SCHNAPP.push(...HTL_SCHNAPP, ...SCHNAPP_MEHR, ...HTL_SCHNAPP2, ...SCHNAPP_MARKEN); GREIF.push(...GREIF_MEHR, ...GREIF_HTL2); SCHAETZEN.push(...SCHAETZEN_MEHR); BLITZ.push(...BLITZ_MEHR); REIHEN.push(...REIHEN_MEHR); FINDE.push(...FINDE_MEHR);
+SCHNAPP.push(...HTL_SCHNAPP, ...SCHNAPP_MEHR, ...HTL_SCHNAPP2, ...SCHNAPP_MARKEN, ...SCHNAPP_ESSEN); GREIF.push(...GREIF_MEHR, ...GREIF_HTL2); SCHAETZEN.push(...SCHAETZEN_MEHR); BLITZ.push(...BLITZ_MEHR); REIHEN.push(...REIHEN_MEHR); FINDE.push(...FINDE_MEHR);
+// Diese Fragen standen früher bei anderen Themen, jetzt gehören sie zu Essen und Trinken
+const UMZUG = ['Womit gibt man die Schärfe von Chilis an?', 'Mit welcher Marmelade ist die Sachertorte gefüllt?', 'Was ist die Hauptzutat von Guacamole?', 'Aus welchem Fleisch ist ein echtes Wiener Schnitzel?', 'Aus welchem Land kommt Sushi?', 'Woraus macht man Falafel?', 'Welches Gewürz ist das teuerste der Welt?', 'Was gehört NICHT in originale Spaghetti Carbonara?', 'Aus welcher Sprache stammt „Schokolade“ ursprünglich?', 'Aus welchem Land kommt Poutine, also Pommes mit Käse und Bratensauce?', 'Welches Gewürz stammt von einer Orchidee?', 'Welche überraschende Zutat steckt in Worcestersauce?'];
 (function bauen() {
   // 1. Textfragen
   let kat, stufe;
-  (FRAGEN_TEXT + '\n' + HTL_TEXT + '\n' + HTL_TEXT2 + '\n' + FILM_TEXT + '\n' + MARKEN_TEXT).split('\n').forEach(z => {
+  (FRAGEN_TEXT + '\n' + HTL_TEXT + '\n' + HTL_TEXT2 + '\n' + FILM_TEXT + '\n' + MARKEN_TEXT + '\n' + ESSEN_TEXT).split('\n').forEach(z => {
     z = z.trim(); if (!z) return;
     if (z[0] === '#') { const t = z.slice(1).trim().split(' '); kat = t[0]; stufe = +t[1]; return; }
     const t = z.split('|').map(x => x.trim());
     if (t.length !== 6 && t.length !== 8) { console.warn('Zeile passt nicht:', z); return; }
-    dazu({ id: 't' + hash(t[0]), kat, stufe, art: 'text', frage: t[0], opt: t.slice(1, -1), info: t[t.length - 1] });
+    dazu({ id: 't' + hash(t[0]), kat: UMZUG.includes(t[0]) ? 'ESS' : kat, stufe, art: 'text', frage: t[0], opt: t.slice(1, -1), info: t[t.length - 1] });
   });
   // 2. Fotos
   BILDER.forEach(b => {
