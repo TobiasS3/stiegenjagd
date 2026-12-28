@@ -142,7 +142,7 @@ h1, h2, h3, .zahl { font-family: Anybody, sans-serif; line-height: 1.05; text-wr
 .antworten.paar { grid-template-columns: 1fr 1fr; }
 .a { min-height: 50px; padding: 8px 12px 8px 8px; border-radius: 25px; background: #0d0526; box-shadow: inset 0 0 0 2px var(--rand); text-align: left; font-weight: 650; font-size: 17px; line-height: 1.2; display: flex; align-items: center; gap: 10px; transition: background .12s; overflow-wrap: anywhere; }
 .a::before { content: attr(data-b); font: 850 15px/1 Anybody, sans-serif; color: #fff; background: var(--rand); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-.paar .a { padding-right: 8px; gap: 7px; }
+.paar .a { padding-right: 6px; gap: 7px; font-size: 16px; } .paar .a::before { width: 27px; height: 27px; font-size: 14px; }
 .a:active:not(:disabled) { transform: scale(.97); }
 .a.wahl { background: #4a3300; box-shadow: inset 0 0 0 3px var(--gold), 0 0 18px rgba(255, 210, 63, .6); }
 .a.wahl::before { background: var(--gold); color: #2a1200; }
