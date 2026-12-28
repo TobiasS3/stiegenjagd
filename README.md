@@ -9,7 +9,7 @@ Spielen: https://tobiass3.github.io/stiegenjagd/
 2. **Link schicken** antippen und an den Freund schicken.
 3. Der Freund tippt auf **Ich bin bereit**, dann startet der Host das Spiel.
 
-Der Host lässt die Seite offen, denn sein Handy leitet das Spiel. Lädt jemand neu oder verliert kurz das Internet, geht es danach von selbst an derselben Stelle weiter. Ruckelt es, hilft im Menü der Sparmodus (schaltet sich bei Bedarf auch selbst ein).
+Der Host lässt die Seite offen, denn sein Handy leitet das Spiel. Lädt jemand neu oder verliert kurz das Internet, geht es danach von selbst an derselben Stelle weiter. Ruckelt es, hilft in der Lobby oder im Menü „Weniger Effekte“ (schaltet sich bei Bedarf auch selbst ein).
 
 ## Regeln
 - **Sechs Welten:** Keller, Neon-Disco, HTL-Labor, Dschungel, Eispalast und Weltall. Wer dran ist, wählt eines von drei Themen. Richtig bringt in der 1. Welt 1 Stufe, in der 2. Welt 2 und so weiter. Nach oben hin wird es schwerer. Ein gewähltes Thema kommt für denselben Spieler die nächsten zwei Züge nicht mehr.

@@ -4,7 +4,7 @@
    ?local  -> Testmodus im selben Browser (zwei Tabs), ohne Internet */
 const ADRESSE = new URLSearchParams(location.search);
 const Netz = {
-  SERVER: ADRESSE.has('server') && /^wss?:\/\/(localhost|127\.0\.0\.1)/.test(ADRESSE.get('server')) ? ADRESSE.get('server').split(',').map(u => ({ u })) : [{ u: 'wss://broker.emqx.io:8084/mqtt' }, { u: 'wss://broker.hivemq.com:8884/mqtt' }, { u: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public' } /* langsam, aber der einzige über den normalen Port 443 */],
+  SERVER: ADRESSE.has('server') && /^wss?:\/\/(localhost|127\.0\.0\.1)/.test(ADRESSE.get('server')) ? ADRESSE.get('server').split(',').map(u => ({ u })) : [{ u: 'wss://broker.emqx.io:8084/mqtt' }, { u: 'wss://broker.hivemq.com:8884/mqtt' }, { u: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public', langsam: true } /* langsam, aber der einzige über den normalen Port 443 */],
   THEMA: 'stiegenjagd-tobiass3/v1/', local: ADRESSE.has('local'), code: '', host: false, ich: '', verb: [], bc: null, gesehen: new Set(), nr: 0, lauf: Math.random().toString(36).slice(2, 9), /* bei jedem Neuladen neu, sonst gelten neue Nachrichten als schon gesehen */ beiNachricht: null, beiStatus: null,
   codeMachen() { const L = 'ABCDEFGHJKLMNPRSTUVWXYZ'; let c = ''; for (let i = 0; i < 4; i++) c += L[Math.floor(Math.random() * L.length)]; return c; },
   zufallsId() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3); },
@@ -17,9 +17,9 @@ const Netz = {
     const hoeren = this.THEMA + code + (host ? '/h' : '/g');
     this.verb = this.SERVER.map(s => {
       const c = mqtt.connect(s.u, { clientId: 'sj_' + this.zufallsId(), keepalive: 20, reconnectPeriod: 2500, connectTimeout: 8000, clean: true, username: s.user, password: s.pass, queueQoSZero: false, resubscribe: true });
-      c.on('connect', () => { c.subscribe(hoeren, () => { this.beiStatus && this.beiStatus(true); }); });
+      c.langsam = s.langsam; c.gehoert = 0; c.on('connect', () => { c.subscribe(hoeren, () => { this.beiStatus && this.beiStatus(true); }); });
       c.on('close', () => this.beiStatus && this.beiStatus()); c.on('error', () => { });
-      c.on('message', (t, p) => { let m; try { m = JSON.parse(p.toString()); } catch (e) { return; } this.rein(m); });
+      c.on('message', (t, p) => { let m; try { m = JSON.parse(p.toString()); } catch (e) { return; } if (m && m.von !== this.ich) c.gehoert = Date.now(); this.rein(m); });
       return c;
     });
   },
@@ -33,7 +33,8 @@ const Netz = {
     m = { ...m, von: this.ich, x: this.lauf + '-' + (++this.nr) };
     if (this.local) { this.bc && this.bc.postMessage({ ...m, an: this.host ? 'g' : 'h' }); return; }
     const t = JSON.stringify(m), k = this.rtc && this.rtc.k; if (k && k.readyState === 'open') { try { k.send(t); if (this.direkt()) return; } catch (e) { } } /* direkt reicht, solange dort auch etwas ankommt */
-    this.verb.forEach(c => { if (c.connected) try { c.publish(this.THEMA + this.code + (this.host ? '/g' : '/h'), t, { qos: 0 }); } catch (e) { } });
+    const schnell = this.verb.some(c => c.connected && !c.langsam && Date.now() - c.gehoert < 6000); /* kommt über einen schnellen Server etwas an, bleibt der langsame frei */
+    this.verb.forEach(c => { if (c.connected && !(schnell && c.langsam)) try { c.publish(this.THEMA + this.code + (this.host ? '/g' : '/h'), t, { qos: 0 }); } catch (e) { } });
   },
   // Nach dem Aufwecken sehen Verbindungen am Handy oft noch offen aus, sind aber tot. Darum hart neu verbinden.
   neuVerbinden(c) { if (!c || c.neu > Date.now() - 6000) return; if (!c.connected) { if (!c.reconnecting) try { c.reconnect(); } catch (e) { } return; } c.neu = Date.now(); try { c.end(true, {}, () => { try { c.reconnect(); } catch (e) { } }); } catch (e) { } },
