@@ -1,8 +1,8 @@
 /* Stiegenjagd – die 3D-Neontreppe (three.js)
    Fast alles leuchtet selbst, es braucht also kaum Licht und bleibt schnell.
    Alles ist auf wenige Zeichenaufrufe zusammengefasst, damit es am Handy flüssig bleibt. */
-import * as T from '../lib/three.min.js?v=20261228x';
-import { WELT, wandbild, neon } from './welten.js?v=20261228x';
+import * as T from '../lib/three.min.js?v=20261228y';
+import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261228y';
 
 const INNEN = 2.7, AUSSEN = 5, WAND = 5.05, PRO_RUNDE = 20, HOCH = .36, SCHRITT = Math.PI * 2 / PRO_RUNDE, MITTE = (INNEN + AUSSEN) / 2;
 const FIGUR = ['#ff3d6e', '#16c8ff', '#d0ff2b', '#ff9b21', '#b98aff'];
@@ -63,6 +63,7 @@ const B = {
   symbolAn(p, art) { const s = new T.Sprite(new T.SpriteMaterial({ map: this.symbolBild(art), transparent: true, depthWrite: false })); s.scale.set(.62, .62, 1); s.position.copy(this.ort(p, AUSSEN - .55)).y += .85; s.userData = { y: s.position.y, behalten: true }; this.haus.add(s); this.spBild[p] = s; },
 
   aufbauen(n, tore, spezial) {
+    if (WELT.length !== tore.length + 1) { weltenOrdnen(tore.length); (this.wt || []).forEach((t, k) => { if (t && k > 2) { t.dispose(); this.wt[k] = null; } }); if (this.weltNr >= WELT.length) this.weltNr = 1; }
     if (!this.ok) return; const key = n + '|' + tore; if (this.key === key) return this.spezial(spezial); this.key = key; this.n = n; this.tore = tore;
     this.haus.traverse(o => { o.geometry && !o.isSprite && o.geometry.dispose(); if (o.material) { o.material.map && !o.userData.behalten && o.material.map.dispose(); o.material.dispose(); } }); this.haus.clear(); const H = this.haus;
     this.sp = {}; this.spBild = {}; this.spKey = '{}'; this.zh = Math.floor(1024 / Math.max(6, Math.ceil((n + 1) / 6)));
@@ -90,7 +91,7 @@ const B = {
     const st = new T.InstancedMesh(new T.CylinderGeometry(.011, .011, .62, 4), new T.MeshBasicMaterial({ color: '#8a78c8' }), n + 1), M = new T.Matrix4(); for (let i = 0; i <= n; i++) { const o = this.ort(i, INNEN + .06); M.makeTranslation(o.x, i * HOCH + .3, o.z); st.setMatrixAt(i, M); } H.add(st);
     // Boden: Tanzfläche. Dach: Sternenrad
     const scheibe = (y, unten, mal) => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); mal(g); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const m = new T.Mesh(new T.CircleGeometry(WAND, 40), new T.MeshBasicMaterial({ map: t, fog: false })); m.rotation.x = unten ? Math.PI / 2 : -Math.PI / 2; m.position.y = y; H.add(m); return m; }, KF = KAT_FOLGE.map(k => KATS[k].farbe);
-    const rad = g => { g.fillStyle = '#0b0518'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 6; i++) { g.fillStyle = KF[i]; g.beginPath(); g.moveTo(256, 256); g.arc(256, 256, 232, i * Math.PI / 3 + .03, (i + 1) * Math.PI / 3 - .03); g.fill(); g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(256, 256); g.arc(256, 256, 150, i * Math.PI / 3 + .03, (i + 1) * Math.PI / 3 - .03); g.fill(); } neon(g, '#ffffff', 9, g => g.arc(256, 256, 238, 0, 7)); g.fillStyle = '#0b0518'; g.beginPath(); g.arc(256, 256, 58, 0, 7); g.fill(); neon(g, '#ffd23f', 8, g => g.arc(256, 256, 58, 0, 7)); };
+    const rad = g => { g.fillStyle = '#0b0518'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < KF.length; i++) { g.fillStyle = KF[i]; g.beginPath(); g.moveTo(256, 256); g.arc(256, 256, 232, i * Math.PI * 2 / KF.length + .03, (i + 1) * Math.PI * 2 / KF.length - .03); g.fill(); g.fillStyle = 'rgba(255,255,255,.22)'; g.beginPath(); g.moveTo(256, 256); g.arc(256, 256, 150, i * Math.PI * 2 / KF.length + .03, (i + 1) * Math.PI * 2 / KF.length - .03); g.fill(); } neon(g, '#ffffff', 9, g => g.arc(256, 256, 238, 0, 7)); g.fillStyle = '#0b0518'; g.beginPath(); g.arc(256, 256, 58, 0, 7); g.fill(); neon(g, '#ffd23f', 8, g => g.arc(256, 256, 58, 0, 7)); };
     this.boden = scheibe(-HOCH * 1.1, false, rad); this.boden.material.color.set('#5a4a8c'); this.dach = scheibe(n * HOCH + 5.6, true, rad);
     // Tore: Leuchtbogen über der Stiege mit dem Namen der neuen Welt
     this.toreBauen = tore.map((p, i) => { const W = WELT[i + 1], gr = new T.Group(), o = this.ort(p - .5, MITTE), w = (p - .5) * SCHRITT; const bogen = (d, f, op) => { const m = new T.Mesh(new T.TorusGeometry(1.12, d, 6, 26, Math.PI), new T.MeshBasicMaterial(op ? { color: f, transparent: true, opacity: op, blending: T.AdditiveBlending, depthWrite: false } : { color: f })); m.position.y = 1.15; gr.add(m); [-1.12, 1.12].forEach(x => { const s = new T.Mesh(new T.CylinderGeometry(d, d, 1.4, 6), m.material); s.position.set(x, .45, 0); gr.add(s); }); }; bogen(.035, '#ffffff'); bogen(.11, W.a, .55); const sch = new T.Mesh(new T.PlaneGeometry(1.9, .46), new T.MeshBasicMaterial({ map: this.schildText((i + 2) + ' ' + W.name, '#12062a', W.b, 128, 530), side: T.DoubleSide, transparent: true })); sch.position.set(0, 2.5, 0); gr.add(sch); gr.position.set(o.x, (p - .5) * HOCH, o.z); gr.rotation.y = -w + Math.PI; H.add(gr); return gr; });

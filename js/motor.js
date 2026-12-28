@@ -4,15 +4,16 @@
 const GIPFEL_TOPF = [10, 20]; // die letzte Frage ist immer schwer
 const TEMPO = { gemuetlich: 1.6, normal: 1, schnell: .7 };
 // Stufen pro Stock. Eine normale Frage zählt im 1. Stock 1 Stufe, im 2. Stock 2, ... im 5. Stock 5
-const LAENGEN = { kurz: [4, 5, 11, 7], tv: [5, 6, 15, 8, 9], normal: [6, 9, 21, 11, 12, 12] };
-const LAENGEN3 = { kurz: [3, 4, 8, 5], tv: [4, 4, 9, 5, 6], normal: [5, 7, 14, 8, 8, 9] }; // zu dritt kürzer, weil jeder seltener dran ist
-const LAENGEN4 = { kurz: [3, 3, 6, 4], tv: [3, 3, 7, 4, 4], normal: [4, 6, 11, 7, 7, 7] };
-const LAENGEN5 = { kurz: [3, 3, 5, 3], tv: [3, 3, 6, 3, 3], normal: [3, 5, 9, 6, 6, 6] };
+// Der letzte Stock ist in jeder Länge das Dopamin-Reich
+const LAENGEN = { kurz: [4, 4, 9, 5, 5], tv: [4, 5, 13, 6, 7, 7], normal: [6, 8, 19, 10, 10, 11, 10] };
+const LAENGEN3 = { kurz: [3, 3, 6, 4, 4], tv: [3, 4, 8, 4, 5, 5], normal: [4, 6, 13, 7, 7, 7, 7] }; // zu dritt kürzer, weil jeder seltener dran ist
+const LAENGEN4 = { kurz: [3, 3, 5, 3, 4], tv: [3, 3, 6, 3, 4, 4], normal: [3, 5, 10, 6, 6, 6, 6] };
+const LAENGEN5 = { kurz: [2, 3, 5, 3, 3], tv: [3, 3, 5, 3, 3, 3], normal: [3, 4, 8, 5, 5, 5, 6] };
 const MAX_SPIELER = 5;
 const HTL_WELT = 2; // im 3. Stock wählt man HTL-Fächer statt der normalen Themen
-const STOCK_TOPF = [[1, 1, 3], [3], [3, 5, 5], [3, 5], [5, 10], [5, 10, 10, 20]]; // Fragen werden nach oben hin schwerer
-const STOCK_ZEIT = [24, 27, 30, 32, 35, 38];
-const WELTEN = ['Keller', 'Neon-Disco', 'HTL-Höllenlabor', 'Dschungel', 'Eispalast', 'Weltall'];
+const STOCK_TOPF = [[1, 1, 3], [3], [3, 5, 5], [3, 5], [5, 10], [5, 10, 10, 20], [5, 10, 10, 20]]; // Fragen werden nach oben hin schwerer
+const STOCK_ZEIT = [24, 27, 30, 32, 35, 38, 38];
+const WELTEN = ['Keller', 'Neon-Disco', 'HTL-Höllenlabor', 'Dschungel', 'Eispalast', 'Weltall', 'Dopamin-Reich'];
 const HINDERNISSE = ['nebel', 'kopf', 'dreh', 'tipp', 'dunkel']; // machen die Frage schwieriger, bringen aber 2 Stufen extra
 const SPEZIAL = ['aufzug', 'rutsche', 'geschenk', 'wackel'];
 const SERIE_MAX = 3;
@@ -63,7 +64,7 @@ const SPRUCH = {
 class Motor {
   constructor(o = {}) { this.zufall = o.zufall || Math.random; this.jetzt = o.jetzt || (() => Date.now()); this.melden = o.melden || (() => { }); this.S = null; this.P = { benutzt: [], kaputt: [], spiel: [] }; }
   neu(code, host) {
-    this.S = { v: 9, epoche: Math.floor(this.jetzt()), rev: 0, code, phase: 'lobby', ende: 0, dauer: 0, pause: null, opt: { laenge: 'normal', tempo: 'normal' }, sp: [this.spieler(host)], dran: 0, zugNr: 0, spruch: '' };
+    this.S = { v: 10, epoche: Math.floor(this.jetzt()), rev: 0, code, phase: 'lobby', ende: 0, dauer: 0, pause: null, opt: { laenge: 'normal', tempo: 'normal' }, sp: [this.spieler(host)], dran: 0, zugNr: 0, spruch: '' };
     this.geaendert();
   }
   spieler(s) { return { level: s.level || 1, id: s.id, name: String(s.name || 'Gast').slice(0, 14), da: true, bereit: false, pos: 0, steine: [], joker: { fifty: 1, doppelt: 1 }, zurueck: 3, zehner: ZEHNER_MAX, serie: 0, rad: 0, welt: 0, risiko: false, geoprofi: !!s.geoprofi, figur: s.figur ?? null, siege: s.siege || 0, raus: false, dinge: [], gestossen: null, radDoppel: false, chance: 0, fluch: null, st: { ok: 0, nein: 0, klau: 0, bonus: 0, best: 0, kat: {} } }; }
@@ -144,7 +145,7 @@ class Motor {
     const fehlt = mischen(this.frei(i, KAT_FOLGE).filter(k => !a.steine.includes(k)), this.zufall).sort((x, y) => rang(x) - rang(y)), rest = mischen(this.frei(i, KAT_FOLGE).filter(k => a.steine.includes(k)), this.zufall).sort((x, y) => rang(x) - rang(y));
     const k = htl ? mischen(this.frei(i, HTL_FOLGE), this.zufall).sort((x, y) => rang(x) - rang(y)).slice(0, 3) : [...fehlt.slice(0, 2), ...rest.slice(0, 1), ...fehlt.slice(2), ...rest.slice(1)].slice(0, 3); k.forEach(x => alt.push(x));
     const felder = mischen(k, this.zufall).map(kat => { const id = this.sucheFrage(kat, this.topfFuer(i, kat, STOCK_TOPF[w]), schon); schon.push(id); return { kat, id }; });
-    S.wahl = { art: 'thema', welt: w, wert: w + 1, felder, chaos: w > 0 && this.zufall() < .34 ? this.wahlAus(HINDERNISSE) : null }; S.wahl.gold = !S.wahl.chaos && this.zufall() < .16; /* Goldene Frage zählt doppelt */
+    S.wahl = { art: 'thema', welt: w, wert: w === S.tore.length ? 3 : w + 1, /* im Dopamin-Reich weniger pro Frage, dafür kommt immer der Automat dazu */ felder, chaos: w > 0 && this.zufall() < .34 ? this.wahlAus(HINDERNISSE) : null }; S.wahl.gold = !S.wahl.chaos && this.zufall() < (w === S.tore.length ? .5 : .16); /* Goldene Frage zählt doppelt */
     this.sag(htl ? 'htl' : 'thema'); this.setz('wahl', 22 * this.T);
   }
   risikoPhase() { // beim Betreten einer neuen Welt: 1, 3, 5 oder 10
@@ -300,7 +301,7 @@ class Motor {
   }
   stein(i, k) { const o = this.S.sp[i].steine; if (KATS[k].htl) k = this.wahlAus(KAT_FOLGE.filter(x => !o.includes(x))); // HTL-Fragen füllen irgendein freies Stück
     // neues Stück im Rad. Ein volles Rad bringt 6 Stufen, ein Extra und die nächste Frage zählt doppelt, dann beginnt ein neues
-    const S = this.S, s = S.sp[i]; if (s.steine.includes(k)) return; s.steine.push(k); const alle = s.steine.slice(), voll = alle.length === 6; let ding = null;
+    const S = this.S, s = S.sp[i]; if (s.steine.includes(k)) return; s.steine.push(k); const alle = s.steine.slice(), voll = alle.length === KAT_FOLGE.length; let ding = null;
     if (voll) { s.rad++; s.steine = []; s.radDoppel = true; /* die nächste eigene Frage zählt doppelt */ ding = this.wahlAus(DINGE); if (ding === 'chance') s.chance++; else if (ding === 'fifty') s.joker.fifty++; else s.dinge.push(ding); }
     S.q.neu = { p: i, kat: k, ding, voll, n: alle.length, alle };
   }
@@ -342,7 +343,7 @@ class Motor {
       const von = S.sp[p].pos; if (grund === 'zurueck' || grund === 'erwischt') { if (Motor.sicher(S, p)) return; S.sp[p].gestossen = S.zugNr; nach = Math.max(S.zone, nach); }
       nach = Math.max(0, Math.min(S.n, nach)); S.sp[p].pos = nach; if (von !== nach || extra) S.zuege.push({ p, von, nach, grund, ...extra });
     };
-    z.forEach(x => mach(x.p, x.plus ? Math.min(x.grund === 'geschenkt' || x.grund === 'automat' ? S.n - 1 : S.n, S.sp[x.p].pos + x.plus) : x.nach, x.grund, x.rollen ? { rollen: x.rollen, plus: x.plus } : x.was ? { was: x.was } : undefined)); const l = S.zuege[S.zuege.length - 1];
+    z.forEach(x => mach(x.p, x.plus ? Math.min(x.grund === 'geschenkt' || x.grund === 'automat' ? S.n - 1 : S.n, S.sp[x.p].pos + x.plus) : x.nach, x.grund, x.rollen ? { rollen: x.rollen, plus: x.plus } : x.was ? { was: x.was } : undefined)); { const h = !ohneFangen && S.q && (S.q.ok === 'a' ? S.dran : S.q.ok === 'b' ? S.q.klauer : -1), s = h !== false && S.sp[h]; if (s && s.pos >= S.tore[S.tore.length - 1] && s.pos < S.n && z.some(x => x.p === h)) { const a = this.automat(h); mach(h, Math.min(S.n - 1, s.pos + a.plus), 'automat', { rollen: a.rollen, plus: a.plus }); } } /* im Dopamin-Reich dreht jede richtige Antwort am Glücksautomat */ const l = S.zuege[S.zuege.length - 1];
     if (!ohneFangen && l && l.nach > l.von && l.nach < S.n) {
       const p = l.p, art = S.spezial[S.sp[p].pos], hier = S.sp[p].pos;
       this.andere(p).forEach(x => { if (hier > 0 && S.sp[x].pos === hier) mach(x, hier - 3, 'erwischt'); });

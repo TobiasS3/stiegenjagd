@@ -6,8 +6,12 @@ export const WELT = [
   { name: 'HTL-Höllenlabor', a: '#ff4a1c', b: '#ffd23f', dunst: '#1d0503', stein: '#5e1509', teil: '#ffb06b' },
   { name: 'Dschungel', a: '#2bff88', b: '#c8ff3d', dunst: '#03200f', stein: '#0c4128', teil: '#d7ff70' },
   { name: 'Eispalast', a: '#4fd8ff', b: '#e6fbff', dunst: '#062445', stein: '#13508a', teil: '#ffffff' },
-  { name: 'Weltall', a: '#a66bff', b: '#ffcf3d', dunst: '#08051f', stein: '#2a1a6b', teil: '#ffffff' }
+  { name: 'Weltall', a: '#a66bff', b: '#ffcf3d', dunst: '#08051f', stein: '#2a1a6b', teil: '#ffffff' },
+  { name: 'Dopamin-Reich', a: '#ffd23f', b: '#ff2fd0', dunst: '#2b0a2a', stein: '#8a5200', teil: '#fff3b0' }
 ];
+const ALLE = WELT.slice();
+// Das Dopamin-Reich ist immer der letzte Stock, egal wie viele Welten die Partie hat
+export function weltenOrdnen(k) { WELT.length = 0; WELT.push(...ALLE.slice(0, k), ALLE[ALLE.length - 1]); }
 const G = 1024;
 let z = 1; const zu = () => (z = (z * 16807) % 2147483647) / 2147483647, zw = (a, b) => a + zu() * (b - a);
 
@@ -83,7 +87,19 @@ const MALE = [
     const planet = (x, y, r, a, b, ring) => { schein(g, x, y, r * 2, a, .4); rund(g, x, y, r * 2, g => { const v = g.createRadialGradient(-r * .4, -r * .4, r * .1, 0, 0, r * 1.1); v.addColorStop(0, '#fff'); v.addColorStop(.25, a); v.addColorStop(1, b); const rg = o => { g.save(); g.rotate(-.35); g.scale(1, .28); g.lineWidth = r * .26; g.strokeStyle = ring; g.beginPath(); g.arc(0, 0, r * 1.55, o ? 0 : Math.PI, o ? Math.PI : Math.PI * 2); g.stroke(); g.restore(); }; if (ring) rg(0); g.fillStyle = v; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.save(); g.clip(); g.globalAlpha = .25; g.fillStyle = b; for (let k = -2; k < 3; k++) { g.beginPath(); g.ellipse(0, k * r * .42, r * 1.1, r * .09, .2, 0, 7); g.fill(); } g.restore(); if (ring) rg(1); }); };
     planet(260, 260, 95, '#ffb347', '#b3341f', 'rgba(255,226,160,.85)'); planet(790, 720, 120, '#7a5cff', '#1c0c66', null); planet(700, 200, 48, '#2bffb0', '#064a5a', null); planet(150, 760, 62, '#ff5ec4', '#5a0a4a', 'rgba(255,190,240,.7)');
     rund(g, 500, 520, 160, g => { g.rotate(.6); g.fillStyle = '#ff8a1f'; g.beginPath(); g.moveTo(-22, 78); g.lineTo(0, 150); g.lineTo(22, 78); g.fill(); g.fillStyle = '#ffe23f'; g.beginPath(); g.moveTo(-11, 78); g.lineTo(0, 118); g.lineTo(11, 78); g.fill(); g.fillStyle = '#ff3d6e'; g.beginPath(); g.moveTo(-34, 20); g.lineTo(-68, 82); g.lineTo(-24, 76); g.moveTo(34, 20); g.lineTo(68, 82); g.lineTo(24, 76); g.fill(); g.fillStyle = '#f1f0ff'; g.beginPath(); g.moveTo(0, -110); g.quadraticCurveTo(52, -30, 32, 80); g.lineTo(-32, 80); g.quadraticCurveTo(-52, -30, 0, -110); g.fill(); g.fillStyle = '#21c4ff'; g.beginPath(); g.arc(0, -14, 19, 0, 7); g.fill(); g.strokeStyle = '#6b5cff'; g.lineWidth = 6; g.stroke(); });
+  },
+  g => { // Dopamin-Reich: goldener Palast mit Strahlen, Siebenern, Kronen, Edelsteinen und Lampenketten
+    const v = g.createLinearGradient(0, 0, 0, G); v.addColorStop(0, '#4a0a4e'); v.addColorStop(.5, '#a01a6a'); v.addColorStop(1, '#4a0a4e'); g.fillStyle = v; g.fillRect(0, 0, G, G);
+    [[256, 256, 560], [768, 768, 560]].forEach(([x, y, r]) => rund(g, x, y, r, g => { for (let i = 0; i < 20; i++) { const w = i * Math.PI / 10; g.globalAlpha = i % 2 ? .06 : .3; g.fillStyle = i % 4 ? '#ffb70f' : '#ffe78a'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, r, w, w + Math.PI / 10); g.fill(); } }));
+    schein(g, 256, 256, 330, '#ffd23f', .6); schein(g, 768, 768, 330, '#ffd23f', .55); schein(g, 790, 230, 280, '#ff2fd0', .6); schein(g, 230, 790, 280, '#21e6ff', .4);
+    [0, 512].forEach(x => { const q = g.createLinearGradient(x - 34, 0, x + 34, 0); q.addColorStop(0, '#6b3a00'); q.addColorStop(.3, '#fff0a0'); q.addColorStop(.55, '#e09a12'); q.addColorStop(1, '#5a2e00'); for (const d of [0, G]) { if (x && d) continue; g.fillStyle = q; g.save(); g.translate(d, 0); g.fillRect(x - 34, 0, 68, G); g.fillStyle = 'rgba(90,46,0,.5)'; for (const k of [-17, 0, 17]) g.fillRect(x + k - 2, 0, 4, G); g.restore(); } });
+    rund(g, 256, 256, 260, g => { g.fillStyle = '#c40f3e'; g.strokeStyle = '#ffd23f'; g.lineWidth = 18; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-95, -125); g.lineTo(105, -125); g.lineTo(105, -75); g.lineTo(20, 135); g.lineTo(-55, 135); g.lineTo(30, -60); g.lineTo(-95, -60); g.closePath(); g.stroke(); g.fill(); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-82, -110); g.lineTo(88, -110); g.stroke(); });
+    rund(g, 768, 768, 260, g => { const q = g.createLinearGradient(0, -110, 0, 110); q.addColorStop(0, '#fff6c2'); q.addColorStop(.5, '#ffc928'); q.addColorStop(1, '#c07400'); g.fillStyle = q; g.beginPath(); g.moveTo(-130, 95); g.lineTo(-150, -70); g.lineTo(-70, 10); g.lineTo(0, -125); g.lineTo(70, 10); g.lineTo(150, -70); g.lineTo(130, 95); g.closePath(); g.fill(); g.strokeStyle = '#fff6c2'; g.lineWidth = 6; g.stroke(); [['#ff2fd0', -75], ['#21e6ff', 0], ['#ff2fd0', 75]].forEach(([f, x]) => { g.fillStyle = f; g.beginPath(); g.arc(x, 62, 19, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(x - 6, 56, 6, 0, 7); g.fill(); }); });
+    const juwel = (x, y, r, f, h) => rund(g, x, y, r * 1.5, g => { g.fillStyle = f; g.beginPath(); g.moveTo(-r, -r * .3); g.lineTo(-r * .55, -r * .8); g.lineTo(r * .55, -r * .8); g.lineTo(r, -r * .3); g.lineTo(0, r); g.closePath(); g.fill(); g.fillStyle = h; g.beginPath(); g.moveTo(-r * .4, -r * .3); g.lineTo(0, -r * .8); g.lineTo(r * .4, -r * .3); g.lineTo(0, r); g.closePath(); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 5; g.beginPath(); g.moveTo(-r, -r * .3); g.lineTo(r, -r * .3); g.stroke(); });
+    juwel(770, 250, 118, '#17b8ff', '#a8efff'); juwel(250, 790, 118, '#ff2fd0', '#ffb3ef'); juwel(640, 90, 40, '#1fe07a', '#b6ffd6'); juwel(910, 440, 44, '#ff3d5e', '#ffc0ca'); juwel(110, 590, 40, '#ffd23f', '#fff6c2');
+    [500, 1012].forEach(y => { g.fillStyle = '#c07400'; g.fillRect(0, y - 14, G, 40); g.fillStyle = '#ffd23f'; g.fillRect(0, y - 14, G, 5); for (let x = 16; x < G; x += 32) { const an = (x / 32 | 0) % 2; g.fillStyle = an ? '#fffbe0' : '#ff7ae0'; g.beginPath(); g.arc(x, y + 7, 9, 0, 7); g.fill(); } });
+    for (let i = 0; i < 34; i++) rund(g, zu() * G, zu() * G, 34, g => { g.fillStyle = zu() < .6 ? '#fff' : '#ffe78a'; g.beginPath(); stern(g, zw(9, 24), 4, .16); g.fill(); });
   }
 ];
-export function wandbild(i) { const c = document.createElement('canvas'); c.width = c.height = G; const g = c.getContext('2d'); z = 77 + i * 1013; MALE[i](g); return c; }
+export function wandbild(i) { const c = document.createElement('canvas'); c.width = c.height = G; const g = c.getContext('2d'); z = 77 + i * 1013; MALE[i === WELT.length - 1 ? MALE.length - 1 : i](g); return c; }
 export { neon };

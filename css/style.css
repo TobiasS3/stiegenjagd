@@ -449,3 +449,8 @@ body.eilig .knopf[data-ok]:not(:disabled) { animation: puls .5s infinite; }
 #knall.vs.fuenf .seite { height: 18.5%; } #knall.vs.fuenf .s1 { top: 15.5%; } #knall.vs.fuenf .s2 { top: 31%; } #knall.vs.fuenf .s3 { top: 46.5%; } #knall .s4 { top: 62%; clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%); animation: vonlinks .38s .16s cubic-bezier(.2, .9, .3, 1.05) both; } #knall.vs.fuenf .seite em { font-size: 48px; } #knall.vs.fuenf .seite strong { font-size: min(32px, calc(76vw / var(--l))); } #knall.vs.fuenf .vstext { bottom: 1.5%; } #knall.vs.fuenf .vstext u { font-size: 34px; }
 .werte.fuenf { font-size: 12px; } .werte.fuenf th { font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; } .werte.fuenf th, .werte.fuenf td { padding-left: 2px; padding-right: 2px; } .werte.fuenf th:first-child { width: 22%; }
 @media (max-height: 700px) { .erg.fuenf { gap: 4px; } .erg.fuenf div { padding: 3px 10px; font-size: 14px; line-height: 1.15; } .bonuskopf.fuenf { row-gap: 4px; margin-bottom: 6px; } }
+
+/* Dopamin-Reich */
+.kats button:last-child:nth-child(odd) { grid-column: span 2; }
+body.reich #tafel { background: linear-gradient(#6a1452, #2a0630 160px); box-shadow: inset 0 0 0 3px var(--gold), 0 0 40px rgba(255, 210, 63, .6); } body.reich #tafel::before { content: ''; position: absolute; left: 14px; right: 14px; top: 3px; height: 7px; background: radial-gradient(circle, #fff6c2 0 2.4px, #ffb70f 3px, transparent 3.6px) 0 0 / 22px 7px; animation: lauflicht .3s steps(2) infinite; pointer-events: none; }
+body.reich .ueber, body.reich #hud .wer.dran .zahl { color: var(--gold); } body.reich .thema { box-shadow: inset 0 0 0 3px var(--gold), 0 0 22px rgba(255, 210, 63, .5); } body.reich #tafel.gold { background: linear-gradient(#8a5a00, #3a0a30); }
