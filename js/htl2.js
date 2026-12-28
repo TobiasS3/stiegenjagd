@@ -174,6 +174,55 @@ Welches Gerät verbindet verschiedene Netze miteinander? | Router | Switch | Hub
 # MEDT 3
 Welche Farbe hat der Hexwert #00FF00? | Grün | Rot | Blau | Gelb | Die Reihenfolge ist Rot, Grün, Blau.
 Welches HTML-Element ist die wichtigste Überschrift? | <h1> | <h6> | <head> | <title> | Sie soll pro Seite nur einmal vorkommen.
+# SYTE 3
+Welche Einheit hat der elektrische Widerstand? | Ohm | Volt | Ampere | Watt | Das Zeichen dafür ist der griechische Buchstabe Omega.
+Wie lautet das Ohmsche Gesetz? | U = R · I | U = R / I | U = P · I | U = I / R | Spannung ist Widerstand mal Strom.
+Welches Bauteil speichert elektrische Ladung? | Kondensator | Widerstand | Diode | Transistor | Seine Kapazität misst man in Farad.
+Welches Bauteil lässt Strom nur in eine Richtung durch? | Diode | Spule | Widerstand | Sicherung | Der Strich am Gehäuse zeigt die Kathode.
+Wofür steht LED? | Light Emitting Diode | Low Energy Device | Light Electric Display | Linear Energy Diode | Das längere Bein ist der Pluspol.
+Welches Gatter liefert nur dann 1, wenn beide Eingänge 1 sind? | AND | OR | XOR | NOR | Beim OR reicht schon ein Eingang.
+Welche Arduino-Funktion läuft beim Start genau einmal? | setup | loop | main | begin | Danach läuft loop immer wieder.
+Womit legt man beim Arduino fest, ob ein Pin Ein- oder Ausgang ist? | pinMode | digitalWrite | analogRead | setPin | Zum Beispiel pinMode(13, OUTPUT).
+Welche Spannung liefert ein normaler USB-Anschluss? | 5 Volt | 12 Volt | 3,3 Volt | 9 Volt | Genau damit läuft auch ein Arduino Uno.
+Welche Farbe hat der Schutzleiter? | Grün-Gelb | Blau | Braun | Schwarz | Blau ist der Neutralleiter.
+Welche Frequenz hat unser Stromnetz? | 50 Hertz | 60 Hertz | 100 Hertz | 230 Hertz | In den USA sind es 60 Hertz.
+# SYTE 5
+Warum braucht eine LED einen Vorwiderstand? | Er begrenzt den Strom | Er macht sie heller | Er speichert Energie | Er dreht die Polung um | Ohne ihn brennt sie meistens sofort durch.
+Welcher Vorwiderstand passt für eine 2-V-LED mit 20 mA an 5 V? | 150 Ohm | 250 Ohm | 15 Ohm | 1000 Ohm | 3 Volt bleiben übrig, geteilt durch 0,02 Ampere.
+Wie groß ist der Gesamtwiderstand von zwei 100-Ohm-Widerständen parallel? | 50 Ohm | 200 Ohm | 100 Ohm | 25 Ohm | In Reihe wären es 200 Ohm.
+Was ist in einer Reihenschaltung überall gleich groß? | Der Strom | Die Spannung | Der Widerstand | Die Leistung | Bei der Parallelschaltung ist es die Spannung.
+Wie viel Leistung hat ein Gerät mit 12 Volt und 2 Ampere? | 24 Watt | 6 Watt | 14 Watt | 48 Watt | Leistung ist Spannung mal Strom.
+Welchen Wert hat ein Widerstand mit den Ringen Braun, Schwarz, Rot? | 1 kΩ | 100 Ω | 10 kΩ | 210 Ω | 1 und 0, dann zwei Nullen dazu.
+Welchen Wert hat ein Widerstand mit den Ringen Gelb, Violett, Braun? | 470 Ω | 47 Ω | 4,7 kΩ | 740 Ω | Gelb ist 4, Violett 7, Braun heißt eine Null.
+Was bedeutet der goldene Ring am Ende eines Widerstands? | 5 % Toleranz | 1 % Toleranz | Hohe Leistung | Er ist vergoldet | Ein silberner Ring steht für 10 Prozent.
+Über welchen Anschluss steuert man einen Bipolartransistor? | Basis | Kollektor | Emitter | Drain | Ein kleiner Basisstrom schaltet einen großen Strom.
+Wie heißt der Steueranschluss bei einem MOSFET? | Gate | Basis | Source | Anode | Er braucht nur Spannung und fast keinen Strom.
+Wie viel Spannung fällt an einer normalen Siliziumdiode ungefähr ab? | 0,7 Volt | 5 Volt | 0,07 Volt | 2,5 Volt | Bei Schottky-Dioden sind es nur rund 0,3 Volt.
+In welcher Einheit misst man die Induktivität einer Spule? | Henry | Farad | Tesla | Siemens | Farad gehört zum Kondensator.
+Was sagt die Knotenregel von Kirchhoff? | Zufluss und Abfluss sind gleich | Alle Spannungen sind gleich | Strom fließt im Kreis | Widerstände addieren sich | Es geht dabei um die Ströme an einer Verzweigung.
+Was liefert ein Spannungsteiler aus zwei gleichen Widerständen an 10 Volt? | 5 Volt | 10 Volt | 20 Volt | 2,5 Volt | Die Spannung teilt sich genau in der Mitte.
+Welche Werte liefert analogRead beim Arduino Uno? | 0 bis 1023 | 0 bis 255 | 0 bis 5 | 0 bis 4095 | Der Wandler hat 10 Bit.
+Welche Werte darf man beim Arduino Uno an analogWrite übergeben? | 0 bis 255 | 0 bis 1023 | 0 bis 100 | −1 bis 1 | Heraus kommt ein PWM-Signal mit 8 Bit.
+Wofür steht PWM? | Pulsweitenmodulation | Power Watt Meter | Parallelwiderstand | Pin Write Mode | Damit dimmt man LEDs oder regelt Motoren.
+Mit welcher Spannung arbeiten die Pins vom ESP32? | 3,3 Volt | 5 Volt | 12 Volt | 1,5 Volt | 5 Volt direkt am Pin können ihn zerstören.
+Welche zwei Leitungen benutzt I²C? | SDA und SCL | MISO und MOSI | TX und RX | D+ und D− | Eine für die Daten, eine für den Takt.
+Welches Bussystem hat die Leitungen MISO, MOSI, SCK und CS? | SPI | I²C | UART | CAN | Es ist schneller als I²C, braucht aber mehr Leitungen.
+Wohin verbindet man bei UART den Pin TX? | Mit RX vom Partner | Mit TX vom Partner | Mit Masse | Mit 5 Volt | Was einer sendet, muss der andere empfangen.
+Was liest man bei INPUT_PULLUP, wenn der Taster nach Masse gedrückt ist? | LOW | HIGH | 512 | Gar nichts | Losgelassen zieht der Widerstand den Pin auf HIGH.
+Wie heißt es, wenn ein Taster beim Drücken mehrmals schaltet? | Prellen | Flackern | Schwingen | Takten | Man wartet per Software ein paar Millisekunden ab.
+Warum vermeidet man delay in größeren Arduino-Programmen? | Es hält alles andere an | Es löscht Variablen | Es braucht viel Strom | Es geht nur einmal | Besser ist es, die Zeit mit millis zu vergleichen.
+Was liefert ein NAND-Gatter, wenn beide Eingänge 1 sind? | 0 | 1 | Undefiniert | Den alten Wert | Bei allen anderen Kombinationen kommt 1 heraus.
+Welches Gatter liefert 1, wenn die zwei Eingänge verschieden sind? | XOR | AND | NOR | NAND | Ein Halbaddierer nutzt es für die Summe.
+Wie viel kann sich ein einzelnes Flipflop merken? | 1 Bit | 1 Byte | 4 Bit | 1 Kilobyte | Acht davon ergeben ein Register für ein Byte.
+Wie schließt man ein Amperemeter an? | In Reihe | Parallel | Nur an Masse | An beide Pole der Batterie | Es muss ja der ganze Strom durchfließen.
+Was kann passieren, wenn man einen Elko falsch herum einbaut? | Er platzt | Er lädt doppelt | Er wird zur Spule | Gar nichts | Der helle Streifen markiert den Minuspol.
+Was schützt den Transistor beim Abschalten eines Relais? | Freilaufdiode | Kühlkörper | Sicherung | Potentiometer | Die Spule erzeugt sonst eine hohe Spannungsspitze.
+Wie viele Dioden hat ein Brückengleichrichter? | 4 | 2 | 1 | 6 | Er macht aus Wechselspannung pulsierende Gleichspannung.
+Was braucht ein Transformator, damit er funktioniert? | Wechselspannung | Gleichspannung | Eine Batterie | Einen Mikrocontroller | Nur ein wechselndes Magnetfeld erzeugt Spannung.
+Was misst der Sensor HC-SR04? | Abstand | Temperatur | Helligkeit | Gas | Er schickt Ultraschall aus und wartet auf das Echo.
+Was misst der Sensor DHT22? | Temperatur und Luftfeuchte | Abstand | Beschleunigung | Lautstärke | Der kleinere Bruder heißt DHT11.
+Bei welchem Fehlerstrom löst ein FI-Schalter für Steckdosen aus? | 30 mA | 3 A | 16 A | 300 A | 16 Ampere hat der Leitungsschutzschalter.
+Aus welchem Material sind die meisten Mikrochips? | Silizium | Kupfer | Aluminium | Germanium | Es wird aus Quarzsand gewonnen.
 `;
 const HTL_SCHNAPP2 = [
 ['NWT','Welcher Port ist am niedrigsten?',[['FTP','21'],['SSH','22'],['SMTP','25'],['DNS','53'],['HTTP','80'],['HTTPS','443']]],
@@ -193,6 +242,11 @@ const HTL_SCHNAPP2 = [
 ['MEDT','Welche Farbe ist am hellsten?',[['#FFFFFF','Weiß'],['#CCCCCC','Hellgrau'],['#999999','Grau'],['#666666','Dunkelgrau'],['#333333','fast Schwarz'],['#000000','Schwarz']]],
 ['MEDT','Welche Blende lässt am meisten Licht herein?',[['f/1,4','sehr weit offen'],['f/2,8','weit offen'],['f/4','offen'],['f/8','mittel'],['f/11','eng'],['f/22','fast zu']]],
 ['MEDT','Welches Papierformat ist am größten?',[['A0','1 m²'],['A2','¼ m²'],['A3','2 × A4'],['A4','Schulblatt'],['A5','Schulheft'],['A7','Zettel']]]
+,
+['SYTE','Welcher Widerstand ist am größten?',[['1 MΩ','1.000.000 Ohm'],['47 kΩ','47.000 Ohm'],['4,7 kΩ','4.700 Ohm'],['470 Ω','470 Ohm'],['10 Ω','10 Ohm'],['100 mΩ','0,1 Ohm']]],
+['SYTE','Welche Spannung ist am höchsten?',[['Hochspannungsleitung','bis 380.000 V'],['ÖBB-Oberleitung','15.000 V'],['Steckdose','230 V'],['Autobatterie','12 V'],['USB','5 V'],['AA-Batterie','1,5 V']]],
+['SYTE','Was braucht am meisten Leistung?',[['E-Herd mit allen Platten','rund 7000 W'],['Wasserkocher','rund 2000 W'],['Gaming-PC','rund 500 W'],['Fernseher','rund 100 W'],['LED-Lampe','rund 9 W'],['Einzelne kleine LED','0,04 W']]],
+['SYTE','Welcher Kondensator speichert am meisten?',[['1 F','Superkondensator'],['1000 µF','großer Elko'],['10 µF','kleiner Elko'],['100 nF','Keramik'],['10 nF','Folie'],['22 pF','am Quarz']]]
 ];
 const GREIF_HTL2 = [
 ['Was sind private IP-Adressen?',['10.0.0.5','10.200.1.1','172.16.0.9','172.31.4.4','192.168.1.1','192.168.255.1','172.20.8.8'],['172.32.0.1','192.169.1.1','8.8.8.8','11.1.1.1','100.1.1.1'],'NWT'],
@@ -207,5 +261,7 @@ const GREIF_HTL2 = [
 ['Was kann ein string in C#?',['Length','Split','Substring','IndexOf','Replace','ToUpper','Trim'],['Push','strlen','Size','Explode','Cut'],'SEW'],
 ['Was sind Gestaltgesetze?',['Nähe','Ähnlichkeit','Geschlossenheit','Prägnanz','Kontinuität','Symmetrie','Verbundenheit'],['Helligkeit','Geschwindigkeit','Lautstärke','Auflösung','Belichtung'],'MEDT'],
 ['Was sind optische Täuschungen?',['Müller-Lyer','Hermann-Gitter','Ponzo','Necker-Würfel','Kanizsa-Dreieck','Zöllner','Ebbinghaus'],['Drittelregel','Farbkreis','Serife','Blende','Weißabgleich'],'MEDT'],
-['Was sind HTML-Tags?',['div','span','img','table','ul','form','section'],['color','margin','flex','padding','width'],'MEDT']
+['Was sind HTML-Tags?',['div','span','img','table','ul','form','section'],['color','margin','flex','padding','width'],'MEDT'],
+['Was sind elektronische Bauteile?',['Widerstand','Kondensator','Diode','Transistor','Spule','Relais','Quarz','Potentiometer'],['Compiler','Cookie','Browser','Ordner','Treiber','Pixel','Cloud'],'SYTE'],
+['Was gibt es in der Arduino-Sprache?',['digitalWrite','digitalRead','analogRead','pinMode','delay','millis','HIGH','setup'],['alert','WriteLine','MsgBox','SELECT','innerHTML','printf_s','chmod'],'SYTE']
 ];

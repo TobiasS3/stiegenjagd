@@ -11,7 +11,7 @@ const MAX_SPIELER = 4;
 const HTL_WELT = 2; // im 3. Stock wählt man HTL-Fächer statt der normalen Themen
 const STOCK_TOPF = [[1, 1, 3], [3], [3, 5, 5], [3, 5], [5, 10], [5, 10, 10, 20]]; // Fragen werden nach oben hin schwerer
 const STOCK_ZEIT = [24, 27, 30, 32, 35, 38];
-const WELTEN = ['Keller', 'Neon-Disco', 'HTL-Labor', 'Dschungel', 'Eispalast', 'Weltall'];
+const WELTEN = ['Keller', 'Neon-Disco', 'HTL-Höllenlabor', 'Dschungel', 'Eispalast', 'Weltall'];
 const HINDERNISSE = ['nebel', 'kopf', 'dreh', 'tipp', 'dunkel']; // machen die Frage schwieriger, bringen aber 2 Stufen extra
 const SPEZIAL = ['aufzug', 'rutsche', 'geschenk', 'wackel'];
 const SERIE_MAX = 3;
@@ -20,7 +20,7 @@ const BONUS_NAME = { schaetzen: 'Schätzduell', karte: 'Karten-Duell', blitz: 'B
 const RUNDEN = { buzzer: 4, ko: 9 };
 const STRAFEN = ['minus2', 'minus4', 'minus6', 'rad', 'druck', 'gegner']; // Strafrad nach einer falschen Übernahme
 const ZEHNER_MAX = 3; // so oft darf jeder pro Partie die 10 nehmen
-const DINGE = ['turbo', 'schild', 'nebel', 'druck', 'fifty']; // Extras für ein volles Rad
+const DINGE = ['turbo', 'chance', 'nebel', 'druck', 'fifty']; // Extras für ein volles Rad
 const RISIKO_ZEIT = { 1: 25, 3: 30, 5: 35, 10: 45 };
 
 const SPRUCH = {
@@ -35,6 +35,7 @@ const SPRUCH = {
   falsch3: ['Leider nein! Wer will übernehmen?', 'Daneben! Wer mag?', 'Falsch! Wer traut sich drüber?'],
   rechnen: ['Mehrere wollen? Dann entscheidet Kopfrechnen!', 'Zu viele Hände oben! Wer rechnet am schnellsten?'],
   darf: ['{a} bekommt die Frage!', '{a} darf übernehmen!'],
+  chance: ['Halt! {a} hat eine Zweite Chance!', 'Glück gehabt, {a}! Noch ein Versuch.'],
   los: ['Keiner hat’s! Das Los sagt: {a}!'],
   zeit3: ['Zeit ist um! Wer übernimmt?'],
   richtung3: ['{a}, selber rauf oder jemanden hinunterschicken?'],
@@ -57,10 +58,10 @@ const SPRUCH = {
 class Motor {
   constructor(o = {}) { this.zufall = o.zufall || Math.random; this.jetzt = o.jetzt || (() => Date.now()); this.melden = o.melden || (() => { }); this.S = null; this.P = { benutzt: [], kaputt: [], spiel: [] }; }
   neu(code, host) {
-    this.S = { v: 7, epoche: Math.floor(this.jetzt()), rev: 0, code, phase: 'lobby', ende: 0, dauer: 0, pause: null, opt: { laenge: 'normal', tempo: 'normal' }, sp: [this.spieler(host)], dran: 0, zugNr: 0, spruch: '' };
+    this.S = { v: 8, epoche: Math.floor(this.jetzt()), rev: 0, code, phase: 'lobby', ende: 0, dauer: 0, pause: null, opt: { laenge: 'normal', tempo: 'normal' }, sp: [this.spieler(host)], dran: 0, zugNr: 0, spruch: '' };
     this.geaendert();
   }
-  spieler(s) { return { id: s.id, name: String(s.name || 'Gast').slice(0, 14), da: true, bereit: false, pos: 0, steine: [], joker: { fifty: 1, doppelt: 1 }, zurueck: 3, zehner: ZEHNER_MAX, serie: 0, rad: 0, welt: 0, risiko: false, geoprofi: !!s.geoprofi, figur: s.figur ?? null, siege: s.siege || 0, raus: false, dinge: [], gestossen: null, radDoppel: false, schild: 0, fluch: null, st: { ok: 0, nein: 0, klau: 0, bonus: 0, best: 0, kat: {} } }; }
+  spieler(s) { return { id: s.id, name: String(s.name || 'Gast').slice(0, 14), da: true, bereit: false, pos: 0, steine: [], joker: { fifty: 1, doppelt: 1 }, zurueck: 3, zehner: ZEHNER_MAX, serie: 0, rad: 0, welt: 0, risiko: false, geoprofi: !!s.geoprofi, figur: s.figur ?? null, siege: s.siege || 0, raus: false, dinge: [], gestossen: null, radDoppel: false, chance: 0, fluch: null, st: { ok: 0, nein: 0, klau: 0, bonus: 0, best: 0, kat: {} } }; }
   geaendert() { this.S.rev++; this.melden(this.S); }
   // ---------- Wer spielt mit ----------
   get aktiv() { return this.S.sp.map((_, i) => i).filter(i => !this.S.sp[i].raus); }
@@ -277,8 +278,11 @@ class Motor {
     const S = this.S, q = S.q, a = S.sp[S.dran], n = q.stufe;
     if (q.klau === null) {
       if (q.tipp === 0) { // Antwort 0 ist immer die richtige, gemischt wird nur die Anzeige
-        q.ok = 'a'; a.serie++; a.st.serie = Math.max(a.st.serie || 0, a.serie); a.st.ok++; a.st.best = Math.max(a.st.best, n); if (!q.gipfel) this.stein(S.dran, q.kat); a.st.kat[q.kat] = (a.st.kat[q.kat] || 0) + 1; if (!q.gipfel) q.serie = Math.max(0, Math.min(SERIE_MAX, a.serie - 1)); q.lauf = a.serie; this.sag(n === 10 ? 'richtig10' : q.serie ? 'serie' : 'richtig');
+        q.ok = 'a'; a.serie++; a.st.serie = Math.max(a.st.serie || 0, a.serie); a.st.ok++; a.st.best = Math.max(a.st.best, n); if (!q.gipfel) this.stein(S.dran, q.kat); a.st.kat[q.kat] = (a.st.kat[q.kat] || 0) + 1; if (!q.gipfel) q.serie = Math.max(0, Math.min(SERIE_MAX, a.serie - 1)); q.lauf = a.serie; if (!q.gipfel && this.zufall() < .16) q.glueck = this.wahlAus([1, 1, 2, 2, 3]); /* Jackpot: ab und zu gibt es Stufen geschenkt */ this.sag(n === 10 ? 'richtig10' : q.serie ? 'serie' : 'richtig');
         return this.setz('aufloesung', 13 * Math.max(1, this.T));
+      }
+      if (q.tipp > 0 && a.chance > 0) { // Zweite Chance: falsche Antwort fällt weg, noch ein Versuch
+        a.chance--; q.weg.push(q.tipp); q.sel = q.tipp = null; q.chance = true; this.sag('chance'); return this.setz('frage', 16 * this.T);
       }
       a.serie = 0; a.st.nein++;
       if (q.gipfel) { q.ok = '-'; this.sag('gipfelfalsch'); return this.setz('aufloesung', 13 * Math.max(1, this.T)); }
@@ -293,7 +297,7 @@ class Motor {
   stein(i, k) { const o = this.S.sp[i].steine; if (KATS[k].htl) k = this.wahlAus(KAT_FOLGE.filter(x => !o.includes(x))); // HTL-Fragen füllen irgendein freies Stück
     // neues Stück im Rad. Ein volles Rad bringt 6 Stufen, ein Extra und die nächste Frage zählt doppelt, dann beginnt ein neues
     const S = this.S, s = S.sp[i]; if (s.steine.includes(k)) return; s.steine.push(k); const alle = s.steine.slice(), voll = alle.length === 6; let ding = null;
-    if (voll) { s.rad++; s.steine = []; s.radDoppel = true; /* die nächste eigene Frage zählt doppelt */ ding = this.wahlAus(DINGE); if (ding === 'schild') s.schild++; else if (ding === 'fifty') s.joker.fifty++; else s.dinge.push(ding); }
+    if (voll) { s.rad++; s.steine = []; s.radDoppel = true; /* die nächste eigene Frage zählt doppelt */ ding = this.wahlAus(DINGE); if (ding === 'chance') s.chance++; else if (ding === 'fifty') s.joker.fifty++; else s.dinge.push(ding); }
     S.q.neu = { p: i, kat: k, ding, voll, n: alle.length, alle };
   }
   dingNehmen(i, d, wer) {
@@ -321,18 +325,17 @@ class Motor {
   }
   richtung(opfer) { // null: selbst hinauf, sonst die Nummer von dem, der hinunter muss
     const S = this.S, q = S.q, d = S.dran, w = Motor.wert(q), z = [];
-    if (opfer !== null) { S.sp[d].zurueck--; z.push({ p: opfer, nach: S.sp[opfer].pos - w, grund: 'zurueck' }); if (q.serie) z.push({ p: d, plus: q.serie, grund: 'serie' }); }
-    else z.push({ p: d, nach: S.sp[d].pos + w + q.serie, grund: q.serie ? 'serie' : 'weiter' });
+    if (opfer !== null) { S.sp[d].zurueck--; z.push({ p: opfer, nach: S.sp[opfer].pos - w, grund: 'zurueck' }); if (q.serie || q.glueck) z.push({ p: d, plus: (q.serie || 0) + (q.glueck || 0), grund: 'serie' }); }
+    else z.push({ p: d, nach: S.sp[d].pos + w + q.serie + (q.glueck || 0), grund: q.serie ? 'serie' : 'weiter' });
     if (q.neu && q.neu.voll) z.push({ p: q.neu.p, plus: 6, grund: 'torte' });
     this.ziehen(z);
   }
-  // Hinunterwerfen geht erst ab dem HTL-Labor (S.zone), nie unter dessen Anfang und pro Runde höchstens einmal. So bleibt der Start friedlich
+  // Hinunterwerfen geht erst ab dem HTL-Höllenlabor (S.zone), nie unter dessen Anfang und pro Runde höchstens einmal. So bleibt der Start friedlich
   static sicher(S, i) { const s = S.sp[i]; return s.pos <= S.zone || (s.gestossen !== undefined && s.gestossen !== null && S.zugNr - s.gestossen < S.sp.filter(x => !x.raus).length); }
   ziehen(z, ohneFangen) {
     const S = this.S; S.zuege = []; S.spruch = '';
     const mach = (p, nach, grund, extra) => {
       const von = S.sp[p].pos; if (grund === 'zurueck' || grund === 'erwischt') { if (Motor.sicher(S, p)) return; S.sp[p].gestossen = S.zugNr; nach = Math.max(S.zone, nach); }
-      if (['zurueck', 'erwischt', 'rutsche', 'bricht'].includes(grund) && S.sp[p].schild > 0) { S.sp[p].schild--; S.zuege.push({ p, von, nach: von, grund: 'schild' }); return; }
       nach = Math.max(0, Math.min(S.n, nach)); S.sp[p].pos = nach; if (von !== nach || extra) S.zuege.push({ p, von, nach, grund, ...extra });
     };
     z.forEach(x => mach(x.p, x.plus ? Math.min(x.grund === 'geschenkt' ? S.n - 1 : S.n, S.sp[x.p].pos + x.plus) : x.nach, x.grund, x.was ? { was: x.was } : undefined)); const l = S.zuege[S.zuege.length - 1];
@@ -342,8 +345,8 @@ class Motor {
       if (art === 'rutsche') mach(p, hier - 3, 'rutsche');
       if (art === 'aufzug') mach(p, Math.min(S.n - 1, hier + 4), 'aufzug');
       if (art === 'geschenk') {
-        delete S.spezial[hier]; const was = this.wahlAus(['plus3', 'plus5', 'minus2', 'ding', 'schild', ...(Motor.sicher(S, this.fuehrt(this.andere(p))) ? [] : ['gegner'])]);
-        if (was === 'ding') S.sp[p].dinge.push(this.wahlAus(['turbo', 'nebel', 'druck'])); if (was === 'schild') S.sp[p].schild++;
+        delete S.spezial[hier]; const was = this.wahlAus(['plus3', 'plus5', 'minus2', 'ding', 'chance', ...(Motor.sicher(S, this.fuehrt(this.andere(p))) ? [] : ['gegner'])]);
+        if (was === 'ding') S.sp[p].dinge.push(this.wahlAus(['turbo', 'nebel', 'druck'])); if (was === 'chance') S.sp[p].chance++;
         const weit = { plus3: 3, plus5: 5, minus2: -2 }[was] || 0; mach(p, Math.min(S.n - 1, hier + weit), 'geschenk', { was }); if (was === 'gegner') { const x = this.fuehrt(this.andere(p)); S.zuege[S.zuege.length - 1].wen = x; mach(x, S.sp[x].pos - 3, 'zurueck'); }
       }
     }
@@ -351,11 +354,11 @@ class Motor {
   }
   static sechser(s) { return (ZEHNER_MAX - s.zehner) % 2 === 1; } // jede zweite 10er-Frage hat sechs Antworten und zählt 12
   static wert(q) { return (q.stufe * (q.doppelt ? 2 : 1) + (q.turbo ? 3 : 0) + (q.sechs ? 2 : 0) + (q.chaos ? 2 : 0)) * (q.rad ? 2 : 1); }
-  static zugZeit(x) { return Math.min(3.6, .3 * Math.abs(x.nach - x.von)) + ({ geschenk: 2.4, strafe: 4.6, schild: 1.4, aufzug: 1.5, rutsche: 1.4, bricht: 1.4, erwischt: 1.4, zurueck: 1.3, torte: 1.4 }[x.grund] || .8); }
+  static zugZeit(x) { return Math.min(3.6, .3 * Math.abs(x.nach - x.von)) + ({ geschenk: 2.4, strafe: 4.6, aufzug: 1.5, rutsche: 1.4, bricht: 1.4, erwischt: 1.4, zurueck: 1.3, torte: 1.4 }[x.grund] || .8); }
   nachZug() {
     const S = this.S, oben = S.sp.findIndex(s => !s.raus && s.pos >= S.n), max = Math.max(...this.aktiv.map(i => S.sp[i].pos));
     S.sp.forEach(s => { const w = this.weltVon(s.pos); if (w > s.welt) { s.welt = w; s.risiko = w !== HTL_WELT; } }); // neue Welt: beim nächsten Zug gibt es die Risikofrage
-    if (oben >= 0) { S.dran = oben; S.waehler = S.sp[oben].rad > 0 ? oben : this.hinten(this.andere(oben)); this.sag('gipfelwahl'); return this.setz('gipfelwahl', 20 * this.T); }
+    if (oben >= 0) { S.dran = oben; S.waehler = this.hinten(this.andere(oben)); /* immer der, der am weitesten unten ist */ this.sag('gipfelwahl'); return this.setz('gipfelwahl', 20 * this.T); }
     if (!(S.bonus && S.bonus.fertig)) {
       const st = S.stock.findIndex(x => !x.weg && max >= x.p); if (st >= 0) { S.stock[st].weg = true; const art = st + 1 === HTL_WELT ? this.htlSpiel(true) : this.P.duelle.shift() || 'schnapp'; return art === 'schnapp' ? this.duellStart(st + 1) : this.miniStart(art, st + 1); }
       const ev = S.event.findIndex(x => !x.weg && max >= x.p); if (ev >= 0) { S.event[ev].weg = true; return this.weltVon(max) === HTL_WELT ? this.miniStart(this.htlSpiel(), 0) : this.miniStart(); }

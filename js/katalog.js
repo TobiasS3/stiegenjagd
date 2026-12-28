@@ -9,12 +9,13 @@ const KATS = {
   SPO: { name: 'Sport und Gaming', farbe: '#f07a26' },
   // Fächer im HTL-Stockwerk
   NWT: { name: 'Netzwerktechnik', farbe: '#1fa8d8', htl: true },
-  SYTB: { name: 'Systemtechnik', farbe: '#e0792b', htl: true },
+  SYTB: { name: 'SYTB Betriebssysteme', farbe: '#e0792b', htl: true },
+  SYTE: { name: 'SYTE Elektronik', farbe: '#c79a0a', htl: true },
   ITSI: { name: 'IT-Sicherheit', farbe: '#d83a56', htl: true },
   SEW: { name: 'Programmieren', farbe: '#7b5cf0', htl: true },
   MEDT: { name: 'Medientechnik', farbe: '#1fae7a', htl: true }
 };
-const HTL_FOLGE = ['NWT', 'SYTB', 'ITSI', 'SEW', 'MEDT'];
+const HTL_FOLGE = ['NWT', 'SYTB', 'SYTE', 'ITSI', 'SEW', 'MEDT'];
 const KAT_FOLGE = ['GEO', 'UNT', 'HIS', 'KUL', 'NAT', 'SPO'];
 const PUNKTE = [1, 3, 5, 10];
 
