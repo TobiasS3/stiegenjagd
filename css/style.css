@@ -85,7 +85,7 @@ h1, h2, h3, .zahl { font-family: Anybody, sans-serif; line-height: 1.05; text-wr
 .flamme { color: #ffb347; font: 850 14px/1 Anybody, sans-serif; display: inline-flex; align-items: center; }
 .flamme svg { width: 16px; height: 16px; fill: #ff7a1a; animation: lodern .4s infinite alternate; transform-origin: 50% 100%; }
 @keyframes lodern { to { transform: scale(1.12, 1.25) skewX(5deg); } }
-.torte { filter: drop-shadow(0 0 3px rgba(255, 255, 255, .35)); }
+.torte { overflow: visible; filter: drop-shadow(0 0 3px rgba(255, 255, 255, .35)); }
 .torte path { fill: #2f1f5e; stroke: #0b0420; stroke-width: 4; }
 .torte path.da { fill: var(--k); }
 @keyframes stueckrein { 0% { transform: translate(90px, -120px) rotate(300deg) scale(.1); opacity: 0; } 60% { transform: scale(1.5); opacity: 1; filter: brightness(2.4); } 80% { transform: scale(.93); } 100% { transform: none; } }
