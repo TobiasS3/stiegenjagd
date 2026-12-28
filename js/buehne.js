@@ -1,8 +1,8 @@
 /* Stiegenjagd – die 3D-Neontreppe (three.js)
    Fast alles leuchtet selbst, es braucht also kaum Licht und bleibt schnell.
    Alles ist auf wenige Zeichenaufrufe zusammengefasst, damit es am Handy flüssig bleibt. */
-import * as T from '../lib/three.min.js?v=20261229a';
-import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261229a';
+import * as T from '../lib/three.min.js?v=20261229b';
+import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261229b';
 
 const INNEN = 2.7, AUSSEN = 5, WAND = 5.05, PRO_RUNDE = 20, HOCH = .36, SCHRITT = Math.PI * 2 / PRO_RUNDE, MITTE = (INNEN + AUSSEN) / 2;
 const FIGUR = ['#ff3d6e', '#16c8ff', '#d0ff2b', '#ff9b21', '#b98aff'];
@@ -65,9 +65,10 @@ const B = {
 
   aufbauen(n, tore, spezial) {
     if (WELT.length !== tore.length + 1) { weltenOrdnen(tore.length); (this.wt || []).forEach((t, k) => { if (t && k > 2) { t.dispose(); this.wt[k] = null; } }); if (this.weltNr >= WELT.length) this.weltNr = 1; }
-    if (!this.ok) return; const key = n + '|' + tore; if (this.key === key) return this.spezial(spezial); this.key = key; this.n = n; this.tore = tore;
+    this.tore = tore; if (!this.ok) { this.n = n; return; } const key = n + '|' + tore; if (this.key === key) return this.spezial(spezial); this.key = key; this.n = n; this.tore = tore;
     this.haus.traverse(o => { o.geometry && !o.isSprite && o.geometry.dispose(); if (o.material) { o.material.map && !o.userData.behalten && o.material.map.dispose(); o.material.dispose(); } }); this.haus.clear(); const H = this.haus;
     this.sp = {}; this.spBild = {}; this.spKey = '{}'; this.ah = n > 72 ? 2048 : 1024; /* lange Stiegen brauchen ein höheres Bild */ this.zh = Math.floor(this.ah / Math.max(6, Math.ceil((n + 1) / 6)));
+    if (this.atlas) this.atlas.width = this.atlas.height = 1; /* altes Bild freigeben, Handys haben wenig Platz dafür */
     const a = this.atlas = document.createElement('canvas'); a.width = 1024; a.height = this.ah; const ah = this.ah, g = a.getContext('2d'), Z = 170, zh = this.zh;
     const sv = [], sc = [], ss = [], si = [], ov = [], ou = [], os = [], oi = [], P = (w, r, y) => [Math.cos(w) * r, y, Math.sin(w) * r], TEILE = 3, C = (h, d = 1) => { const c = new T.Color(h); return [c.r * d, c.g * d, c.b * d]; };
     for (let p = 0; p <= n; p++) {
@@ -229,5 +230,8 @@ const B = {
     if (!this.langsam || this.bewegt) { this.messung.push(roh); if (this.messung.length >= 45) { const m = this.messung.sort((x, y) => x - y)[22]; this.messung = []; if (!this.sparsam && m > 42) this.sparen(true); else if (m > (this.sparsam ? 45 : 26)) { if (this.dpr > .7) { this.dpr = Math.max(.7, this.dpr * .78); this.groesse(); } else if (!this.sparsam && ++this.zaeh >= 2) this.sparen(true); } else this.zaeh = 0; } }
   }
 };
+// Geht in der 3D-Welt etwas schief (Handy ohne Grafikspeicher oder ohne WebGL), darf das Spiel nie hängen: Dann läuft es ohne 3D weiter
+Object.keys(B).filter(k => typeof B[k] === 'function' && k !== 'init').forEach(k => { const f = B[k]; B[k] = function (...a) { try { return f.apply(this, a); } catch (e) { if (this.ok) { console.warn('3D aus:', k, e); this.ok = false; document.body.classList.add('ohne3d'); } return k === 'bewege' ? Promise.resolve() : undefined; } }; });
+addEventListener('pagehide', e => { if (e.persisted || !B.r) return; try { B.ok = false; B.r.dispose(); B.r.forceContextLoss(); B.wt.forEach(t => { if (t && t.image) t.image.width = t.image.height = 1; }); if (B.atlas) B.atlas.width = B.atlas.height = 1; } catch (x) { } }); // beim Neuladen alles freigeben
 B.WELT = WELT; window.Buehne = B;
 export default B;
