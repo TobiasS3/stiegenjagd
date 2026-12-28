@@ -26,7 +26,7 @@ h1, h2, h3, .zahl { font-family: Anybody, sans-serif; line-height: 1.05; text-wr
 /* Knöpfe */
 .knopf { position: relative; overflow: hidden; min-height: 54px; padding: 12px 20px; border-radius: 27px; background: linear-gradient(#ffe36b, #ffb70f); color: #2a1200; font: 850 19px/1.15 Anybody, sans-serif; width: 100%; box-shadow: 0 4px 0 #a45f00, 0 0 22px rgba(255, 190, 40, .5); transition: transform .08s, box-shadow .08s; }
 .knopf:active:not(:disabled) { transform: translateY(3px) scale(.99); box-shadow: 0 1px 0 #a45f00, 0 0 30px rgba(255, 190, 40, .8); }
-.knopf:not(:disabled)::after { content: ''; position: absolute; top: -20%; bottom: -20%; width: 42px; left: 0; background: rgba(255, 255, 255, .6); transform: translateX(-80px) rotate(18deg); animation: glanz 3.4s 1s infinite; will-change: transform; }
+/* kein wandernder Glanz mehr: Der flackerte am iPhone an den runden Ecken */
 @keyframes glanz { 0%, 70% { transform: translateX(-80px) rotate(18deg); } 100% { transform: translateX(480px) rotate(18deg); } }
 .knopf.hell { background: linear-gradient(#fff, #d9cdfb); box-shadow: 0 4px 0 #7a63c4; color: #1d0a45; }
 .knopf.blau { background: linear-gradient(#4ff0ff, #0fa3f5); box-shadow: 0 4px 0 #0a5a9c, 0 0 22px rgba(33, 200, 255, .5); color: #04203a; }
@@ -470,3 +470,10 @@ body.reich .ueber, body.reich #hud .wer.dran .zahl { color: var(--gold); } body.
 @media (max-height: 700px) { .bonuskopf.fuenf ~ .liste.klein div { font-size: 12px; line-height: 1.08; padding: 1px 9px; } .bonuskopf.fuenf ~ .liste.klein { gap: 2px !important; } }
 .hinweise ~ .antworten .a, .paare button { hyphens: auto; overflow-wrap: break-word; }
 .bonuskopf.fuenf ~ .loesungen { gap: 2px; margin-bottom: 6px; } .bonuskopf.fuenf ~ .loesungen div { padding: 2px 9px; line-height: 1.1; }
+
+/* Menüs: nichts liegt mehr übereinander */
+#app:has(.lobby) { top: calc(62px + var(--sa)); padding-top: 4px; } #app:has(.lobby) .lobby { margin: 0 auto auto; padding-top: 0; }
+.lobby #los { bottom: 4px; z-index: 3; margin-top: 4px; opacity: 1; box-shadow: 0 0 0 9px #17083a, 0 -14px 16px 6px #17083a; } .lobby #los:not(:disabled) { box-shadow: inset 0 -4px 0 #a45f00, 0 0 0 9px #17083a, 0 -14px 16px 6px #17083a; }
+dialog { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; } dialog .zu { position: sticky; bottom: -20px; z-index: 3; margin: 16px -20px -20px; padding: 12px 20px 18px; background: linear-gradient(transparent, #17083a 22%); }
+.knopf, .schalter, .link, .wahlreihe button, .profi, .joker, .thema, .a { -webkit-touch-callout: none; } .link { min-height: 44px; } .schalter:active { background: rgba(255, 255, 255, .06); } .wahlreihe button:active, .profi:active { transform: scale(.95); }
+#app:has(.lobby) { padding-bottom: calc(6px + var(--sb)); } .lobby #los { box-shadow: 0 0 0 9px #17083a, 0 16px 0 9px #17083a, 0 -14px 16px 6px #17083a !important; } .lobby .schild { padding-bottom: 26px; }
