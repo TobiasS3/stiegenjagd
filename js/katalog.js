@@ -33,11 +33,12 @@ function dazu(f) {
   KATALOG[f.id] = f; NACH_KAT[f.kat][f.stufe].push(f.id);
 }
 
-HTL_SCHNAPP.forEach(x => SCHNAPP.push(x));
+// Neues immer hinten anhängen: Die Geräte merken sich an der Nummer, was schon gespielt wurde
+SCHNAPP.push(...HTL_SCHNAPP, ...SCHNAPP_MEHR, ...HTL_SCHNAPP2); GREIF.push(...GREIF_MEHR, ...GREIF_HTL2); SCHAETZEN.push(...SCHAETZEN_MEHR); BLITZ.push(...BLITZ_MEHR); REIHEN.push(...REIHEN_MEHR); FINDE.push(...FINDE_MEHR);
 (function bauen() {
   // 1. Textfragen
   let kat, stufe;
-  (FRAGEN_TEXT + '\n' + HTL_TEXT).split('\n').forEach(z => {
+  (FRAGEN_TEXT + '\n' + HTL_TEXT + '\n' + HTL_TEXT2).split('\n').forEach(z => {
     z = z.trim(); if (!z) return;
     if (z[0] === '#') { const t = z.slice(1).trim().split(' '); kat = t[0]; stufe = +t[1]; return; }
     const t = z.split('|').map(x => x.trim());

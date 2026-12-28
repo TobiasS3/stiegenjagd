@@ -1,14 +1,10 @@
-/* Stiegenjagd – Fragen für das HTL-Stockwerk. Gleiches Format wie in fragen.js: # FACH STUFE (3 = mittel, 5 = schwer) */
+/* Stiegenjagd – Fragen für das HTL-Stockwerk. Gleiches Format wie in fragen.js: # FACH STUFE (1 = leicht, kommt nur mehr in der Heißen Kette vor, 3 = mittel, 5 = schwer) */
 const HTL_TEXT = `
 # NWT 3
-Wie heißt der Stecker an einem normalen Netzwerkkabel? | RJ45 | HDMI | USB-C | VGA | Im LAN steckt er in Router, Switch und PC.
-Wofür steht LAN? | Local Area Network | Large Access Node | Long Air Network | Linked App Net | WLAN ist dasselbe ohne Kabel.
-Mit welchem Befehl prüft man, ob ein Rechner im Netz antwortet? | ping | copy | dir | print | Benannt nach dem Geräusch vom U-Boot-Sonar.
 Welche dieser IP-Adressen ist privat? | 192.168.1.10 | 8.8.8.8 | 172.217.4.1 | 1.1.1.1 | Der ganze Bereich 192.168 ist für Heimnetze reserviert.
 Wie viele Hosts passen in ein /24-Netz? | 254 | 256 | 128 | 512 | Netzadresse und Broadcast fallen weg.
 Auf welcher OSI-Schicht arbeitet ein normaler Switch? | Schicht 2 | Schicht 1 | Schicht 3 | Schicht 7 | Er schaut auf die MAC-Adressen.
 Wie lang ist eine IPv6-Adresse? | 128 Bit | 32 Bit | 48 Bit | 64 Bit | Eine IPv4-Adresse hat 32 Bit, eine MAC-Adresse 48.
-Wie viele Schichten hat das OSI-Modell? | 7 | 4 | 5 | 8 | Ganz oben steht die Anwendungsschicht.
 Welche ist die unterste Schicht im OSI-Modell? | Bitübertragung | Vermittlung | Transport | Anwendung | Kabel, Stecker und Signale.
 Auf welcher OSI-Schicht arbeiten TCP und UDP? | Schicht 4 | Schicht 2 | Schicht 3 | Schicht 7 | Das ist die Transportschicht.
 Welches Protokoll verteilt automatisch IP-Adressen? | DHCP | DNS | FTP | SMTP | DNS übersetzt dafür Namen in IP-Adressen.
@@ -27,7 +23,6 @@ Welcher Befehl gibt einem Cisco-Switch einen neuen Namen? | hostname | name | sw
 Wo steht die gerade aktive Konfiguration eines Cisco-Geräts? | running-config | startup-config | flash | boot-config | Sie liegt im RAM und ist nach einem Neustart weg.
 Was bewirkt „no shutdown“ auf einem Interface? | Es schaltet das Interface ein | Es sperrt das Interface | Es startet den Switch neu | Es speichert alles | Router-Ports sind anfangs abgeschaltet.
 Welche Topologie verbindet alle Geräte mit einem Gerät in der Mitte? | Stern | Ring | Bus | Vollvermascht | So ist fast jedes LAN mit Switch aufgebaut.
-Welches Kabel überträgt Daten mit Licht? | Glasfaser | Koaxial | Twisted Pair | Seriell | Es ist unempfindlich gegen elektrische Störungen.
 Wie heißt eine Dateneinheit auf Schicht 2? | Frame | Paket | Segment | Bit | Auf Schicht 3 heißt sie Paket, auf Schicht 4 Segment.
 Wie viele Schichten hat das TCP/IP-Modell? | 4 | 7 | 5 | 3 | Das OSI-Modell teilt dasselbe in 7 Schichten.
 Welches Netz deckt ein großes Gebiet ab und verbindet LANs? | WAN | PAN | WLAN | SAN | Meistens betreibt es ein Provider.
@@ -49,20 +44,15 @@ Wie viele Bit hat eine MAC-Adresse? | 48 | 32 | 64 | 128 | Die ersten 24 stehen 
 Welcher Linux-Befehl ändert die Rechte einer Datei? | chmod | chown | ls | sudo | chown ändert den Besitzer.
 Was ist hexadezimal FF in dezimal? | 255 | 256 | 128 | 15 | 15 mal 16 plus 15.
 Welche RAID-Art spiegelt die Daten auf zwei Platten? | RAID 1 | RAID 0 | RAID 5 | RAID 6 | Fällt eine Platte aus, ist alles noch da.
-Wofür steht die Abkürzung CPU? | Central Processing Unit | Computer Power Unit | Core Program Utility | Central Program Upload | Der Hauptprozessor, das Rechenherz vom Computer.
-Wofür steht RAM? | Random Access Memory | Read And Modify | Rapid Action Module | Run All Memory | Der Arbeitsspeicher vergisst alles, wenn der Strom weg ist.
-Welche Dezimalzahl ist binär 1010? | 10 | 5 | 8 | 12 | 8 + 0 + 2 + 0.
 Welches Bauteil führt im Von-Neumann-Rechner die Rechenoperationen aus? | Rechenwerk (ALU) | Steuerwerk | Bussystem | Speicherwerk | Das Steuerwerk sagt ihm, was zu tun ist.
 Was ist typisch für die Von-Neumann-Architektur? | Daten und Programm im selben Speicher | Getrennte Speicher für beides | Kein Steuerwerk | Mehrere CPUs | Mit getrennten Speichern heißt sie Harvard-Architektur.
 Welcher Bus überträgt, WO im Speicher gelesen wird? | Adressbus | Datenbus | Steuerbus | USB | Der Datenbus bringt dann den Inhalt.
-Welcher Linux-Befehl zeigt den Inhalt eines Ordners? | ls | cd | pwd | cat | Mit -l sieht man auch die Rechte.
 Welcher Linux-Befehl zeigt, in welchem Ordner man gerade ist? | pwd | cd | ls | whoami | Kurz für „print working directory“.
 Mit welchem Befehl sucht man in Linux nach Text in Dateien? | grep | find | sort | head | find sucht nach Dateinamen.
 Was steht in der ersten Zeile eines Bash-Skripts? | #!/bin/bash | <?bash | // bash | import bash | Man nennt sie Shebang.
 Welche Rechte gibt chmod 755 dem Besitzer? | Lesen, schreiben, ausführen | Nur lesen | Lesen und schreiben | Nur ausführen | 7 ist 4 plus 2 plus 1.
 Welcher Teil des Betriebssystems verwaltet direkt die Hardware? | Kernel | Shell | Browser | Desktop | Er läuft im geschützten Kernel-Modus.
 Welcher Speicher ist am schnellsten? | CPU-Register | RAM | SSD | L2-Cache | Es gibt aber nur ganz wenige davon.
-Mit welchem Befehl sieht man in Windows die eigene IP-Adresse? | ipconfig | ifconfig | netstat | hostname | Unter Linux heißt es „ip a“.
 Welcher Windows-Dienst verwaltet Benutzer und Rechner einer Domäne? | Active Directory | Task Manager | Defender | Hyper-V | Der Server dafür heißt Domain Controller.
 # SYTB 5
 Welche Zahl ist hexadezimal 2F? | 47 | 31 | 45 | 215 | 2 mal 16 plus 15.
@@ -76,16 +66,12 @@ Welcher Linux-Befehl zeigt die letzten Zeilen einer Datei? | tail | head | less 
 Was bedeutet $1 in einem Bash-Skript? | Erstes übergebenes Argument | Anzahl der Argumente | Name des Skripts | Rückgabewert | Die Anzahl steht in $#, der Name in $0.
 Was ergibt chmod 640 für alle anderen Benutzer? | Gar keine Rechte | Nur lesen | Lesen und schreiben | Nur ausführen | Besitzer 6, Gruppe 4, andere 0.
 # ITSI 3
-Wie nennt man Betrug mit gefälschten E-Mails? | Phishing | Fishing | Streaming | Hosting | Man soll dabei Passwörter „herausfischen“.
 Wofür steht CIA in der IT-Sicherheit? | Confidentiality, Integrity, Availability | Control, Internet, Access | Code, Identity, Antivirus | Central Intelligence Agency | Vertraulichkeit, Integrität und Verfügbarkeit.
-Welches Linux ist für Penetrationstests gemacht? | Kali | Ubuntu | Mint | Fedora | Die Werkzeuge dafür sind schon installiert.
 Welche absichtlich unsichere Maschine nimmt man zum Üben? | Metasploitable | Debian Server | Windows 11 | Raspberry Pi OS | Sie gehört nie ins offene Netz.
 Was macht das Programm Nmap? | Ports und Geräte scannen | Passwörter speichern | Festplatten verschlüsseln | Viren löschen | Fremde Netze darf man nur mit Erlaubnis scannen.
 Was unterscheidet Hashing von Verschlüsselung? | Ein Hash ist nicht umkehrbar | Ein Hash ist geheim | Ein Hash braucht zwei Schlüssel | Ein Hash ist immer länger | Darum speichert man Passwörter gehasht.
 Was ist Base64? | Eine Kodierung | Eine Verschlüsselung | Ein Hash | Eine Firewall | Jeder kann es ohne Schlüssel zurückwandeln.
 Welche Verschlüsselung nutzt denselben Schlüssel für beide Richtungen? | Symmetrische | Asymmetrische | Hybride | Doppelte | AES ist das bekannteste Beispiel.
-Wie nennt man Schadsoftware, die Daten verschlüsselt und Geld verlangt? | Ransomware | Spyware | Adware | Rootkit | „Ransom“ heißt Lösegeld.
-Was ist Zwei-Faktor-Authentifizierung? | Anmelden mit zwei verschiedenen Nachweisen | Zwei Passwörter hintereinander | Zwei Benutzerkonten | Zwei Firewalls | Zum Beispiel Passwort und Handy-Code.
 Wie nennt man das Ausprobieren aller möglichen Passwörter? | Brute Force | Spoofing | Sniffing | Tailgating | Lange Passwörter machen es praktisch unmöglich.
 Mit welchem Programm schneidet man Netzwerkverkehr mit? | Wireshark | Nmap | Photoshop | PuTTY | Mit Telnet sieht man darin sogar das Passwort.
 Was sammelt man bei OSINT? | Öffentlich zugängliche Informationen | Geheime Akten | Passwörter aus dem RAM | Funksignale | Bilder verorten gehört auch dazu.
@@ -99,16 +85,12 @@ Welche 3-2-1-Regel gilt für Backups? | 3 Kopien, 2 Medien, 1 außer Haus | 3 Ta
 Welchen Port benutzt Telnet? | 23 | 22 | 21 | 25 | Alles läuft im Klartext, darum nimmt man heute SSH.
 Welches Werkzeug bietet fertige Exploits zum Testen? | Metasploit | Wireshark | Nmap | Hashcat | Die Kommandozeile dazu heißt msfconsole.
 # SEW 3
-Welchen Index hat das erste Element eines Arrays in C++ oder JavaScript? | 0 | 1 | −1 | 10 | Darum ist das letzte Element immer Länge minus 1.
 Was ergibt 7 % 3 in C++? | 1 | 2 | 0 | 2,33 | Modulo gibt den Rest der Division.
 Mit welchem SQL-Befehl liest man Daten aus? | SELECT | GET | READ | OPEN | Mit WHERE schränkt man ein, was man bekommt.
 Wie heißt die Methode, mit der ein C#-Programm startet? | Main | Start | Run | Begin | Sie muss static sein.
 Womit gibt man in C# eine Zeile auf der Konsole aus? | Console.WriteLine | System.out.println | print | cout | System.out.println ist Java, cout ist C++.
 Was macht ein Konstruktor? | Er richtet ein neues Objekt ein | Er löscht ein Objekt | Er kopiert eine Klasse | Er startet das Programm | Er heißt genau wie die Klasse.
-Mit welchem Schlüsselwort erzeugt man ein Objekt? | new | class | make | this | Dabei läuft der Konstruktor.
-Was ist eine Klasse? | Ein Bauplan für Objekte | Ein fertiges Objekt | Eine Schleife | Eine Datei | Aus einer Klasse kann man beliebig viele Objekte machen.
 Was bedeutet „static“ bei einer Methode? | Sie gehört zur Klasse, nicht zum Objekt | Sie ist unveränderlich | Sie ist privat | Sie läuft nur einmal | Man ruft sie über den Klassennamen auf.
-Welcher Datentyp speichert nur wahr oder falsch? | bool | int | char | string | Benannt nach George Boole.
 Was gibt eine Methode mit „void“ zurück? | Nichts | 0 | null | true | Sie macht nur etwas.
 Welche Methode überschreibt man, damit ein Objekt schön ausgegeben wird? | ToString | Print | Show | WriteLine | Ohne sie erscheint nur der Klassenname.
 Worauf zeigt „this“ in einer Methode? | Auf das aktuelle Objekt | Auf die Klasse | Auf die Main-Methode | Auf den Konstruktor | Damit unterscheidet man Feld und Parameter mit gleichem Namen.
@@ -125,14 +107,10 @@ Was speichert ein Zeiger in C++? | Eine Speicheradresse | Einen Text | Einen Dat
 Was macht === in JavaScript anders als ==? | Es vergleicht auch den Datentyp | Es weist einen Wert zu | Es ist schneller | Es ignoriert Groß und Klein | „5“ == 5 ist wahr, „5“ === 5 ist falsch.
 Was liefert Math.floor(Math.random() * 6) in JavaScript? | Eine Zahl von 0 bis 5 | Eine Zahl von 1 bis 6 | Eine Zahl von 0 bis 6 | Immer 6 | Für einen Würfel zählt man noch 1 dazu.
 # MEDT 3
-Welche Sprache gestaltet das Aussehen einer Webseite? | CSS | SQL | HTML | PHP | HTML baut die Struktur, CSS macht sie schön.
-Mit welchem HTML-Tag macht man einen Link? | <a> | <link> | <href> | <p> | „href“ ist das Attribut mit der Adresse.
 Welches Gestaltgesetz sagt: Was nah beisammen ist, gehört zusammen? | Gesetz der Nähe | Gesetz der Ähnlichkeit | Gesetz der Geschlossenheit | Gesetz der Symmetrie | Darum steht eine Bildunterschrift direkt beim Bild.
 Welches Gestaltgesetz fasst gleiche Farben oder Formen zusammen? | Gesetz der Ähnlichkeit | Gesetz der Nähe | Gesetz der Kontinuität | Gesetz der Erfahrung | Knöpfe in gleicher Farbe wirken wie eine Gruppe.
-Welche drei Farben mischt ein Bildschirm? | Rot, Grün, Blau | Cyan, Magenta, Gelb | Rot, Gelb, Blau | Grün, Orange, Lila | Alle drei zusammen ergeben Weiß.
 Wofür steht das K in CMYK? | Schwarz (Key) | Koralle | Kontrast | Kobalt | Die Druckplatte für Schwarz heißt „Key“.
 Welches Bildformat kann durchsichtige Bereiche speichern? | PNG | JPG | BMP | RAW | JPG füllt sie mit einer Farbe.
-Was passiert mit einer Vektorgrafik beim Vergrößern? | Sie bleibt scharf | Sie wird pixelig | Sie wird dunkler | Sie wird kleiner gespeichert | Sie besteht aus Formeln statt aus Pixeln.
 Welches Gestaltgesetz lässt uns unvollständige Formen ergänzen? | Gesetz der Geschlossenheit | Gesetz der Nähe | Gesetz der Ähnlichkeit | Gesetz der Bewegung | Das WWF-Logo nutzt genau das.
 Wie nennt man eine Schrift mit kleinen Füßchen? | Serifenschrift | Groteskschrift | Schreibschrift | Pixelschrift | Times New Roman ist die bekannteste.
 Welche Farbe ist die Komplementärfarbe zu Blau im RGB-Farbkreis? | Gelb | Grün | Rot | Violett | Zusammen ergeben sie Weiß.
@@ -145,6 +123,33 @@ Bei welcher Täuschung sieht man graue Flecken an Kreuzungen, die gar nicht da s
 Welches Gestaltgesetz lässt uns gekreuzte Linien als durchgehend sehen? | Gesetz der Kontinuität | Gesetz der Nähe | Gesetz der Prägnanz | Gesetz der Ähnlichkeit | Das Auge folgt am liebsten einer glatten Linie.
 Wie heißt das Gestaltgesetz der guten, einfachen Form noch? | Gesetz der Prägnanz | Gesetz der Nähe | Gesetz der Tiefe | Gesetz der Farbe | Das Gehirn nimmt immer die einfachste Deutung.
 Wie viele Farben kann ein RGB-Bild mit 8 Bit pro Kanal zeigen? | rund 16,7 Millionen | 256 | 65.536 | rund 1 Million | 256 hoch 3 ergibt 16.777.216.
+# NWT 1
+Wie heißt der Stecker an einem normalen Netzwerkkabel? | RJ45 | HDMI | USB-C | VGA | Im LAN steckt er in Router, Switch und PC.
+Wofür steht LAN? | Local Area Network | Large Access Node | Long Air Network | Linked App Net | WLAN ist dasselbe ohne Kabel.
+Mit welchem Befehl prüft man, ob ein Rechner im Netz antwortet? | ping | copy | dir | print | Benannt nach dem Geräusch vom U-Boot-Sonar.
+Wie viele Schichten hat das OSI-Modell? | 7 | 4 | 5 | 8 | Ganz oben steht die Anwendungsschicht.
+Welches Kabel überträgt Daten mit Licht? | Glasfaser | Koaxial | Twisted Pair | Seriell | Es ist unempfindlich gegen elektrische Störungen.
+# SYTB 1
+Wofür steht die Abkürzung CPU? | Central Processing Unit | Computer Power Unit | Core Program Utility | Central Program Upload | Der Hauptprozessor, das Rechenherz vom Computer.
+Wofür steht RAM? | Random Access Memory | Read And Modify | Rapid Action Module | Run All Memory | Der Arbeitsspeicher vergisst alles, wenn der Strom weg ist.
+Welche Dezimalzahl ist binär 1010? | 10 | 5 | 8 | 12 | 8 + 0 + 2 + 0.
+Welcher Linux-Befehl zeigt den Inhalt eines Ordners? | ls | cd | pwd | cat | Mit -l sieht man auch die Rechte.
+Mit welchem Befehl sieht man in Windows die eigene IP-Adresse? | ipconfig | ifconfig | netstat | hostname | Unter Linux heißt es „ip a“.
+# ITSI 1
+Wie nennt man Betrug mit gefälschten E-Mails? | Phishing | Fishing | Streaming | Hosting | Man soll dabei Passwörter „herausfischen“.
+Welches Linux ist für Penetrationstests gemacht? | Kali | Ubuntu | Mint | Fedora | Die Werkzeuge dafür sind schon installiert.
+Wie nennt man Schadsoftware, die Daten verschlüsselt und Geld verlangt? | Ransomware | Spyware | Adware | Rootkit | „Ransom“ heißt Lösegeld.
+Was ist Zwei-Faktor-Authentifizierung? | Anmelden mit zwei verschiedenen Nachweisen | Zwei Passwörter hintereinander | Zwei Benutzerkonten | Zwei Firewalls | Zum Beispiel Passwort und Handy-Code.
+# SEW 1
+Welchen Index hat das erste Element eines Arrays in C++ oder JavaScript? | 0 | 1 | −1 | 10 | Darum ist das letzte Element immer Länge minus 1.
+Mit welchem Schlüsselwort erzeugt man ein Objekt? | new | class | make | this | Dabei läuft der Konstruktor.
+Was ist eine Klasse? | Ein Bauplan für Objekte | Ein fertiges Objekt | Eine Schleife | Eine Datei | Aus einer Klasse kann man beliebig viele Objekte machen.
+Welcher Datentyp speichert nur wahr oder falsch? | bool | int | char | string | Benannt nach George Boole.
+# MEDT 1
+Welche Sprache gestaltet das Aussehen einer Webseite? | CSS | SQL | HTML | PHP | HTML baut die Struktur, CSS macht sie schön.
+Mit welchem HTML-Tag macht man einen Link? | <a> | <link> | <href> | <p> | „href“ ist das Attribut mit der Adresse.
+Welche drei Farben mischt ein Bildschirm? | Rot, Grün, Blau | Cyan, Magenta, Gelb | Rot, Gelb, Blau | Grün, Orange, Lila | Alle drei zusammen ergeben Weiß.
+Was passiert mit einer Vektorgrafik beim Vergrößern? | Sie bleibt scharf | Sie wird pixelig | Sie wird dunkler | Sie wird kleiner gespeichert | Sie besteht aus Formeln statt aus Pixeln.
 `;
 /* HTL-Runden für das Schnapp-Duell, gleiches Format wie in schnapp.js */
 const HTL_SCHNAPP = [

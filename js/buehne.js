@@ -1,11 +1,11 @@
 /* Stiegenjagd – die 3D-Neontreppe (three.js)
    Fast alles leuchtet selbst, es braucht also kaum Licht und bleibt schnell.
    Alles ist auf wenige Zeichenaufrufe zusammengefasst, damit es am Handy flüssig bleibt. */
-import * as T from '../lib/three.min.js?v=20261228o';
-import { WELT, wandbild, neon } from './welten.js?v=20261228o';
+import * as T from '../lib/three.min.js?v=20261228p';
+import { WELT, wandbild, neon } from './welten.js?v=20261228p';
 
 const INNEN = 2.7, AUSSEN = 5, WAND = 5.05, PRO_RUNDE = 20, HOCH = .36, SCHRITT = Math.PI * 2 / PRO_RUNDE, MITTE = (INNEN + AUSSEN) / 2;
-const FIGUR = ['#ff3d6e', '#16c8ff'];
+const FIGUR = ['#ff3d6e', '#16c8ff', '#d0ff2b', '#ff9b21'];
 const SPEZ = { aufzug: ['#2bff88', 'Aufzug'], rutsche: ['#ff3d3d', 'Rutsche'], geschenk: ['#ffd23f', 'Geschenk'], wackel: ['#c9a2ff', 'Wackelstufe'] };
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -18,7 +18,7 @@ const B = {
     const s = this.s = new T.Scene(); s.background = new T.Color(WELT[1].dunst); s.fog = new T.Fog(WELT[1].dunst, 7, 24);
     this.k = new T.PerspectiveCamera(58, 1, .1, 60); this.kPos = new T.Vector3(0, 3, 0); this.kZiel = new T.Vector3(0, 2, 4); this.k.position.copy(this.kPos);
     s.add(new T.HemisphereLight('#ffffff', '#b48cff', 2.7)); const d = new T.DirectionalLight('#ffffff', 1.7); d.position.set(2, 10, 3); s.add(d); this.welle = { value: new T.Vector4(-99, 0, 0, 0) }; this.wt = [];
-    this.haus = new T.Group(); s.add(this.haus); [0, 1].forEach(i => this.figuren.push(this.figurBauen(i))); this.extrasBauen(); this.figurArt(0, 0); this.figurArt(1, 1);
+    this.haus = new T.Group(); s.add(this.haus); [0, 1, 2, 3].forEach(i => this.figuren.push(this.figurBauen(i))); this.extrasBauen(); this.figurArt(0, 0); this.figurArt(1, 1); this.figurArt(2, 2); this.figurArt(3, 3);
     this.zielSchilder = [1, 3, 5, 10].map(n => { const sp = new T.Sprite(new T.SpriteMaterial({ map: this.schildText(String(n), '#12062a', '#ffd23f', 128), depthTest: false, transparent: true })); sp.scale.set(.62, .62, 1); sp.visible = false; sp.renderOrder = 5; s.add(sp); return sp; });
     addEventListener('resize', () => this.groesse()); this.groesse(); this.weltNr = 1; this.aufbauen(68, [6, 14, 35, 45, 56], {});
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.verloren = true; }); canvas.addEventListener('webglcontextrestored', () => { this.verloren = false; });
@@ -119,7 +119,7 @@ const B = {
     const arme = [-1, 1].map(s => { const a = new T.Group(); a.position.set(s * .17, .55, 0); const o = new T.Mesh(new T.CylinderGeometry(.045, .04, .3, 8), f); o.position.y = -.15; const h = new T.Mesh(new T.SphereGeometry(.062, 10, 8), haut); h.position.y = -.32; a.add(o, h); koerper.add(a); return a; });
     const fuesse = [-1, 1].map(s => { const x = new T.Mesh(new T.SphereGeometry(.095, 10, 8), schwarz); x.scale.set(1, .65, 1.45); x.position.set(s * .11, .06, .04); koerper.add(x); return x; });
     const sn = this.halo(FIGUR[i]); sn.scale.set(2.1, 2.1, 1); sn.position.y = .6; sn.material.opacity = .55; g.add(sn); g.add(koerper); const sch = new T.Mesh(new T.CircleGeometry(.36, 18), new T.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .32, depthWrite: false })); sch.rotation.x = -Math.PI / 2; sch.position.y = .012; g.add(sch); this.s.add(g); g.visible = false;
-    return { g, koerper, kopf, k0, haut, f, augen, mund, arme, fuesse, sch, pos: 0, seite: i ? .5 : -.5, sprung: null, name: null, art: 'ruhe', artBis: 0, artSeit: 0, j: { hub: 0, dreh: 0, kipp: 0, kx: 0, ky: 0, kz: 0, lx: 0, lz: .25, rx: 0, rz: .25, sy: 1 } };
+    return { g, koerper, kopf, k0, haut, f, augen, mund, arme, fuesse, sch, pos: 0, sprung: null, name: null, art: 'ruhe', artBis: 0, artSeit: 0, j: { hub: 0, dreh: 0, kipp: 0, kx: 0, ky: 0, kz: 0, lx: 0, lz: .25, rx: 0, rz: .25, sy: 1 } };
   },
   // Acht Figuren zur Auswahl. Der Körper hat immer die Farbe des Spielers, nur der Kopf ist anders
   figurArt(i, art) {
@@ -155,7 +155,7 @@ const B = {
     const lauf = f.sprung ? Math.sin(performance.now() / 55) * .1 : 0; f.fuesse[0].position.z = .04 + lauf; f.fuesse[1].position.z = .04 - lauf; const zu = (t * .31 + i * .4) % 1 < .035 || f.art === 'lachen'; f.augen.forEach(a => a.scale.y = zu ? .12 : f.art === 'bang' ? 1.35 : 1); f.mund.rotation.z = ['traurig', 'bang'].includes(f.art) || (f.sprung && f.sprung.nach < f.sprung.von) ? 0 : Math.PI; f.mund.scale.setScalar(['jubel', 'lachen'].includes(f.art) ? 1.5 : 1);
   },
   spieler(i, name) { if (!this.ok) return; const f = this.figuren[i]; f.g.visible = !!name; if (f.nameText === name || !name) return; f.nameText = name; if (f.name) { f.g.remove(f.name); f.name.material.map.dispose(); f.name.material.dispose(); } f.name = new T.Sprite(new T.SpriteMaterial({ map: this.schildText(name, FIGUR[i], '#ffffff', 96, 380), transparent: true, depthTest: false })); f.name.scale.set(1.18, .3, 1); f.name.position.y = 1.95; f.name.renderOrder = 4; f.g.add(f.name); this.stelle(f, f.pos); },
-  stelle(f, p) { const beide = Math.abs(this.figuren[0].pos - this.figuren[1].pos) < .6 && this.figuren.every(x => x.g.visible), o = this.ort(p + (beide ? f.seite * .58 : 0), MITTE + .3); f.g.position.set(o.x, Math.round(p) * HOCH, o.z); if (f.name) f.name.position.y = beide && f.seite > 0 ? 2.3 : 1.98; const w = p * SCHRITT; f.g.rotation.y = -w + Math.PI + Math.PI / 2 + (f.drehung || 0); },
+  stelle(f, p) { const l = this.figuren.filter(x => x === f || (x.g.visible && Math.abs(x.pos - p) < .6)), n = l.length, k = l.indexOf(f), o = this.ort(p + (k - (n - 1) / 2) * (n > 3 ? .29 : n > 2 ? .36 : .58), MITTE + (n > 2 && k % 2 ? .52 : .3)); /* stehen mehrere auf einer Stufe, rücken sie zusammen */ f.g.position.set(o.x, Math.round(p) * HOCH, o.z); if (f.name) f.name.position.y = 1.98 + k * (n > 3 ? .29 : .32); const w = p * SCHRITT; f.g.rotation.y = -w + Math.PI + Math.PI / 2 + (f.drehung || 0); },
   setze(i, p) { if (!this.ok) return; const f = this.figuren[i]; if (f.sprung) f.sprung = null; f.pos = p; this.figuren.forEach(x => this.stelle(x, x.pos)); },
   bewege(i, von, nach, beiSchritt, gleit) { // hüpft Stufe für Stufe, Dauer passt zur Spielleitung
     const n = Math.abs(nach - von), dauer = Math.min(3.6, .3 * n) * 1000; return new Promise(ok => { const f = this.ok ? this.figuren[i] : {}; f.pos = von; const j = { von, nach, t0: performance.now(), dauer, n, letzte: 0, fertig: ok, beiSchritt, gleit }; if (gleit && this.ok) this.gefuehl(i, gleit === 'rutsche' ? 'sitz' : 'jubel', dauer / 1000); if (this.ok) { f.sprung = j; } const l = setInterval(() => { const q = Math.min(1, (performance.now() - j.t0) / dauer), s = Math.floor(q * n + .02); while (j.letzte < s) { j.letzte++; if (this.ok) { const wo = von + Math.sign(nach - von) * j.letzte; this.ring(wo); if (nach > von) this.funken(i, { n: 7, kraft: .5, hoch: .15, dauer: .7, gross: .13, farben: [WELT[this.weltBei(wo)].a, WELT[this.weltBei(wo)].b, '#ffffff'] }); } beiSchritt && beiSchritt(j.letzte, von + Math.sign(nach - von) * j.letzte); } if (q >= 1) { clearInterval(l); if (this.ok && f.sprung === j) { f.sprung = null; f.pos = nach; this.figuren.forEach(x => this.stelle(x, x.pos)); } ok(); } }, 30); });
@@ -167,8 +167,8 @@ const B = {
   punktBild() { if (!this.punkt) { const h = this.halo('#fff'); this.punkt = h.material.map; } return this.punkt; },
   brennt(i, an) { if (this.ok && this.feuer) this.feuer[i].an = an && !ruhig; }, // Flammen bei einer Serie
   regenWeg(r) { this.s.remove(r.m); r.m.geometry.dispose(); r.m.material.dispose(); },
-  jubel(i) { if (!this.ok || ruhig) return; this.gefuehl(i, 'jubel'); this.gefuehl(1 - i, 'traurig'); this.feuerwerk = { i, bis: this.zeit + 12, naechste: 0 }; },
-  jubelWeg() { this.feuerwerk = null; this.regen.forEach(r => this.regenWeg(r)); this.regen = []; [0, 1].forEach(i => this.ok && this.gefuehl(i, 'ruhe')); },
+  jubel(i) { if (!this.ok || ruhig) return; this.gefuehl(i, 'jubel'); this.figuren.forEach((_, k) => k !== i && this.gefuehl(k, 'traurig')); this.feuerwerk = { i, bis: this.zeit + 12, naechste: 0 }; },
+  jubelWeg() { this.feuerwerk = null; this.regen.forEach(r => this.regenWeg(r)); this.regen = []; this.figuren.forEach((_, i) => this.gefuehl(i, 'ruhe')); },
   ring(p, farbe) { if (!this.ok || ruhig) return; const r = this.ringe[this.ringNr++ % this.ringe.length]; r.position.copy(this.ort(p, MITTE + .3)); r.position.y = Math.round(p) * HOCH + .03; r.material.color.set(farbe || WELT[this.weltBei(p)].b); r.userData.t = 0; r.visible = true; },
   schildAn(i) { if (!this.ok) return; const h = this.schutz; h.visible = true; h.userData = { i, t: 0 }; this.gefuehl(i, 'schild', 1.1); },
   wackeln(x) { if (!ruhig) this.wackel = x; },
@@ -183,7 +183,7 @@ const B = {
     // Krone für den, der gerade vorne liegt
     const kr = this.krone = new T.Group(), gm = new T.MeshLambertMaterial({ color: '#ffd23f', emissive: '#a86e00' }); kr.add(new T.Mesh(new T.CylinderGeometry(.15, .13, .09, 14, 1, true), new T.MeshLambertMaterial({ color: '#ffd23f', emissive: '#a86e00', side: T.DoubleSide }))); for (let k = 0; k < 6; k++) { const z = new T.Mesh(new T.SphereGeometry(.036, 6, 5), gm), w = k * Math.PI / 3; z.position.set(Math.cos(w) * .15, .085, Math.sin(w) * .15); kr.add(z); } const ks = this.halo('#ffd23f'); ks.scale.set(.9, .9, 1); kr.add(ks); kr.visible = false; this.s.add(kr);
     // Flammen für Spieler mit einer Serie
-    this.feuer = [0, 1].map(() => { const N = 26, g = new T.BufferGeometry(), p = [], c = []; for (let k = 0; k < N; k++) { p.push(0, -99, 0); const f = new T.Color(['#ff3d1f', '#ff8a1f', '#ffd23f'][k % 3]); c.push(f.r, f.g, f.b); } g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); const m = new T.Points(g, new T.PointsMaterial({ size: .34, map: this.punktBild(), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); m.frustumCulled = false; m.visible = false; this.s.add(m); return { m, an: false }; });
+    this.feuer = [0, 1, 2, 3].map(() => { const N = 26, g = new T.BufferGeometry(), p = [], c = []; for (let k = 0; k < N; k++) { p.push(0, -99, 0); const f = new T.Color(['#ff3d1f', '#ff8a1f', '#ffd23f'][k % 3]); c.push(f.r, f.g, f.b); } g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); const m = new T.Points(g, new T.PointsMaterial({ size: .34, map: this.punktBild(), vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); m.frustumCulled = false; m.visible = false; this.s.add(m); return { m, an: false }; });
   },
   tuerAuf(an) { this.tuerSoll = an ? 1 : 0; },
 
@@ -201,7 +201,7 @@ const B = {
     if (!ruhig) { this.lauflicht.offset.x = -(t * .55) % 1; this.dach.rotation.z = t * .12; this.boden.rotation.z = t * .12; for (const p in this.spBild) { const b = this.spBild[p]; b.position.y = b.userData.y + Math.sin(t * 2.6 + +p) * .07; } }
     this.strahlen.forEach((s, k) => { s.visible = !ruhig && !this.sparsam && this.blickAuf.art !== 'lobby'; const v = t * (.35 + k * .11) + k * 2.1; s.position.set(Math.cos(v) * 2.2, this.kZiel.y + 4.6, Math.sin(v) * 2.2); s.rotation.set(Math.sin(t * .8 + k) * .5, 0, Math.cos(t * .63 + k * 2) * .5); });
     this.feuer.forEach((f, i) => { const g = this.figuren[i]; f.m.visible = f.an && g.g.visible && !this.sparsam; if (!f.m.visible) return; const o = g.g.position, p = f.m.geometry.attributes.position; for (let k = 0; k < p.count; k++) { const q = (t * 1.5 + k * .137) % 1, v = k * 2.4 + t * 2; p.setXYZ(k, o.x + Math.cos(v) * .34 * (1 - q * .7), o.y + .05 + q * 1.25, o.z + Math.sin(v) * .34 * (1 - q * .7)); } p.needsUpdate = true; f.m.material.opacity = .85; });
-    { const [a, b] = this.figuren, v = a.g.visible && b.g.visible && Math.abs(a.pos - b.pos) >= .9 && this.blickAuf.art !== 'lobby'; this.krone.visible = v; if (v) { const f = a.pos > b.pos ? a : b, o = f.g.position; this.krone.position.set(o.x, o.y + f.j.hub + 1.6 + (f.hut || 0) * 1.2 + Math.sin(t * 2.2) * .03, o.z); this.krone.rotation.y = t * 1.4; } }
+    { const [a, b] = this.figuren.filter(x => x.g.visible).sort((x, y) => y.pos - x.pos), v = !!(a && b) && a.pos - b.pos >= .9 && this.blickAuf.art !== 'lobby'; this.krone.visible = v; if (v) { const f = a, o = f.g.position; this.krone.position.set(o.x, o.y + f.j.hub + 1.6 + (f.hut || 0) * 1.2 + Math.sin(t * 2.2) * .03, o.z); this.krone.rotation.y = t * 1.4; } }
     // Weltwechsel: Wand kurz ausblenden, Bild tauschen, wieder einblenden
     if (this.wechsel !== undefined) { const v = this.wechsel += dt * 2.6; if (v >= .5 && this.weltNr !== this.weltZiel) this.weltSetzen(this.weltZiel); this.wand.material.color.setScalar(v < .5 ? 1 - v * 2 : v < .75 ? (v - .5) * 5.2 : Math.max(1, 1.3 - (v - .75) * 1.2)); if (v >= 1) { this.wechsel = undefined; this.wand.material.color.setScalar(1); if (this.weltNr !== this.weltZiel) this.wechsel = 0; } this.bewegt = true; }
     else { const h = this.disko && !ruhig ? .95 + Math.abs(Math.sin(t * 4.2)) * .45 : 1; this.wand.material.color.setScalar(h); }
