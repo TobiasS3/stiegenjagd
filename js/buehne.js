@@ -1,8 +1,8 @@
 /* Stiegenjagd – die 3D-Neontreppe (three.js)
    Fast alles leuchtet selbst, es braucht also kaum Licht und bleibt schnell.
    Alles ist auf wenige Zeichenaufrufe zusammengefasst, damit es am Handy flüssig bleibt. */
-import * as T from '../lib/three.min.js?v=20261228m';
-import { WELT, wandbild, neon } from './welten.js?v=20261228m';
+import * as T from '../lib/three.min.js?v=20261228n';
+import { WELT, wandbild, neon } from './welten.js?v=20261228n';
 
 const INNEN = 2.7, AUSSEN = 5, WAND = 5.05, PRO_RUNDE = 20, HOCH = .36, SCHRITT = Math.PI * 2 / PRO_RUNDE, MITTE = (INNEN + AUSSEN) / 2;
 const FIGUR = ['#ff3d6e', '#16c8ff'];
@@ -20,7 +20,7 @@ const B = {
     s.add(new T.HemisphereLight('#ffffff', '#b48cff', 2.7)); const d = new T.DirectionalLight('#ffffff', 1.7); d.position.set(2, 10, 3); s.add(d); this.welle = { value: new T.Vector4(-99, 0, 0, 0) }; this.wt = [];
     this.haus = new T.Group(); s.add(this.haus); [0, 1].forEach(i => this.figuren.push(this.figurBauen(i))); this.extrasBauen(); this.figurArt(0, 0); this.figurArt(1, 1);
     this.zielSchilder = [1, 3, 5, 10].map(n => { const sp = new T.Sprite(new T.SpriteMaterial({ map: this.schildText(String(n), '#12062a', '#ffd23f', 128), depthTest: false, transparent: true })); sp.scale.set(.62, .62, 1); sp.visible = false; sp.renderOrder = 5; s.add(sp); return sp; });
-    addEventListener('resize', () => this.groesse()); this.groesse(); this.weltNr = 1; this.aufbauen(63, [6, 15, 25, 36, 49], {});
+    addEventListener('resize', () => this.groesse()); this.groesse(); this.weltNr = 1; this.aufbauen(68, [6, 14, 35, 45, 56], {});
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.verloren = true; }); canvas.addEventListener('webglcontextrestored', () => { this.verloren = false; });
     let vor = 0; const lauf = t => { requestAnimationFrame(lauf); if (this.pausiert || this.verloren || document.hidden) { vor = 0; return; } const dt = vor ? t - vor : 16; if (dt < (this.sparsam ? (this.langsam && !this.bewegt ? 250 : 30) : (this.langsam && !this.bewegt) ? 30 : 14)) return; vor = t; this.bild(Math.min(dt, 100) / 1000, dt); }; requestAnimationFrame(lauf); return true;
   },

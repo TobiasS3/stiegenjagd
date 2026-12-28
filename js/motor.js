@@ -4,7 +4,7 @@
 const GIPFEL_TOPF = [10, 20]; // die letzte Frage ist immer schwer
 const TEMPO = { gemuetlich: 1.6, normal: 1, schnell: .7 };
 // Stufen pro Stock. Eine normale Frage zählt im 1. Stock 1 Stufe, im 2. Stock 2, ... im 5. Stock 5
-const LAENGEN = { kurz: [4, 6, 8, 9], tv: [5, 6, 8, 9, 10], normal: [6, 9, 10, 11, 13, 14] };
+const LAENGEN = { kurz: [4, 5, 11, 7], tv: [5, 6, 15, 8, 9], normal: [6, 8, 21, 10, 11, 12] };
 const HTL_WELT = 2; // im 3. Stock wählt man HTL-Fächer statt der normalen Themen
 const STOCK_TOPF = [[1, 1, 3], [3], [3, 5], [3, 5], [5, 10], [5, 10, 10, 20]]; // Fragen werden nach oben hin schwerer
 const STOCK_ZEIT = [24, 27, 30, 32, 35, 38];
@@ -81,13 +81,13 @@ class Motor {
     const S = this.S; if (!S.sp[1] || !S.sp[1].da) return;
     S.sp = S.sp.map(s => ({ ...this.spieler(s), da: s.da }));
     const L = this.L; S.n = L.reduce((a, b) => a + b, 0); S.tore = []; L.slice(0, -1).reduce((a, b) => { S.tore.push(a + b); return a + b; }, 0);
-    S.stock = S.tore.map(p => ({ p, weg: false })); S.event = S.tore.map((p, i) => ({ p: p + Math.ceil(L[i + 1] / 2), weg: false })); S.zone = S.tore[1];
+    S.stock = S.tore.map(p => ({ p, weg: false })); S.event = S.tore.flatMap((p, i) => (i + 1 === HTL_WELT && L[i + 1] > 13 ? [1 / 3, 2 / 3] : [1 / 2]).map(q => ({ p: p + Math.ceil(L[i + 1] * q), weg: false }))); /* das HTL-Labor ist der längste Stock und hat zwei Minispiele */ S.zone = S.tore[1];
     // Spezialstufen zufällig verteilen, nie direkt vor oder auf einem Tor
     S.spezial = {}; const frei = mischen([...Array(S.n - 4).keys()].map(i => i + 3).filter(p => !S.tore.includes(p)), this.zufall), anzahl = Math.round(S.n * .24); let k = 0;
     for (const p of frei) { if (k >= anzahl) break; if (S.spezial[p - 1] || S.spezial[p + 1]) continue; const art = SPEZIAL[k % 4]; if (art === 'rutsche' && p < 5) continue; S.spezial[p] = art; k++; }
     S.dran = this.P.letzterStart === undefined ? (this.zufall() < .5 ? 0 : 1) : 1 - this.P.letzterStart; this.P.letzterStart = S.dran;
     S.zugNr = 0; S.q = null; S.wahl = null; S.zuege = null; S.bonus = null; S.sieger = null; S.von = this.jetzt();
-    this.P.spiel = []; this.P.letzteArt = ''; this.P.zehnerThema = [[], []]; this.P.duellSieger = null; this.P.themen = [[], []]; this.P.genommen = [[], []];
+    this.P.spiel = []; this.P.letzteArt = ''; this.P.zehnerThema = [[], []]; this.P.duellSieger = null; this.P.themen = [[], []]; this.P.genommen = [[], []]; this.P.htlSpiele = null;
     this.P.minis = mischen(['schaetzen', 'blitz', 'kette', 'reihe', 'bild', 'finde', ...(this.geoprofi || this.zufall() < .6 ? [] : ['karte'])], this.zufall);
     this.P.duelle = mischen(['ko', 'buzzer', 'greif'], this.zufall); this.P.duelle.splice(1, 0, 'schnapp'); if (this.zufall() < .5) this.P.duelle.push('schnapp');
     this.sag('intro'); this.setz('intro', 14);
@@ -306,8 +306,8 @@ class Motor {
     S.sp.forEach(s => { const w = this.weltVon(s.pos); if (w > s.welt) { s.welt = w; s.risiko = w !== HTL_WELT; } }); // neue Welt: beim nächsten Zug gibt es die Risikofrage
     if (oben >= 0) { S.dran = oben; S.waehler = S.sp[oben].rad > 0 ? oben : 1 - oben; this.sag('gipfelwahl'); return this.setz('gipfelwahl', 20 * this.T); }
     if (!(S.bonus && S.bonus.fertig)) {
-      const st = S.stock.findIndex(x => !x.weg && max >= x.p); if (st >= 0) { S.stock[st].weg = true; const art = st + 1 === HTL_WELT ? this.wahlAus(['schnapp', 'buzzer', 'greif']) : this.P.duelle.shift() || 'schnapp'; return art === 'schnapp' ? this.duellStart(st + 1) : this.miniStart(art, st + 1); }
-      const ev = S.event.findIndex(x => !x.weg && max >= x.p); if (ev >= 0) { S.event[ev].weg = true; return this.miniStart(); }
+      const st = S.stock.findIndex(x => !x.weg && max >= x.p); if (st >= 0) { S.stock[st].weg = true; const art = st + 1 === HTL_WELT ? this.htlSpiel(true) : this.P.duelle.shift() || 'schnapp'; return art === 'schnapp' ? this.duellStart(st + 1) : this.miniStart(art, st + 1); }
+      const ev = S.event.findIndex(x => !x.weg && max >= x.p); if (ev >= 0) { S.event[ev].weg = true; return this.weltVon(max) === HTL_WELT ? this.miniStart(this.htlSpiel(), 0) : this.miniStart(); }
     }
     this.naechsterZug();
   }
@@ -328,6 +328,7 @@ class Motor {
     const S = this.S, b = S.bonus; b.dran.push(kat); b.kat = kat; b.hat = [false, false]; b.karten = [null, null]; this.P.abgabe = [null, null];
     b.aufgabe = { i: this.frisch([...SCHNAPP.keys()].filter(i => SCHNAPP[i][0] === kat), 'c'), mix: mischen([0, 1, 2, 3, 4, 5], this.zufall) }; S.spruch = ''; this.setz('bonus', 20 * this.T);
   }
+  htlSpiel(tor) { if (!this.P.htlSpiele || !this.P.htlSpiele.length) this.P.htlSpiele = mischen(['buzzer', 'greif', 'ko', 'kette'], this.zufall); if (tor && this.zufall() < .4) return 'schnapp'; return this.P.htlSpiele.shift(); } // im HTL-Labor haben auch alle Spiele HTL-Fragen
   miniStart(art, tor) { const S = this.S, w = this.weltVon(Math.max(S.sp[0].pos, S.sp[1].pos)); art = art || this.P.minis.shift() || 'schaetzen'; S.q = null; S.bonus = { modus: 'mini', typ: art, tor: tor || 0, htl: w === HTL_WELT, welt: w, runde: 1, runden: RUNDEN[art] || 1, punkte: [0, 0], hat: [false, false], waehler: 0 }; this.sag('mini'); this.setz('bonusintro', 9); }
   ohneGeo(liste, text) { return liste.filter(i => !/Länd|Hauptst|Bundesl|Flüss|Fluss|Städte|Westen|Norden|Einwohner|Berg/.test(text(i))); } // Erdkunde kommt in Minispielen kaum vor
   frisch(liste, key) { // eine Aufgabe, die am längsten nicht dran war
