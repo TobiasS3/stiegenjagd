@@ -6,15 +6,22 @@ const KATS = {
   HIS: { name: 'Geschichte', farbe: '#efb71f' },
   KUL: { name: 'Musik und Kultur', farbe: '#8a5bd6' },
   NAT: { name: 'Wissen und Technik', farbe: '#35a853' },
-  SPO: { name: 'Sport und Gaming', farbe: '#f07a26' }
+  SPO: { name: 'Sport und Gaming', farbe: '#f07a26' },
+  // Fächer im HTL-Stockwerk
+  NWT: { name: 'Netzwerktechnik', farbe: '#1fa8d8', htl: true },
+  SYTB: { name: 'Systemtechnik', farbe: '#e0792b', htl: true },
+  ITSI: { name: 'IT-Sicherheit', farbe: '#d83a56', htl: true },
+  SEW: { name: 'Programmieren', farbe: '#7b5cf0', htl: true },
+  MEDT: { name: 'Medientechnik', farbe: '#1fae7a', htl: true }
 };
+const HTL_FOLGE = ['NWT', 'SYTB', 'ITSI', 'SEW', 'MEDT'];
 const KAT_FOLGE = ['GEO', 'UNT', 'HIS', 'KUL', 'NAT', 'SPO'];
 const PUNKTE = [1, 3, 5, 10];
 
 // Welche Fragen hinter welcher Zahl stecken: 5 mischt knifflig und schwer, 10 ist die Stufe 20 aus fragen.js
 const TOPF = { 1: [1], 3: [3], 5: [5, 10], 10: [20] };
 const KATALOG = {}, NACH_KAT = {};
-KAT_FOLGE.forEach(k => { NACH_KAT[k] = { 1: [], 3: [], 5: [], 10: [], 20: [], 30: [] }; });
+[...KAT_FOLGE, ...HTL_FOLGE].forEach(k => { NACH_KAT[k] = { 1: [], 3: [], 5: [], 10: [], 20: [], 30: [] }; });
 
 function hash(t) { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 // Zufall mit Startwert, damit beide Geräte dieselben falschen Antworten bekommen
@@ -26,10 +33,11 @@ function dazu(f) {
   KATALOG[f.id] = f; NACH_KAT[f.kat][f.stufe].push(f.id);
 }
 
+HTL_SCHNAPP.forEach(x => SCHNAPP.push(x));
 (function bauen() {
   // 1. Textfragen
   let kat, stufe;
-  FRAGEN_TEXT.split('\n').forEach(z => {
+  (FRAGEN_TEXT + '\n' + HTL_TEXT).split('\n').forEach(z => {
     z = z.trim(); if (!z) return;
     if (z[0] === '#') { const t = z.slice(1).trim().split(' '); kat = t[0]; stufe = +t[1]; return; }
     const t = z.split('|').map(x => x.trim());

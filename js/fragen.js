@@ -231,12 +231,6 @@ Welche Stadt zerstörten die Römer 146 vor Christus nach drei Kriegen? | Kartha
 Wie hieß das Flugzeug, das die Atombombe auf Hiroshima abwarf? | Enola Gay | Bockscar | Memphis Belle | Spruce Goose | Lucky Lady | Air Force One | Benannt nach der Mutter des Piloten. Bockscar flog nach Nagasaki.
 
 # NAT 1
-Welche Sprache gestaltet das Aussehen einer Webseite? | CSS | SQL | HTML | PHP | HTML baut die Struktur, CSS macht sie schön.
-Wie viele Bit hat ein Byte? | 8 | 4 | 10 | 16 | Damit gehen 256 verschiedene Werte.
-Wie heißt der Stecker an einem normalen Netzwerkkabel? | RJ45 | HDMI | USB-C | VGA | Im LAN steckt er in Router, Switch und PC.
-Wie nennt man Betrug mit gefälschten E-Mails? | Phishing | Fishing | Streaming | Hosting | Man soll dabei Passwörter „herausfischen“.
-Wofür steht LAN? | Local Area Network | Large Access Node | Long Air Network | Linked App Net | WLAN ist dasselbe ohne Kabel.
-Mit welchem Befehl prüft man, ob ein Rechner im Netz antwortet? | ping | copy | dir | print | Benannt nach dem Geräusch vom U-Boot-Sonar.
 Wie viele Beine hat eine Spinne? | 8 | 6 | 10 | 12 | Insekten haben sechs, Spinnen sind also keine Insekten.
 Welcher Planet ist der Sonne am nächsten? | Merkur | Venus | Mars | Erde | Der heißeste ist trotzdem die Venus.
 Welche chemische Formel hat Wasser? | H₂O | CO₂ | O₂ | NaCl | Zwei Teile Wasserstoff, ein Teil Sauerstoff.
@@ -256,35 +250,7 @@ Wie viele Planeten hat unser Sonnensystem? | 8 | 7 | 9 | 12 | Pluto zählt seit 
 Welches Organ pumpt das Blut durch den Körper? | Herz | Lunge | Leber | Niere | Rund 100.000 Schläge pro Tag.
 
 # NAT 3
-Welche dieser IP-Adressen ist privat? | 192.168.1.10 | 8.8.8.8 | 172.217.4.1 | 1.1.1.1 | Der ganze Bereich 192.168 ist für Heimnetze reserviert.
-Wie viele Hosts passen in ein /24-Netz? | 254 | 256 | 128 | 512 | Netzadresse und Broadcast fallen weg.
-Auf welcher OSI-Schicht arbeitet ein normaler Switch? | Schicht 2 | Schicht 1 | Schicht 3 | Schicht 7 | Er schaut auf die MAC-Adressen.
-Wie lang ist eine IPv6-Adresse? | 128 Bit | 32 Bit | 48 Bit | 64 Bit | Eine IPv4-Adresse hat 32 Bit, eine MAC-Adresse 48.
-Welcher Linux-Befehl ändert die Rechte einer Datei? | chmod | chown | ls | sudo | chown ändert den Besitzer.
-Was ist hexadezimal FF in dezimal? | 255 | 256 | 128 | 15 | 15 mal 16 plus 15.
-Welche RAID-Art spiegelt die Daten auf zwei Platten? | RAID 1 | RAID 0 | RAID 5 | RAID 6 | Fällt eine Platte aus, ist alles noch da.
-Wie viele Schichten hat das OSI-Modell? | 7 | 4 | 5 | 8 | Ganz oben steht die Anwendungsschicht.
-Welche ist die unterste Schicht im OSI-Modell? | Bitübertragung | Vermittlung | Transport | Anwendung | Kabel, Stecker und Signale.
-Auf welcher OSI-Schicht arbeiten TCP und UDP? | Schicht 4 | Schicht 2 | Schicht 3 | Schicht 7 | Das ist die Transportschicht.
-Welches Protokoll verteilt automatisch IP-Adressen? | DHCP | DNS | FTP | SMTP | DNS übersetzt dafür Namen in IP-Adressen.
-Wie viele Bit hat eine IPv4-Adresse? | 32 | 48 | 64 | 128 | 128 hat IPv6, 48 hat eine MAC-Adresse.
-Welche Adresse ist der eigene Rechner? | 127.0.0.1 | 192.168.0.1 | 255.255.255.0 | 8.8.8.8 | Auch „localhost“ genannt.
-Welchen Port benutzt SSH? | 22 | 21 | 23 | 25 | 23 ist Telnet und unverschlüsselt.
-Mit welchem HTML-Tag macht man einen Link? | <a> | <link> | <href> | <p> | „href“ ist das Attribut mit der Adresse.
-Welchen Index hat das erste Element eines Arrays in C++ oder JavaScript? | 0 | 1 | −1 | 10 | Darum ist das letzte Element immer Länge minus 1.
-Was ergibt 7 % 3 in C++? | 1 | 2 | 0 | 2,33 | Modulo gibt den Rest der Division.
-Mit welchem SQL-Befehl liest man Daten aus? | SELECT | GET | READ | OPEN | Mit WHERE schränkt man ein, was man bekommt.
 Wie lautet das ohmsche Gesetz? | U = R · I | P = U · I | E = m · c² | F = m · a | Spannung ist Widerstand mal Strom.
-Welche Laufzeit hat Quicksort im Durchschnitt? | O(n log n) | O(n) | O(n²) | O(log n) | Im schlechtesten Fall sind es aber O(n²).
-Welche dieser IP-Adressen ist eine private? | 172.20.5.1 | 172.40.5.1 | 192.169.1.1 | 11.0.0.1 | Privat ist 172.16.0.0 bis 172.31.255.255.
-Wie viele Geräte passen in ein /26-Netz? | 62 | 64 | 30 | 126 | 64 Adressen minus Netz- und Broadcast-Adresse.
-Welche Zahl ist hexadezimal 2F? | 47 | 31 | 45 | 215 | 2 mal 16 plus 15.
-Wie viele Bit sind ein Nibble? | 4 | 2 | 6 | 16 | Also genau eine Hexadezimalziffer.
-In welcher Reihenfolge läuft der TCP-Handshake ab? | SYN, SYN-ACK, ACK | ACK, SYN, FIN | SYN, ACK, FIN | HELLO, OK, ACK | Erst danach werden Daten übertragen.
-Welchen Port benutzt DNS? | 53 | 67 | 110 | 143 | 67 ist DHCP, 110 POP3 und 143 IMAP.
-Auf welcher OSI-Schicht arbeitet ein klassischer Router? | Schicht 3 | Schicht 1 | Schicht 2 | Schicht 7 | Die Vermittlungsschicht. Ein Switch arbeitet auf Schicht 2.
-Welchen Port benutzt HTTPS normalerweise? | 443 | 80 | 22 | 25 | Port 80 ist HTTP ohne Verschlüsselung, 22 ist SSH.
-Wofür steht die Abkürzung CPU? | Central Processing Unit | Computer Power Unit | Core Program Utility | Central Program Upload | Der Hauptprozessor, das Rechenherz vom Computer.
 Für welches Element steht „Au“? | Gold | Silber | Aluminium | Kupfer | Vom lateinischen „aurum“.
 Welches ist das größte Organ des Menschen? | Haut | Leber | Lunge | Magen | Beim Erwachsenen bis zu zwei Quadratmeter.
 Wie viele Knochen hat ein erwachsener Mensch ungefähr? | 206 | 106 | 306 | 412 | Babys haben rund 300, viele wachsen später zusammen.
@@ -295,8 +261,6 @@ In welcher Einheit misst man elektrischen Widerstand? | Ohm | Volt | Ampere | Wa
 Wie lange braucht das Licht von der Sonne zur Erde? | ca. 8 Minuten | ca. 8 Sekunden | ca. 8 Stunden | ca. 8 Tage | Wir sehen die Sonne also immer in der Vergangenheit.
 Welches Gas macht den größten Teil unserer Luft aus? | Stickstoff | Sauerstoff | Kohlendioxid | Argon | Rund 78 Prozent, Sauerstoff nur 21 Prozent.
 Wie heißt die Wissenschaft von Dinosauriern und Fossilien? | Paläontologie | Archäologie | Ornithologie | Geologie | Archäologen untersuchen menschliche Kulturen, keine Dinos.
-Wofür steht RAM? | Random Access Memory | Read And Modify | Rapid Action Module | Run All Memory | Der Arbeitsspeicher vergisst alles, wenn der Strom weg ist.
-Welche Dezimalzahl ist binär 1010? | 10 | 5 | 8 | 12 | 8 + 0 + 2 + 0.
 Welcher Himmelskörper verlor 2006 seinen Planetenstatus? | Pluto | Ceres | Eris | Neptun | Er gilt seither als Zwergplanet.
 Wie heißt der größte Planet unseres Sonnensystems? | Jupiter | Saturn | Neptun | Uranus | Er wiegt mehr als doppelt so viel wie alle anderen Planeten zusammen.
 Womit orientieren sich Fledermäuse im Dunkeln? | Ultraschall-Echo | Wärmebild | Geruch | Magnetfeld-Radar | Sie rufen und hören, was zurückkommt.

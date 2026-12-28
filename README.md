@@ -9,19 +9,25 @@ Spielen: https://tobiass3.github.io/stiegenjagd/
 2. **Link schicken** antippen und an den Freund schicken.
 3. Der Freund tippt auf **Ich bin bereit**, dann startet der Host das Spiel.
 
-Der Host lässt die Seite offen, denn sein Handy leitet das Spiel. Lädt jemand neu oder verliert kurz das Internet, geht es danach an derselben Stelle weiter.
+Der Host lässt die Seite offen, denn sein Handy leitet das Spiel. Lädt jemand neu oder verliert kurz das Internet, geht es danach von selbst an derselben Stelle weiter. Ruckelt es, hilft im Menü der Sparmodus (schaltet sich bei Bedarf auch selbst ein).
 
 ## Regeln
-- **Fünf Welten:** Keller, Neon-Disco, Dschungel, Eispalast und Weltall. Wer dran ist, wählt eines von drei Themen. Richtig bringt in der 1. Welt 1 Stufe, in der 2. Welt 2 und so weiter. Nach oben hin wird es schwerer.
-- **Falsch:** Der Gegner darf klauen. Richtig bringt ihm Stufen, falsch kostet ihn gleich viele. Er darf auch passen. War ein 50:50 im Spiel, bekommt er eine neue Frage.
+- **Sechs Welten:** Keller, Neon-Disco, HTL-Labor, Dschungel, Eispalast und Weltall. Wer dran ist, wählt eines von drei Themen. Richtig bringt in der 1. Welt 1 Stufe, in der 2. Welt 2 und so weiter. Nach oben hin wird es schwerer. Ein gewähltes Thema kommt für denselben Spieler die nächsten zwei Züge nicht mehr.
+- **HTL-Labor:** Im 3. Stock wählt man ein Fach statt einem Thema: Netzwerktechnik, Systemtechnik, IT-Sicherheit, Programmieren oder Medientechnik.
+- **Falsch:** Der Gegner darf die Frage übernehmen. Richtig bringt ihm Stufen, falsch schickt ihn ans **Strafrad**. Er darf auch passen. War ein 50:50 im Spiel, bekommt er eine neue Frage.
 - **Risiko:** Nach dem Betreten einer neuen Welt wählt man einmal 1, 3, 5 oder 10 Stufen. Die 10 geht dreimal pro Partie und ist nie Erdkunde. Die zweite 10er hat sechs Antworten und zählt 12.
 - **Serie:** Ab der zweiten richtigen Antwort in Folge gibt es 1, 2, dann 3 Stufen extra.
 - **Rad:** Jedes Thema bringt ein Stück. Alle sechs bringen 6 Stufen und ein Extra (Turbo, Schild, Nebel, Zeitdruck oder 50:50), dann beginnt ein neues Rad.
 - **Chaosfragen:** Nebel, Kopfüber, Wirbelsturm, Schreibmaschine oder Licht aus. Bringen 2 Stufen mehr.
 - **Spezialstufen:** Rakete (4 hinauf), Rutsche (3 hinunter), Geschenk (Überraschung), Wackelstufe (bricht bei falscher Antwort).
-- **Schnapp-Duell** an jedem Tor: Sechs Karten, jeder nimmt eine. Die beste bringt 6 Punkte, die schlechteste 1, und wer schneller ist, schnappt sie weg. Drei Runden, der Sieger steigt 4 Stufen.
-- **Minispiele** kommen dazwischen als Überraschung. Erdkunde ist dort selten.
-- **Zurückschicken:** Ab der 3. Welt darf man dreimal den Gegner hinunterschicken, statt selbst zu steigen.
+- **Duelle** an jedem Tor und **Minispiele** dazwischen, der Sieger steigt 4 Stufen:
+  - Schnapp-Duell: sechs Karten, wer schneller ist, schnappt sich die beste
+  - Buzzer-Duell: vier Fragen für beide, falsch kostet einen Punkt
+  - K.-o.-Runde: zwei Antworten, zwei Leben
+  - Greif zu: zwölf Felder, sieben stimmen, wer falsch greift, ist raus
+  - Heiße Kette: Punkte sammeln und rechtzeitig sichern
+  - Schätzduell, Blitzrunde, Bild-Puzzle, Reihenfolge, Finde alle und selten das Karten-Duell
+- **Zurückschicken:** Ab dem HTL-Labor darf man dreimal den Gegner hinunterschicken, statt selbst zu steigen.
 - **Erwischt:** Wer genau beim Gegner landet, wirft ihn 3 Stufen zurück.
 - **Finale:** Ganz oben wartet die letzte Frage. Der Gegner sucht das Thema aus, außer man hat schon ein volles Rad geschafft.
 - **GeoProfi:** In der Lobby für jeden Spieler einschaltbar. Er bekommt in Erdkunde nur extrem schwere Fragen mit sechs Antworten.
@@ -37,14 +43,15 @@ Die Überschriften heißen zum Beispiel `# UNT 3`. Stufe 1 ist leicht, Stufe 20 
 |---|---|
 | `js/fragen.js`, `js/bilder.js`, `js/bonus.js` | Inhalte |
 | `js/schnapp.js` | Karten für das Schnapp-Duell |
+| `js/htl.js` | HTL-Fragen, HTL-Duelle und „Greif zu“ |
 | `js/geoprofi.js` | Fragen für den GeoProfi |
 | `js/geo.js` | Karten und Länderumrisse (erzeugt) |
 | `js/katalog.js` | baut daraus den Fragenkatalog |
 | `js/motor.js` | Spielleitung, läuft beim Host |
 | `js/netz.js` | Verbindung über mehrere öffentliche MQTT-Server gleichzeitig |
 | `js/buehne.js` | 3D-Neontreppe |
-| `js/welten.js` | gemalte Wandbilder der fünf Welten |
-| `js/ton.js` | Musik, Geräusche, Vorlesestimme |
+| `js/welten.js` | gemalte Wandbilder der Welten |
+| `js/ton.js`, `musik/` | Geräusche und Vorlesestimme, fertige Musikschleifen |
 | `js/app.js` | Oberfläche |
 
 Zum Testen in zwei Tabs ohne Internet: `?local` an die Adresse hängen. Die Dateien brauchen einen Webserver, zum Beispiel Live Server in VS Code.

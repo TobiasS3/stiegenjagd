@@ -9,7 +9,7 @@ const Netz = {
   zufallsId() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3); },
   online() { return this.local ? !!this.bc : this.verb.filter(c => c.connected).length; },
   start(code, host, ich) {
-    this.stop(); this.code = code; this.host = host; this.ich = ich; this.gesehen.clear();
+    this.stop(); this.letzte = 0; this.code = code; this.host = host; this.ich = ich; this.gesehen.clear();
     if (this.local) { this.bc = new BroadcastChannel('sj-' + code); this.bc.onmessage = e => this.rein(e.data); setTimeout(() => this.beiStatus && this.beiStatus(), 0); return; }
     if (typeof mqtt === 'undefined') { this.beiStatus && this.beiStatus(); return; }
     const hoeren = this.THEMA + code + (host ? '/h' : '/g');
@@ -22,7 +22,7 @@ const Netz = {
     });
   },
   rein(m) {
-    if (!m || typeof m !== 'object' || !m.x || m.von === this.ich) return; if (this.local && m.an !== (this.host ? 'h' : 'g')) return;
+    if (!m || typeof m !== 'object' || !m.x || m.von === this.ich) return; this.letzte = Date.now(); if (this.local && m.an !== (this.host ? 'h' : 'g')) return;
     if (this.gesehen.has(m.x)) return; this.gesehen.add(m.x); if (this.gesehen.size > 600) this.gesehen = new Set([...this.gesehen].slice(-250));
     this.beiNachricht && this.beiNachricht(m);
   },
@@ -31,6 +31,11 @@ const Netz = {
     if (this.local) { this.bc && this.bc.postMessage({ ...m, an: this.host ? 'g' : 'h' }); return; }
     const t = JSON.stringify(m); this.verb.forEach(c => { if (c.connected) try { c.publish(this.THEMA + this.code + (this.host ? '/g' : '/h'), t, { qos: 0 }); } catch (e) { } });
   },
-  aufwecken() { this.verb.forEach(c => { if (!c.connected && !c.reconnecting) try { c.reconnect(); } catch (e) { } }); },
+  // Nach dem Aufwecken sehen Verbindungen am Handy oft noch offen aus, sind aber tot. Darum hart neu verbinden.
+  neuVerbinden(c) { if (!c || c.neu > Date.now() - 6000) return; if (!c.connected) { if (!c.reconnecting) try { c.reconnect(); } catch (e) { } return; } c.neu = Date.now(); try { c.end(true, {}, () => { try { c.reconnect(); } catch (e) { } }); } catch (e) { } },
+  aufwecken(lange) { this.verb.forEach((c, i) => { if (lange) setTimeout(() => this.neuVerbinden(c), i * 350); else if (!c.connected && !c.reconnecting) try { c.reconnect(); } catch (e) { } }); },
+  wache() { // kommt länger nichts an, obwohl jemand da sein sollte: Verbindungen der Reihe nach erneuern
+    const t = Date.now(); if (this.local || !this.letzte || t - this.letzte < 7000 || t - (this.wachT || 0) < 3500 || !this.verb.length) return; this.wachT = t; this.wachI = ((this.wachI || 0) + 1) % this.verb.length; this.neuVerbinden(this.verb[this.wachI]);
+  },
   stop() { this.verb.forEach(c => { try { c.end(true); } catch (e) { } }); this.verb = []; if (this.bc) { this.bc.close(); this.bc = null; } }
 };

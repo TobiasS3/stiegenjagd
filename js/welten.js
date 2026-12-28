@@ -1,8 +1,9 @@
-/* Stiegenjagd – die Wandbilder der fünf Welten, live auf ein Canvas gemalt (keine Bilddateien nötig).
+/* Stiegenjagd – die Wandbilder der Welten, live auf ein Canvas gemalt (keine Bilddateien nötig).
    Jedes Bild ist 1024×1024 groß und lässt sich nahtlos aneinanderreihen. */
 export const WELT = [
   { name: 'Keller', a: '#ff8a1f', b: '#ffd23f', dunst: '#190a12', stein: '#3a1626', teil: '#ffb347' },
   { name: 'Neon-Disco', a: '#ff2fd0', b: '#21e6ff', dunst: '#17052e', stein: '#35105a', teil: '#ff8df0' },
+  { name: 'HTL-Labor', a: '#19f0d0', b: '#ff9d2e', dunst: '#03181c', stein: '#0b4a52', teil: '#7dffe9' },
   { name: 'Dschungel', a: '#2bff88', b: '#c8ff3d', dunst: '#03200f', stein: '#0c4128', teil: '#d7ff70' },
   { name: 'Eispalast', a: '#4fd8ff', b: '#e6fbff', dunst: '#062445', stein: '#13508a', teil: '#ffffff' },
   { name: 'Weltall', a: '#a66bff', b: '#ffcf3d', dunst: '#08051f', stein: '#2a1a6b', teil: '#ffffff' }
@@ -40,6 +41,17 @@ const MALE = [
     rund(g, 740, 170, 170, g => neon(g, '#ffe23f', 9, g => { g.moveTo(-40, 70); g.lineTo(-40, -70); g.lineTo(60, -95); g.lineTo(60, 45); g.moveTo(-40, 70); g.ellipse(-64, 72, 24, 17, -.3, 0, 7); g.moveTo(60, 45); g.ellipse(36, 47, 24, 17, -.3, 0, 7); }));
     rund(g, 270, 690, 170, g => { neon(g, '#ff2fd0', 9, g => { g.moveTo(0, 80); g.bezierCurveTo(-130, -10, -80, -105, 0, -42); g.bezierCurveTo(80, -105, 130, -10, 0, 80); }); });
     for (let i = 0; i < 16; i++) rund(g, zu() * G, zu() * G, 40, g => { g.fillStyle = zu() < .5 ? '#fff' : '#ffe23f'; g.beginPath(); stern(g, zw(6, 17), 4, .25); g.fill(); });
+  },
+  g => { // HTL-Labor: Platine mit Leiterbahnen, Chips, Terminal, Serverschrank
+    const v = g.createLinearGradient(0, 0, 0, G); v.addColorStop(0, '#04262b'); v.addColorStop(.5, '#0a4a4c'); v.addColorStop(1, '#04262b'); g.fillStyle = v; g.fillRect(0, 0, G, G);
+    schein(g, 260, 260, 330, '#19f0d0', .4); schein(g, 780, 720, 340, '#2a7bff', .45); schein(g, 780, 160, 230, '#ff9d2e', .4);
+    g.lineJoin = g.lineCap = 'round'; for (let i = 0; i < 74; i++) { const x = Math.floor(zu() * 32) * 32, y = Math.floor(zu() * 32) * 32, l = zw(60, 260), d = zu() < .5 ? 1 : -1, f = ['#1fb8a4', '#16877c', '#22e0c6', '#c98432'][i % 4]; rund(g, x, y, 380, g => { g.strokeStyle = g.fillStyle = f; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(l, 0); g.lineTo(l + 40, 40 * d); g.lineTo(l + 40, 100 * d); g.stroke(); [[0, 0], [l + 40, 100 * d]].forEach(p => { g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.fill(); g.fillStyle = '#04262b'; g.beginPath(); g.arc(p[0], p[1], 4, 0, 7); g.fill(); g.fillStyle = f; }); }); }
+    const chip = (x, y, w, t, f) => rund(g, x, y, w, g => { g.fillStyle = '#b8c8cc'; for (let k = -3; k <= 3; k++) { const q = k * w * .13; g.fillRect(q - 5, -w * .62, 10, w * 1.24); g.fillRect(-w * .62, q - 5, w * 1.24, 10); } g.fillStyle = '#0b1418'; g.fillRect(-w / 2, -w / 2, w, w); neon(g, f, 6, g => g.rect(-w * .4, -w * .4, w * .8, w * .8)); g.fillStyle = '#fff'; g.font = `800 ${w * .26}px Anybody, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, 0, 4); });
+    chip(240, 240, 190, 'CPU', '#19f0d0'); chip(820, 830, 170, 'HTL', '#ff9d2e');
+    rund(g, 690, 270, 260, g => { g.fillStyle = '#02090c'; g.beginPath(); g.roundRect(-200, -130, 400, 260, 18); g.fill(); neon(g, '#19f0d0', 6, g => g.roundRect(-200, -130, 400, 260, 18)); ['#ff5f57', '#febc2e', '#28c840'].forEach((f, i) => { g.fillStyle = f; g.beginPath(); g.arc(-172 + i * 28, -104, 8, 0, 7); g.fill(); }); g.font = '700 27px monospace'; g.textAlign = 'left'; [['$ ping 127.0.0.1', '#7dffb0'], ['64 bytes: 0,1 ms', '#d7f6f2'], ['$ chmod 755 stiege', '#7dffb0'], ['$ ./hinauf.sh _', '#ffd23f']].forEach(([t, f], i) => { g.fillStyle = f; g.fillText(t, -175, -52 + i * 42); }); });
+    rund(g, 250, 740, 230, g => { g.fillStyle = '#071519'; g.fillRect(-120, -180, 240, 360); neon(g, '#2a7bff', 6, g => g.rect(-120, -180, 240, 360)); for (let k = 0; k < 7; k++) { g.fillStyle = '#123238'; g.fillRect(-104, -164 + k * 48, 208, 38); for (let q = 0; q < 6; q++) { g.fillStyle = ['#2bff88', '#2bff88', '#ff9d2e', '#21e6ff'][(k * 3 + q * 5) % 4]; g.fillRect(-92 + q * 20, -150 + k * 48, 11, 11); } g.fillStyle = '#0a1f24'; g.fillRect(38, -154 + k * 48, 56, 18); } });
+    rund(g, 560, 700, 170, g => { neon(g, '#ff9d2e', 11, g => { g.moveTo(-60, -60); g.lineTo(-115, 0); g.lineTo(-60, 60); g.moveTo(60, -60); g.lineTo(115, 0); g.lineTo(60, 60); g.moveTo(28, -85); g.lineTo(-28, 85); }); });
+    rund(g, 520, 960, 130, g => neon(g, '#21e6ff', 9, g => { for (const q of [34, 68, 102]) { g.moveTo(-q * .72, -q * .69); g.arc(0, 0, q, -2.38, -.76); } g.moveTo(5, 0); g.arc(0, 0, 5, 0, 7); }));
   },
   g => { // Dschungel: Blätter in Schichten, Lianen, Leuchtpilze, Augen
     const v = g.createLinearGradient(0, 0, 0, G); v.addColorStop(0, '#04301c'); v.addColorStop(.5, '#0a5a34'); v.addColorStop(1, '#04301c'); g.fillStyle = v; g.fillRect(0, 0, G, G);
