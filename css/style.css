@@ -487,3 +487,4 @@ dialog { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; } dial
 .karten.zu.m-antwort .grosskarte b { font-size: 30px; } .karten.zu .grosskarte b { font-size: 22px; } .karten.zu .thema.eis { min-height: 0; padding: 9px 14px; }
 .htlwahl small, .htlwahl button { line-height: 1.15; }
 @media (max-height: 700px) { .thema.eis { min-height: 54px; padding: 9px 14px; } .m-alle .thema { min-height: 54px; } .m-antwort .grosskarte b { font-size: 44px; } }
+.wert:empty { display: none; } .m-alle .thema em { font-size: 10px; padding: 3px 6px; top: -7px; right: -2px; }

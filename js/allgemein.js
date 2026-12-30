@@ -178,7 +178,6 @@ Wie hieß die Geheimpolizei der DDR? | Stasi | Gestapo | KGB | Securitate | Kurz
 Welches Schiff der Schweden sank 1628 schon auf der ersten Fahrt? | Vasa | Kronan | Mars | Amalthea | Heute steht es in Stockholm im Museum.
 In welchem Land war um 1900 der „Boxeraufstand“? | China | Indien | Japan | Korea | Acht Staaten schickten Soldaten.
 # HIS 20
-Welcher Herrscher ließ die Terrakotta-Armee bauen? | Qin Shihuangdi | Kublai Khan | Han Wudi | Pu Yi | Kaiser Yongle | Sun Yat-sen | Es sind rund 8000 Soldaten.
 Welche Stadt war nach Wien ab 1583 für einige Zeit Residenz der Habsburger Kaiser? | Prag | Graz | Innsbruck | Linz | Pressburg | Budapest | Rudolf II. zog dorthin.
 # KUL 1
 Welches Instrument schlägt man mit zwei Stöcken? | Trommel | Harfe | Flöte | Orgel | Die Stöcke heißen Sticks.
