@@ -1,8 +1,8 @@
 /* Stiegenjagd – die 3D-Neontreppe (three.js)
    Fast alles leuchtet selbst, es braucht also kaum Licht und bleibt schnell.
    Alles ist auf wenige Zeichenaufrufe zusammengefasst, damit es am Handy flüssig bleibt. */
-import * as T from '../lib/three.min.js?v=20261231b';
-import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261231b';
+import * as T from '../lib/three.min.js?v=20261231c';
+import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261231c';
 
 const INNEN = 2.7, AUSSEN = 5, WAND = 5.05, PRO_RUNDE = 20, HOCH = .36, SCHRITT = Math.PI * 2 / PRO_RUNDE, MITTE = (INNEN + AUSSEN) / 2;
 const FIGUR = ['#ff3d6e', '#16c8ff', '#d0ff2b', '#ff9b21', '#b98aff'];
@@ -21,9 +21,22 @@ const B = {
     this.haus = new T.Group(); s.add(this.haus); [0, 1, 2, 3, 4].forEach(i => this.figuren.push(this.figurBauen(i))); this.extrasBauen(); this.figurArt(0, 0); this.figurArt(1, 1); this.figurArt(2, 2); this.figurArt(3, 3); this.figurArt(4, 4);
     this.zielSchilder = [1, 3, 5, 10].map(n => { const sp = new T.Sprite(new T.SpriteMaterial({ map: this.schildText(String(n), '#12062a', '#ffd23f', 128), depthTest: false, transparent: true })); sp.scale.set(.62, .62, 1); sp.visible = false; sp.renderOrder = 5; s.add(sp); return sp; });
     addEventListener('resize', () => this.groesse()); this.groesse(); this.weltNr = 1; this.aufbauen(68, [6, 14, 35, 45, 56], {});
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.verloren = true; }); canvas.addEventListener('webglcontextrestored', () => { this.verloren = false; });
+    this.lauschen(canvas);
     let vor = 0; const lauf = t => { requestAnimationFrame(lauf); if (this.pausiert || this.verloren || document.hidden) { vor = 0; return; } const dt = vor ? t - vor : 16; if (dt < (this.sparsam ? (this.langsam && !this.bewegt ? 250 : 30) : (this.langsam && !this.bewegt) ? 30 : 14)) return; vor = t; this.bild(Math.min(dt, 100) / 1000, dt); }; requestAnimationFrame(lauf); return true;
   },
+  // Handys nehmen der 3D-Grafik manchmal den Speicher weg, oft ohne ihn zurückzugeben. Dann gibt es eine neue Leinwand mit derselben Szene
+  lauschen(c) {
+    c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (c === this.c) this.verlust(); });
+    c.addEventListener('webglcontextrestored', () => { if (c !== this.c) return; this.verloren = false; document.body.classList.remove('ohne3d'); });
+  },
+  verlust() { if (this.verloren) return; this.verloren = true; document.body.classList.add('ohne3d'); clearTimeout(this.rettT); this.rettT = setTimeout(() => { if (this.verloren && !document.hidden) this.neuAufbauen(); }, 1200); },
+  neuAufbauen() {
+    this.versuche = (this.versuche || 0) + 1; if (this.versuche > 4) { this.nie = true; this.ok = false; document.body.classList.add('ohne3d'); return; }
+    const alt = this.c, c = alt.cloneNode(false), r = this.r; alt.replaceWith(c); this.c = c; try { r.dispose(); r.forceContextLoss(); } catch (e) { }
+    try { this.r = new T.WebGLRenderer({ canvas: c, antialias: false, powerPreference: 'default', alpha: false }); } catch (e) { this.verloren = true; clearTimeout(this.rettT); this.rettT = setTimeout(() => this.neuAufbauen(), 4000); return; }
+    this.r.outputColorSpace = T.SRGBColorSpace; this.lauschen(c); this.ok = true; this.verloren = false; const b = this.beiSparen; this.beiSparen = null; this.sparen(true); this.beiSparen = b; /* sparsamer weiter, aber nicht dauerhaft gemerkt */ document.body.classList.remove('ohne3d');
+  },
+  nachsehen() { if (document.hidden || this.nie || !this.r) return; if (this.verloren) return this.neuAufbauen(); if (this.ok && this.r.getContext().isContextLost()) this.verlust(); },
   sparen(an) { // Sparmodus für schwächere Handys: halbe Bildrate, keine Strahlen, weniger Funken
     this.sparsam = an; this.zaeh = 0; if (an) this.dpr = Math.min(this.dpr, .8); else this.dpr = Math.min(window.devicePixelRatio || 1, 1.75); document.body.classList.toggle('sparsam', !!an); if (this.ok) this.groesse(); this.beiSparen && this.beiSparen(an);
   },
@@ -232,6 +245,7 @@ const B = {
 };
 // Geht in der 3D-Welt etwas schief (Handy ohne Grafikspeicher oder ohne WebGL), darf das Spiel nie hängen: Dann läuft es ohne 3D weiter
 Object.keys(B).filter(k => typeof B[k] === 'function' && k !== 'init').forEach(k => { const f = B[k]; B[k] = function (...a) { try { return f.apply(this, a); } catch (e) { if (this.ok) { console.warn('3D aus:', k, e); this.ok = false; document.body.classList.add('ohne3d'); } return k === 'bewege' ? Promise.resolve() : undefined; } }; });
+document.addEventListener('visibilitychange', () => setTimeout(() => B.nachsehen(), 400)); setInterval(() => B.nachsehen(), 5000);
 addEventListener('pagehide', e => { if (e.persisted || !B.r) return; try { B.ok = false; B.r.dispose(); B.r.forceContextLoss(); B.wt.forEach(t => { if (t && t.image) t.image.width = t.image.height = 1; }); if (B.atlas) B.atlas.width = B.atlas.height = 1; } catch (x) { } }); // beim Neuladen alles freigeben
 B.WELT = WELT; window.Buehne = B;
 export default B;

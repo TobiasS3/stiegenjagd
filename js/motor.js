@@ -78,7 +78,7 @@ class Motor {
     this.geaendert();
   }
   spieler(s) { return { level: s.level || 1, id: s.id, name: String(s.name || 'Gast').slice(0, 14), da: true, bereit: false, pos: 0, steine: [], joker: { fifty: 1, doppelt: 1 }, zurueck: 3, zehner: ZEHNER_MAX, serie: 0, rad: 0, welt: 0, risiko: false, geoprofi: !!s.geoprofi, figur: s.figur ?? null, siege: s.siege || 0, raus: false, dinge: [], gestossen: null, radDoppel: false, chance: 0, fluch: null, st: { ok: 0, nein: 0, klau: 0, bonus: 0, best: 0, kat: {} } }; }
-  geaendert() { this.S.rev++; this.melden(this.S); }
+  geaendert() { const S = this.S; if (S.wunsch && (S.phase === 'ende' || S.phase === 'lobby')) S.wunsch = false; if (S.wunsch && !S.pause && this.pausePasst()) { S.wunsch = false; S.pause = { wer: 0, hand: true, seit: this.jetzt() }; } this.S.rev++; this.melden(this.S); }
   // ---------- Wer spielt mit ----------
   get aktiv() { return this.S.sp.map((_, i) => i).filter(i => !this.S.sp[i].raus); }
   andere(i) { return this.aktiv.filter(x => x !== i); }
@@ -111,11 +111,17 @@ class Motor {
     }
     S.sp[i].da = true; S.sp[i].raus = false; (s.benutzt || []).forEach(id => this.merken(id)); this.pauseWeg(); this.geaendert(); return 'ok';
   }
-  weg(i) { const S = this.S; if (!S.sp[i] || !S.sp[i].da) return; S.sp[i].da = false; if (S.phase === 'lobby') { S.sp[i].bereit = false; } else if (S.phase !== 'ende' && !S.pause && !S.sp[i].raus) S.pause = { wer: i, seit: this.jetzt() }; this.geaendert(); }
+  weg(i) { const S = this.S; if (!S.sp[i] || !S.sp[i].da) return; S.sp[i].da = false; if (S.phase === 'lobby') { S.sp[i].bereit = false; } else if (S.phase !== 'ende' && !S.sp[i].raus) { if (!S.pause) S.pause = { wer: i, seit: this.jetzt() }; else if (S.pause.hand && S.sp[S.pause.wer].da) S.pause.wer = i; } this.geaendert(); }
   wiederDa(i) { const S = this.S; if (!S.sp[i] || S.sp[i].da) return; S.sp[i].da = true; S.sp[i].raus = false; this.pauseWeg(); this.geaendert(); }
-  pauseWeg() { const S = this.S; if (!S.pause) return; const fehlt = this.aktiv.find(i => !S.sp[i].da); if (fehlt !== undefined) { S.pause.wer = fehlt; return; } this.schieben(this.jetzt() - S.pause.seit); S.pause = null; }
+  pauseWeg() { const S = this.S; if (!S.pause) return; const fehlt = this.aktiv.find(i => !S.sp[i].da); if (fehlt !== undefined) { S.pause.wer = fehlt; return; } if (S.pause.hand) { S.pause.wer = 0; return; } this.schieben(this.jetzt() - S.pause.seit); S.pause = null; }
+  // Pause vom Host. Mitten in einer Minispiel-Runde laufen Uhren auf den Handys, dann kommt sie gleich danach
+  pausePasst() { const S = this.S; return !['lobby', 'ende', 'spannung', 'zug'].includes(S.phase) && !(S.phase === 'bonus' && !S.bonus.zeig); }
+  handPause(an) {
+    const S = this.S; if (!an) { S.wunsch = false; if (S.pause) { S.pause.hand = false; this.pauseWeg(); } return; } if (S.phase === 'lobby' || S.phase === 'ende') return;
+    if (S.pause) S.pause.hand = true; else if (this.pausePasst()) S.pause = { wer: 0, hand: true, seit: this.jetzt() }; else S.wunsch = true;
+  }
   ohne(i) { // ab drei Spielern: ohne den fehlenden Spieler weitermachen. Kommt er zurück, spielt er wieder mit
-    const S = this.S; if (!S.pause || this.aktiv.length < 3 || !S.sp[i] || S.sp[i].da || S.sp[i].raus) return; S.sp[i].raus = true; this.pauseWeg(); if (S.phase === 'ende' || S.phase === 'lobby') return; S.bonus = null; S.q = null; S.wahl = null; this.nachZug();
+    const S = this.S; if (!S.pause || this.aktiv.length < 3 || !S.sp[i] || S.sp[i].da || S.sp[i].raus) return; S.sp[i].raus = true; this.pauseWeg(); if (S.pause) S.pause.seit = this.jetzt(); if (S.phase === 'ende' || S.phase === 'lobby') return; S.bonus = null; S.q = null; S.wahl = null; this.nachZug();
   }
   schieben(d) { const S = this.S; if (S.ende) { S.ende += d; S.start += d; } if (S.bonus && S.bonus.bis) S.bonus.bis = S.bonus.bis.map(x => x ? x + d : x); }
   merken(id) { const b = this.P.benutzt, i = b.indexOf(id); if (i >= 0) b.splice(i, 1); b.push(id); }
@@ -197,6 +203,7 @@ class Motor {
       return;
     }
     if (m.t === 'ohne' && i === 0) { this.ohne(m.wer); return this.geaendert(); }
+    if (m.t === 'pause' && i === 0) { this.handPause(!!m.an); return this.geaendert(); }
     if (S.pause || S.sp[i].raus) return;
     if (m.zug !== undefined && m.zug !== S.zugNr) return; // verspätete Nachricht aus altem Zug
     const dran = i === S.dran;
