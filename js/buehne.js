@@ -1,8 +1,8 @@
 /* Stiegenjagd – die 3D-Neontreppe (three.js)
    Fast alles leuchtet selbst, es braucht also kaum Licht und bleibt schnell.
    Alles ist auf wenige Zeichenaufrufe zusammengefasst, damit es am Handy flüssig bleibt. */
-import * as T from '../lib/three.min.js?v=20261230b';
-import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261230b';
+import * as T from '../lib/three.min.js?v=20261231a';
+import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261231a';
 
 const INNEN = 2.7, AUSSEN = 5, WAND = 5.05, PRO_RUNDE = 20, HOCH = .36, SCHRITT = Math.PI * 2 / PRO_RUNDE, MITTE = (INNEN + AUSSEN) / 2;
 const FIGUR = ['#ff3d6e', '#16c8ff', '#d0ff2b', '#ff9b21', '#b98aff'];
@@ -63,9 +63,9 @@ const B = {
   },
   symbolAn(p, art) { const s = new T.Sprite(new T.SpriteMaterial({ map: this.symbolBild(art), transparent: true, depthWrite: false })); s.scale.set(.62, .62, 1); s.position.copy(this.ort(p, AUSSEN - .55)).y += .85; s.userData = { y: s.position.y, behalten: true }; this.haus.add(s); this.spBild[p] = s; },
 
-  aufbauen(n, tore, spezial) {
-    if (WELT.length !== tore.length + 1) { weltenOrdnen(tore.length); (this.wt || []).forEach((t, k) => { if (t && k > 2) { t.dispose(); this.wt[k] = null; } }); if (this.weltNr >= WELT.length) this.weltNr = 1; }
-    this.tore = tore; if (!this.ok) { this.n = n; return; } const key = n + '|' + tore; if (this.key === key) return this.spezial(spezial); this.key = key; this.n = n; this.tore = tore;
+  aufbauen(n, tore, spezial, htl = false) {
+    if (WELT.length !== tore.length + 1 || this.htl !== htl) { this.htl = htl; weltenOrdnen(tore.length, htl); (this.wt || []).forEach((t, k) => { if (t && k > 1) { t.dispose(); this.wt[k] = null; } }); if (this.weltNr >= WELT.length) this.weltNr = 1; }
+    this.tore = tore; if (!this.ok) { this.n = n; return; } const key = n + '|' + tore + htl; if (this.key === key) return this.spezial(spezial); this.key = key; this.n = n; this.tore = tore;
     this.haus.traverse(o => { o.geometry && !o.isSprite && o.geometry.dispose(); if (o.material) { o.material.map && !o.userData.behalten && o.material.map.dispose(); o.material.dispose(); } }); this.haus.clear(); const H = this.haus;
     this.sp = {}; this.spBild = {}; this.spKey = '{}'; this.ah = n > 72 ? 2048 : 1024; /* lange Stiegen brauchen ein höheres Bild */ this.zh = Math.floor(this.ah / Math.max(6, Math.ceil((n + 1) / 6)));
     if (this.atlas) this.atlas.width = this.atlas.height = 1; /* altes Bild freigeben, Handys haben wenig Platz dafür */
