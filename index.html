@@ -13,7 +13,7 @@
 <meta property="og:description" content="Die Neon-Quizshow für zwei. Link antippen und los.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261229c">
+<link rel="stylesheet" href="css/style.css?v=20261230a">
 </head>
 <body>
 <canvas id="buehne" aria-hidden="true"></canvas>
@@ -34,7 +34,7 @@
 (function () {
   var fehler = '', an = false;
   function leer() { var a = document.getElementById('app'), t = document.getElementById('tafel'), h = document.getElementById('hud'); return !(a && a.innerHTML.trim()) && (!t || t.hidden) && (!h || h.hidden); }
-  function frisch() { var l = [].map.call(document.querySelectorAll('script[src],link[rel=stylesheet]'), function (e) { return e.src || e.href; }); ['app', 'buehne', 'welten', 'arcade'].forEach(function (n) { l.push('js/' + n + '.js?v=20261229c'); }); l.push(location.href); Promise.all(l.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () { }); })).then(function () { location.reload(); }); setTimeout(function () { location.reload(); }, 12000); }
+  function frisch() { var l = [].map.call(document.querySelectorAll('script[src],link[rel=stylesheet]'), function (e) { return e.src || e.href; }); ['app', 'buehne', 'welten', 'arcade'].forEach(function (n) { l.push('js/' + n + '.js?v=20261230a'); }); l.push(location.href); Promise.all(l.map(function (u) { return fetch(u, { cache: 'reload' }).catch(function () { }); })).then(function () { location.reload(); }); setTimeout(function () { location.reload(); }, 12000); }
   function retten(sicher) {
     if (an || (sicher !== true && !leer())) return; an = true; var mal = 0; try { mal = +sessionStorage.sjrettung || 0; sessionStorage.sjrettung = mal + 1; } catch (e) { mal = 1; }
     var d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99;display:grid;place-content:center;gap:16px;padding:28px;text-align:center;background:#12062a;color:#fff;font:600 18px/1.4 system-ui,sans-serif'; d.innerHTML = '<p style="font-size:24px;font-weight:800">Das Spiel startet gerade nicht</p><p>' + (mal ? 'Tipp auf den Knopf, dann hole ich alles neu.' : 'Ich hole alles neu, einen Moment …') + '</p>' + (mal ? '<button style="padding:16px;border-radius:18px;background:#ffd23f;color:#2a1200;font:800 20px system-ui">Neu laden</button>' : '') + '<small style="opacity:.7"></small>'; d.querySelector('small').textContent = fehler; document.body.appendChild(d);
@@ -46,25 +46,25 @@
 })();
 </script>
 <script src="lib/mqtt.min.js"></script>
-<script src="js/fragen.js?v=20261229c"></script>
-<script src="js/bilder.js?v=20261229c"></script>
-<script src="js/geo.js?v=20261229c"></script>
-<script src="js/bonus.js?v=20261229c"></script>
-<script src="js/schnapp.js?v=20261229c"></script>
-<script src="js/geoprofi.js?v=20261229c"></script>
-<script src="js/htl.js?v=20261229c"></script>
-<script src="js/htl2.js?v=20261229c"></script>
-<script src="js/mehr.js?v=20261229c"></script>
-<script src="js/filme.js?v=20261229c"></script>
-<script src="js/netz-marken.js?v=20261229c"></script>
-<script src="js/essen.js?v=20261229c"></script>
-<script src="js/katalog.js?v=20261229c"></script>
-<script src="js/greif.js?v=20261229c"></script>
-<script src="js/spiele.js?v=20261229c"></script>
-<script src="js/motor.js?v=20261229c"></script>
-<script src="js/netz.js?v=20261229c"></script>
-<script src="js/ton.js?v=20261229c"></script>
-<script type="module" src="js/buehne.js?v=20261229c"></script>
-<script type="module" src="js/app.js?v=20261229c"></script>
+<script src="js/fragen.js?v=20261230a"></script>
+<script src="js/bilder.js?v=20261230a"></script>
+<script src="js/geo.js?v=20261230a"></script>
+<script src="js/bonus.js?v=20261230a"></script>
+<script src="js/schnapp.js?v=20261230a"></script>
+<script src="js/geoprofi.js?v=20261230a"></script>
+<script src="js/htl.js?v=20261230a"></script>
+<script src="js/htl2.js?v=20261230a"></script>
+<script src="js/mehr.js?v=20261230a"></script>
+<script src="js/filme.js?v=20261230a"></script>
+<script src="js/netz-marken.js?v=20261230a"></script>
+<script src="js/essen.js?v=20261230a"></script>
+<script src="js/katalog.js?v=20261230a"></script>
+<script src="js/greif.js?v=20261230a"></script>
+<script src="js/spiele.js?v=20261230a"></script>
+<script src="js/motor.js?v=20261230a"></script>
+<script src="js/netz.js?v=20261230a"></script>
+<script src="js/ton.js?v=20261230a"></script>
+<script type="module" src="js/buehne.js?v=20261230a"></script>
+<script type="module" src="js/app.js?v=20261230a"></script>
 </body>
 </html>

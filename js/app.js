@@ -1,6 +1,6 @@
 /* Stiegenjagd – Oberfläche: zeigt immer genau den Spielstand an, den der Host verschickt */
-import Buehne from './buehne.js?v=20261229c';
-import arcade from './arcade.js?v=20261229c';
+import Buehne from './buehne.js?v=20261230a';
+import arcade from './arcade.js?v=20261230a';
 
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const esc = t => String(t).replace(/[&<>"']/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]));
@@ -12,7 +12,7 @@ const G = { rolle: null, ich: 0, S: null, motor: null, versatz: 0, hostDa: 0, id
 const PLAETZE = [0, 1, 2, 3, 4], aktive = S => PLAETZE.filter(i => S.sp[i] && !S.sp[i].raus), anzahlKlasse = n => (n > 2 ? ' drei' : '') + (n > 3 ? ' vier' : '') + (n > 4 ? ' fuenf' : ''), andere = (S, i) => aktive(S).filter(x => x !== i), mehrere = S => aktive(S).length > 2;
 const liste = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1], namen = (S, l) => liste(l.map(i => S.sp[i].name)), warteAuf = (S, fertig) => `Warte auf ${namen(S, andere(S, G.ich).filter(i => !fertig || !fertig[i])) || 'die anderen'}`;
 const vorne = S => aktive(S).sort((a, b) => S.sp[b].pos - S.sp[a].pos)[0];
-speicher.setz('id', G.id); if (Netz.local) G.id = sessionStorage.sjid || (sessionStorage.sjid = Netz.zufallsId());
+speicher.setz('id', G.id); if (Netz.local || Netz.tab) G.id = sessionStorage.sjid || (sessionStorage.sjid = Netz.zufallsId());
 const jetzt = () => Date.now() + G.versatz;
 const vib = m => { try { Ton.an.effekte && navigator.vibrate && navigator.vibrate(m); } catch (e) { } };
 
@@ -168,7 +168,7 @@ const dingBild = d => `<svg class="ding" viewBox="0 0 24 24" aria-hidden="true">
 const POLDI = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 100c2-20 18-28 44-28s42 8 44 28z" fill="#e01fa0"/><path d="M34 74l16 26 16-26-6-3H40z" fill="#fff"/><path d="M34 74l-8 8 18 18h6zM66 74l8 8-18 18h-6z" fill="#8a0a6b"/><path d="M50 80l-12-6v12zM50 80l12-6v12z" fill="#ffd23f"/><circle cx="50" cy="80" r="3.5" fill="#ffb70f"/><g fill="#ffd6f5"><path d="M18 88l1.5 3.5 3.5 1.5-3.5 1.5L18 98l-1.5-3.5L13 93l3.5-1.5zM82 86l1.5 3.5 3.5 1.5-3.5 1.5L82 96l-1.5-3.5L77 91l3.5-1.5z"/></g><rect x="41" y="60" width="18" height="16" rx="8" fill="#e8ab7c"/><ellipse cx="50" cy="46" rx="23" ry="25" fill="#ffcfa3"/><circle cx="27" cy="48" r="5" fill="#ffcfa3"/><circle cx="73" cy="48" r="5" fill="#ffcfa3"/><path d="M25 42C17 14 38 6 54 8c16-4 28 12 21 34-2-9-6-13-11-15-12 4-26 3-33 1-4 4-5 8-6 14z" fill="#3a1a78"/><path d="M36 14c8-6 22-7 30 1-9-2-20-2-30-1z" fill="#7a4be0"/><path d="M26 41h48l-2 9c-1 5-5 7-10 7-6 0-9-4-10-9h-4c-1 5-4 9-10 9-5 0-9-2-10-7z" fill="#120530"/><path d="M31 44h8l-5 9zM57 44h8l-5 9z" fill="#21e6ff"/><ellipse class="mund" cx="50" cy="65" rx="8" ry="4.5" fill="#7d1a3a"/><path d="M42.5 63.5h15v2.5h-15z" fill="#fff"/><ellipse cx="50" cy="57" rx="4.5" ry="3.5" fill="#f0a883"/></svg>`;
 function startSeite(fehler) {
   G.rolle = null; G.S = null; G.key = ''; hud.hidden = tafel.hidden = blase.hidden = true; Buehne.pausiert = false; Buehne.langsam = false; Buehne.blick('lobby'); Buehne.rand(0, 0, 0, 0); PLAETZE.forEach(i => Buehne.spieler(i, null)); Ton.musik('lobby');
-  const code = (ADRESSE.get('raum') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), name = speicher.hol('name') || '', alt = hostStand(code || null), weiter = !!alt; /* auch über den eigenen Link kommt der Host wieder als Host hinein */
+  const code = (ADRESSE.get('raum') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4), name = speicher.hol('name') || '', alt = Netz.tab ? null : hostStand(code || null), weiter = !!alt; /* auch über den eigenen Link kommt der Host wieder als Host hinein */
   const g = speicher.hol('gast'), zurueck = code && g && g.code === code && Date.now() - g.wann < 3 * 3600e3;
   app.innerHTML = `<div class="start"><h1 class="titel"><span>Stiegen</span><span>jagd</span></h1><p class="unter">${weiter && code ? 'Das ist deine eigene Lobby. Geh wieder hinein!' : code ? 'Du bist eingeladen. Name rein und mitspielen!' : 'Sieben Welten, eine Treppe, zwei bis fünf Spieler. Wer zuerst oben ist, gewinnt.'}</p>
   <div class="schild stapel">${fehler ? `<p class="fehler">${esc(fehler)}</p>` : ''}<label class="feld">Dein Name<input id="name" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" value="${esc(name)}" placeholder="zum Beispiel Tobi"></label>

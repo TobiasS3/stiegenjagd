@@ -4,7 +4,9 @@
    ?local  -> Testmodus im selben Browser (zwei Tabs), ohne Internet */
 const ADRESSE = new URLSearchParams(location.search);
 const Netz = {
-  SERVER: ADRESSE.has('server') && /^wss?:\/\/(localhost|127\.0\.0\.1)/.test(ADRESSE.get('server')) ? ADRESSE.get('server').split(',').map(u => ({ u })) : [{ u: 'wss://broker.emqx.io:8084/mqtt' }, { u: 'wss://broker.hivemq.com:8884/mqtt' }, { u: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public', langsam: true } /* langsam, aber der einzige über den normalen Port 443 */],
+  SERVER: ADRESSE.has('server') && /^wss?:\/\/(localhost|127\.0\.0\.1)/.test(ADRESSE.get('server')) ? ADRESSE.get('server').split(',').map(u => ({ u })) : [{ u: 'wss://broker.emqx.io:8084/mqtt' }, { u: 'wss://broker.hivemq.com:8884/mqtt' }, { u: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public', langsam: true }, { u: 'wss://mqtt.eclipseprojects.io:443/mqtt', langsam: true }, { u: 'wss://test.mosquitto.org:8081/mqtt', langsam: true }] /* die langsamen sind Reserve, zwei davon laufen über den normalen Port 443, den kein WLAN sperrt */,
+  // mehrere Tabs im selben Browser als verschiedene Spieler: ?tab
+  tab: ADRESSE.has('tab'),
   THEMA: 'stiegenjagd-tobiass3/v1/', local: ADRESSE.has('local'), code: '', host: false, ich: '', verb: [], bc: null, gesehen: new Set(), nr: 0, lauf: Math.random().toString(36).slice(2, 9), /* bei jedem Neuladen neu, sonst gelten neue Nachrichten als schon gesehen */ beiNachricht: null, beiStatus: null,
   codeMachen() { const L = 'ABCDEFGHJKLMNPRSTUVWXYZ'; let c = ''; for (let i = 0; i < 4; i++) c += L[Math.floor(Math.random() * L.length)]; return c; },
   zufallsId() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3); },
