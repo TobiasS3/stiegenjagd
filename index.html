@@ -13,12 +13,12 @@
 <meta property="og:description" content="Die Neon-Quizshow für zwei bis fünf. Link antippen und los.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="style" href="css/style.css?v=20261231e">
+<link rel="preload" as="style" href="css/style.css?v=20261231f">
 <style>html,body{background:#0b0420}#lader{position:fixed;inset:0;z-index:98;display:grid;place-content:center;justify-items:center;gap:18px;padding:28px;text-align:center;background:radial-gradient(circle at 50% 38%,#43128a,#12062a 62%);color:#fff;font:600 17px/1.4 system-ui,sans-serif}#lader b{font-size:34px;font-weight:900;letter-spacing:-.5px}#lader .st{display:flex;align-items:flex-end;gap:7px;height:74px}#lader .st i{width:26px;border-radius:7px;background:#21e6ff;animation:lad 1.1s infinite;transform-origin:bottom}#lader .st i:nth-child(1){height:22px;background:#ff9b21}#lader .st i:nth-child(2){height:38px;background:#ff2fd0;animation-delay:.12s}#lader .st i:nth-child(3){height:54px;background:#2bff88;animation-delay:.24s}#lader .st i:nth-child(4){height:70px;background:#ffd23f;animation-delay:.36s}@keyframes lad{0%,60%,100%{transform:none;opacity:.55}25%{transform:scaleY(1.14);opacity:1}}#lader .ba{width:210px;height:8px;border-radius:9px;background:#ffffff2b;overflow:hidden}#lader .ba i{display:block;height:100%;width:100%;background:#ffd23f;transform:scaleX(.04);transform-origin:left;transition:transform .3s}#lader button{padding:15px 26px;border:0;border-radius:18px;background:#ffd23f;color:#2a1200;font:800 18px system-ui}#lader small{opacity:.7}</style>
 </head>
 <body>
 <div id="lader" role="status"><b>Stiegenjagd</b><div class="st" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="ba"><i></i></div><p>Lädt …</p></div>
-<link rel="stylesheet" href="css/style.css?v=20261231e">
+<link rel="stylesheet" href="css/style.css?v=20261231f">
 <canvas id="buehne" aria-hidden="true"></canvas>
 <div id="hud" hidden></div>
 <button id="mehr" class="rund" aria-label="Ton und Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
@@ -42,7 +42,7 @@
   addEventListener('load', function (e) { if (!fertig && e.target && e.target.tagName === 'SCRIPT') { da++; balken(); } }, true);
   function knopf() { if (!L || L.querySelector('button')) return; var b = document.createElement('button'); b.textContent = 'Neu laden'; b.onclick = function () { b.disabled = true; text('Ich hole alles neu …'); frisch(); }; L.appendChild(b); }
   function frisch() {
-    var l = [].map.call(document.querySelectorAll('script[src],link[rel=stylesheet]'), function (e) { return e.src || e.href; }), weg = false, los = function () { if (!weg) { weg = true; location.reload(); } }; ['app', 'buehne', 'welten', 'arcade'].forEach(function (n) { l.push('js/' + n + '.js?v=20261231e'); }); l.push('lib/three.min.js?v=20261231e'); l.push(location.href); da = 0; ANZ = l.length; balken();
+    var l = [].map.call(document.querySelectorAll('script[src],link[rel=stylesheet]'), function (e) { return e.src || e.href; }), weg = false, los = function () { if (!weg) { weg = true; location.reload(); } }; ['app', 'buehne', 'welten', 'arcade'].forEach(function (n) { l.push('js/' + n + '.js?v=20261231f'); }); l.push('lib/three.min.js?v=20261231f'); l.push(location.href); da = 0; ANZ = l.length; balken();
     Promise.all(l.map(function (u) { return fetch(u, { cache: 'reload' }).then(function () { da++; balken(); }).catch(function () { }); })).then(los); setTimeout(los, 45000);
   }
   function retten() {
@@ -56,26 +56,26 @@
 })();
 </script>
 <script src="lib/mqtt.min.js"></script>
-<script src="js/fragen.js?v=20261231e"></script>
-<script src="js/bilder.js?v=20261231e"></script>
-<script src="js/geo.js?v=20261231e"></script>
-<script src="js/bonus.js?v=20261231e"></script>
-<script src="js/schnapp.js?v=20261231e"></script>
-<script src="js/geoprofi.js?v=20261231e"></script>
-<script src="js/htl.js?v=20261231e"></script>
-<script src="js/htl2.js?v=20261231e"></script>
-<script src="js/mehr.js?v=20261231e"></script>
-<script src="js/filme.js?v=20261231e"></script>
-<script src="js/netz-marken.js?v=20261231e"></script>
-<script src="js/essen.js?v=20261231e"></script>
-<script src="js/allgemein.js?v=20261231e"></script>
-<script src="js/katalog.js?v=20261231e"></script>
-<script src="js/greif.js?v=20261231e"></script>
-<script src="js/spiele.js?v=20261231e"></script>
-<script src="js/motor.js?v=20261231e"></script>
-<script src="js/netz.js?v=20261231e"></script>
-<script src="js/ton.js?v=20261231e"></script>
-<script type="module" src="js/buehne.js?v=20261231e"></script>
-<script type="module" src="js/app.js?v=20261231e"></script>
+<script src="js/fragen.js?v=20261231f"></script>
+<script src="js/bilder.js?v=20261231f"></script>
+<script src="js/geo.js?v=20261231f"></script>
+<script src="js/bonus.js?v=20261231f"></script>
+<script src="js/schnapp.js?v=20261231f"></script>
+<script src="js/geoprofi.js?v=20261231f"></script>
+<script src="js/htl.js?v=20261231f"></script>
+<script src="js/htl2.js?v=20261231f"></script>
+<script src="js/mehr.js?v=20261231f"></script>
+<script src="js/filme.js?v=20261231f"></script>
+<script src="js/netz-marken.js?v=20261231f"></script>
+<script src="js/essen.js?v=20261231f"></script>
+<script src="js/allgemein.js?v=20261231f"></script>
+<script src="js/katalog.js?v=20261231f"></script>
+<script src="js/greif.js?v=20261231f"></script>
+<script src="js/spiele.js?v=20261231f"></script>
+<script src="js/motor.js?v=20261231f"></script>
+<script src="js/netz.js?v=20261231f"></script>
+<script src="js/ton.js?v=20261231f"></script>
+<script type="module" src="js/buehne.js?v=20261231f"></script>
+<script type="module" src="js/app.js?v=20261231f"></script>
 </body>
 </html>

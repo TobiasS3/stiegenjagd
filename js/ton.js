@@ -44,10 +44,11 @@ const Ton = {
   },
   async musik(name) {
     this.soll = name; if (!this.ctx) return; if (this.laeuft && this.laeuft.name === name) return;
-    const c = this.ctx, alt = this.laeuft; this.laeuft = null; if (alt) { alt.g.gain.setTargetAtTime(0, c.currentTime, .35); try { alt.s.stop(c.currentTime + 2); } catch (e) { } }
+    const c = this.ctx, alt = this.laeuft; this.laeuft = null; if (alt) { const g = alt.g.gain, v = g.value; g.cancelScheduledValues(0); g.setValueAtTime(v, c.currentTime); g.linearRampToValueAtTime(0, c.currentTime + .4); try { alt.s.stop(c.currentTime + .45); } catch (e) { } } /* altes Stück ganz weg, bevor das neue laut ist */
     if (!name) return; let p; try { p = await this.laden(name); } catch (e) { return; } if (this.soll !== name || (this.laeuft && this.laeuft.name === name)) return;
     const s = c.createBufferSource(); s.buffer = p; s.loop = true; const L = 8 * 4 * 60 / this.TEMPO[name]; s.loopStart = .3; s.loopEnd = .3 + L; const g = c.createGain(); g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(1, c.currentTime + .7); s.connect(g); g.connect(this.mGain); s.start(0, .3); this.laeuft = { name, s, g };
   },
+  schlafen() { if (this.ctx) this.ctx.suspend().catch(() => { }); }, // im Hintergrund still, sonst spielen zwei offene Tabs gleichzeitig
   leiser(an) { if (this.ctx && this.an.musik) this.mGain.gain.setTargetAtTime(an ? .2 : .5, this.ctx.currentTime, .15); },
 
   // ---------- Geräusche ----------
