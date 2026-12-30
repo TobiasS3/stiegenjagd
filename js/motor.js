@@ -146,7 +146,7 @@ class Motor {
 
   // ---------- Fragen auswählen ----------
   sucheFrage(kat, topf, auch = [], nurText) {
-    let vorrat = topf.flatMap(t => NACH_KAT[kat][t]); if (nurText) vorrat = vorrat.filter(id => KATALOG[id].art === 'text');
+    const lager = l => l.flatMap(t => NACH_KAT[kat][t]).filter(id => !nurText || KATALOG[id].art === 'text'), vorrat = lager(topf).length ? lager(topf) : lager([5, 3, 10, 1]); /* Schulfächer haben zum Beispiel keine 10er */
     const kaputt = new Set(this.P.kaputt), spiel = new Set(this.P.spiel), ohne = new Set(this.S.opt.htl ? [] : TECHNIK), alle = vorrat.filter(id => !ohne.has(KATALOG[id].frage) && !kaputt.has(id) && !spiel.has(id) && !auch.includes(id));
     const alt = this.P.benutzt, benutzt = new Set(alt), gleich = new Set(this.P.spiel.concat(auch).map(id => KATALOG[id] && KATALOG[id].opt[0]));
     let pool = alle.filter(id => !benutzt.has(id) && !gleich.has(KATALOG[id].opt[0]));

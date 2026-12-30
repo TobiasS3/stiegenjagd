@@ -493,4 +493,4 @@ dialog { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; } dial
 #decke.dicht { background: radial-gradient(circle at 50% 40%, #43128a, #12062a 65%); }
 /* Ohne 3D: eine gemalte Stiege in der Farbe der Welt statt leerem Blau */
 body.ohne3d #buehne { visibility: hidden; }
-body.ohne3d::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, transparent 30%, #0b0420 96%), repeating-linear-gradient(155deg, transparent 0 46px, var(--wa, #ff2fd0) 46px 50px, #ffffff10 50px 74px), radial-gradient(circle at 50% 30%, var(--wa, #7a2bff), #1a0740 70%); opacity: .75; }
+body.ohne3d::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, transparent 30%, #0b0420 96%), radial-gradient(circle at 50% 30%, var(--wa, #7a2bff), #1a0740 70%); opacity: .75; }

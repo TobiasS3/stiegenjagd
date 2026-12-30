@@ -1,8 +1,8 @@
 /* Stiegenjagd – die 3D-Neontreppe (three.js)
    Fast alles leuchtet selbst, es braucht also kaum Licht und bleibt schnell.
    Alles ist auf wenige Zeichenaufrufe zusammengefasst, damit es am Handy flüssig bleibt. */
-import * as T from '../lib/three.min.js?v=20261231c';
-import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261231c';
+import * as T from '../lib/three.min.js?v=20261231e';
+import { WELT, wandbild, neon, weltenOrdnen } from './welten.js?v=20261231e';
 
 const INNEN = 2.7, AUSSEN = 5, WAND = 5.05, PRO_RUNDE = 20, HOCH = .36, SCHRITT = Math.PI * 2 / PRO_RUNDE, MITTE = (INNEN + AUSSEN) / 2;
 const FIGUR = ['#ff3d6e', '#16c8ff', '#d0ff2b', '#ff9b21', '#b98aff'];
@@ -22,7 +22,7 @@ const B = {
     this.zielSchilder = [1, 3, 5, 10].map(n => { const sp = new T.Sprite(new T.SpriteMaterial({ map: this.schildText(String(n), '#12062a', '#ffd23f', 128), depthTest: false, transparent: true })); sp.scale.set(.62, .62, 1); sp.visible = false; sp.renderOrder = 5; s.add(sp); return sp; });
     addEventListener('resize', () => this.groesse()); this.groesse(); this.weltNr = 1; this.aufbauen(68, [6, 14, 35, 45, 56], {});
     this.lauschen(canvas);
-    let vor = 0; const lauf = t => { requestAnimationFrame(lauf); if (this.pausiert || this.verloren || document.hidden) { vor = 0; return; } const dt = vor ? t - vor : 16; if (dt < (this.sparsam ? (this.langsam && !this.bewegt ? 250 : 30) : (this.langsam && !this.bewegt) ? 30 : 14)) return; vor = t; this.bild(Math.min(dt, 100) / 1000, dt); }; requestAnimationFrame(lauf); return true;
+    let vor = 0; const lauf = t => { requestAnimationFrame(lauf); if (this.pausiert || this.verloren || document.hidden) { vor = 0; return; } const neu = !vor || this.sofort, dt = vor ? t - vor : 16; this.sofort = false; /* nach einer Unterbrechung immer gleich zeichnen, sonst bleibt das Bild leer */ if (!neu && dt < (this.sparsam ? (this.langsam && !this.bewegt ? 250 : 30) : (this.langsam && !this.bewegt) ? 30 : 14)) return; vor = t; this.bild(Math.min(dt, 100) / 1000, dt); }; requestAnimationFrame(lauf); return true;
   },
   // Handys nehmen der 3D-Grafik manchmal den Speicher weg, oft ohne ihn zurückzugeben. Dann gibt es eine neue Leinwand mit derselben Szene
   lauschen(c) {
@@ -40,7 +40,7 @@ const B = {
   sparen(an) { // Sparmodus für schwächere Handys: halbe Bildrate, keine Strahlen, weniger Funken
     this.sparsam = an; this.zaeh = 0; if (an) this.dpr = Math.min(this.dpr, .8); else this.dpr = Math.min(window.devicePixelRatio || 1, 1.75); document.body.classList.toggle('sparsam', !!an); if (this.ok) this.groesse(); this.beiSparen && this.beiSparen(an);
   },
-  groesse() { if (!this.ok) return; const w = this.c.clientWidth || innerWidth, h = this.c.clientHeight || innerHeight; this.w = w; this.h = h; this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.k.aspect = w / h; this.fov0 = w / h < .8 ? 64 : 50; this.k.fov = this.fov0 * (this.zoomIst || 1); this.versatz(); },
+  groesse() { if (!this.ok) return; const w = this.c.clientWidth || innerWidth, h = this.c.clientHeight || innerHeight; this.w = w; this.h = h; this.r.setPixelRatio(this.dpr); this.r.setSize(w, h, false); this.sofort = true; /* beim Ändern der Größe wird die Leinwand leer */ this.k.aspect = w / h; this.fov0 = w / h < .8 ? 64 : 50; this.k.fov = this.fov0 * (this.zoomIst || 1); this.versatz(); },
   versatz() { const { o, u, l, r } = this.raender, frei = (this.h - o - u) / this.h; /* wenig Platz über der Tafel: weiter herauszoomen */ this.k.fov = this.fov0 * (this.zoomIst || 1) * Math.max(1, Math.min(1.32, .5 / Math.max(.2, frei))); const x = (l - r) / 2, y = (o - u) / 2; this.k.setViewOffset(this.w, this.h, -x, -y, this.w, this.h); this.k.updateProjectionMatrix(); },
   rand(o, u, l, r) { if (!this.ok) return; const a = this.raender; if (Math.abs(a.o - o) + Math.abs(a.u - u) + Math.abs(a.l - l) + Math.abs(a.r - r) < 2) return; this.randZiel = { o, u, l, r }; if (!this.randWar) { this.randWar = true; Object.assign(a, this.randZiel); this.versatz(); } },
 

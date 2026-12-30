@@ -1,6 +1,6 @@
 /* Stiegenjagd – Oberfläche: zeigt immer genau den Spielstand an, den der Host verschickt */
-import Buehne from './buehne.js?v=20261231c';
-import arcade from './arcade.js?v=20261231c';
+import Buehne from './buehne.js?v=20261231e';
+import arcade from './arcade.js?v=20261231e';
 
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
 const esc = t => String(t).replace(/[&<>"']/g, z => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]));
@@ -565,7 +565,7 @@ function endeZeigen(S) {
 { const a = arcade({ $, $$, G, tafel, panel, bKopf, bSenden, tun, Ton, vib, funken, funkenAn, blitz, wumms, esc, jetzt, aktive, andere, namen, SF, paarKarten, paarVon, knall, Buehne, mehrere, ergZeilen, amBesten, kanonen, emojiRegen, erfolg, katBild, kurzName, torte }); Object.assign(bonusSpiel, a.spiel); Object.assign(bonusErgebnis, a.ergebnis); }
 
 /* Dateien im Handy behalten: Neuladen geht dann fast ohne Internet */
-function schnellLaden() { if (!('serviceWorker' in navigator) || Netz.local || (ADRESSE.has('server') && !ADRESSE.has('sw'))) return; setTimeout(async () => { try { await navigator.serviceWorker.register('sw.js?v=20261231c', { updateViaCache: 'none' }); const r = await navigator.serviceWorker.ready, l = performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin) && /[?&]v=|\/(lib|fonts)\//.test(u)); r.active.postMessage({ merk: [...new Set(l)] }); } catch (e) { } }, 2500); }
+function schnellLaden() { if (!('serviceWorker' in navigator) || Netz.local || (ADRESSE.has('server') && !ADRESSE.has('sw'))) return; setTimeout(async () => { try { await navigator.serviceWorker.register('sw.js?v=20261231e', { updateViaCache: 'none' }); const r = await navigator.serviceWorker.ready, l = performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin) && /[?&]v=|\/(lib|fonts)\//.test(u)); r.active.postMessage({ merk: [...new Set(l)] }); } catch (e) { } }, 2500); }
 
 /* ---------- Los geht's ---------- */
 window.SJ = G; // zum Testen
