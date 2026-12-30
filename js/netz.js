@@ -4,7 +4,7 @@
    ?local  -> Testmodus im selben Browser (zwei Tabs), ohne Internet */
 const ADRESSE = new URLSearchParams(location.search);
 const Netz = {
-  SERVER: ADRESSE.has('server') && /^wss?:\/\/(localhost|127\.0\.0\.1)/.test(ADRESSE.get('server')) ? ADRESSE.get('server').split(',').map(u => ({ u })) : [{ u: 'wss://broker.emqx.io:8084/mqtt' }, { u: 'wss://broker.hivemq.com:8884/mqtt' }, { u: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public', langsam: true }, { u: 'wss://mqtt.eclipseprojects.io:443/mqtt', langsam: true }, { u: 'wss://test.mosquitto.org:8081/mqtt', langsam: true }] /* die langsamen sind Reserve, zwei davon laufen über den normalen Port 443, den kein WLAN sperrt */,
+  SERVER: ADRESSE.has('server') && /^wss?:\/\/(localhost|127\.0\.0\.1)/.test(ADRESSE.get('server')) ? ADRESSE.get('server').split(',').map(u => ({ u, langsam: /langsam/.test(u) })) : [{ u: 'wss://broker.emqx.io:8084/mqtt' }, { u: 'wss://broker.hivemq.com:8884/mqtt' }, { u: 'wss://public.cloud.shiftr.io', user: 'public', pass: 'public', langsam: true }, { u: 'wss://mqtt.eclipseprojects.io:443/mqtt', langsam: true }, { u: 'wss://test.mosquitto.org:8081/mqtt', langsam: true }] /* die langsamen sind Reserve, zwei davon laufen über den normalen Port 443, den kein WLAN sperrt */,
   // mehrere Tabs im selben Browser als verschiedene Spieler: ?tab
   tab: ADRESSE.has('tab'),
   THEMA: 'stiegenjagd-tobiass3/v1/', local: ADRESSE.has('local'), code: '', host: false, ich: '', verb: [], bc: null, gesehen: new Set(), nr: 0, lauf: Math.random().toString(36).slice(2, 9), /* bei jedem Neuladen neu, sonst gelten neue Nachrichten als schon gesehen */ beiNachricht: null, beiStatus: null,
@@ -22,9 +22,9 @@ const Netz = {
     const hoeren = this.THEMA + code + (host ? '/h' : '/g');
     this.verb = this.SERVER.map(s => {
       const c = mqtt.connect(s.u, { clientId: 'sj_' + this.zufallsId(), keepalive: 20, reconnectPeriod: 2500, connectTimeout: 8000, clean: true, username: s.user, password: s.pass, queueQoSZero: false, resubscribe: true });
-      c.langsam = s.langsam; c.gehoert = 0; c.on('connect', () => { c.subscribe(hoeren, () => { this.beiStatus && this.beiStatus(true); }); });
+      c.langsam = s.langsam; c.von = {}; c.on('connect', () => { c.subscribe(hoeren, () => { this.beiStatus && this.beiStatus(true); }); });
       c.on('close', () => this.beiStatus && this.beiStatus()); c.on('error', () => { });
-      c.on('message', (t, p) => { let m; try { m = JSON.parse(p.toString()); } catch (e) { return; } if (m && m.von !== this.ich) c.gehoert = Date.now(); this.rein(m); });
+      c.on('message', (t, p) => { let m; try { m = JSON.parse(p.toString()); } catch (e) { return; } if (m && m.von && m.von !== this.ich) c.von[this.host ? m.von : 'host'] = Date.now(); /* merken, wen man über welchen Server erreicht */ this.rein(m); });
       return c;
     });
   },
@@ -37,9 +37,10 @@ const Netz = {
   raus(m) {
     m = { ...m, von: this.ich, x: this.lauf + '-' + (++this.nr) };
     if (this.local) { this.bc && this.bc.postMessage({ ...m, an: this.host ? 'g' : 'h' }); return; }
-    const t = JSON.stringify(m), ziele = this.host ? (m.fuer ? [m.fuer] : this.gaeste()) : ['host']; let offen = ziele.length ? 0 : 1; /* m.fuer: nur für diesen Gast */
-    ziele.forEach(id => { const x = this.rtcs.get(id); let ok = false; if (x && x.k && x.k.readyState === 'open') try { x.k.send(t); ok = this.direkt(id); } catch (e) { } if (!ok) offen++; }); if (!offen) return; /* direkt reicht, solange dort auch etwas ankommt */
-    const schnell = this.verb.some(c => c.connected && !c.langsam && Date.now() - c.gehoert < 6000); /* kommt über einen schnellen Server etwas an, bleibt der langsame frei */
+    const t = JSON.stringify(m), ziele = this.host ? (m.fuer ? [m.fuer] : this.gaeste()) : ['host']; const offen = ziele.length ? [] : ['?']; /* m.fuer: nur für diesen Gast */
+    ziele.forEach(id => { const x = this.rtcs.get(id); let ok = false; if (x && x.k && x.k.readyState === 'open') try { x.k.send(t); ok = this.direkt(id); } catch (e) { } if (!ok) offen.push(id); }); if (!offen.length) return; /* direkt reicht, solange dort auch etwas ankommt */
+    // Jeder Mitspieler kann über einen anderen Server hereinkommen. Der langsame bleibt nur frei, wenn man alle über einen schnellen hört
+    const schnell = offen.every(id => this.verb.some(c => c.connected && !c.langsam && Date.now() - (c.von[id] || 0) < 6000));
     this.verb.forEach(c => { if (c.connected && !(schnell && c.langsam)) try { c.publish(this.THEMA + this.code + (this.host ? '/g' : '/h'), t, { qos: 0 }); } catch (e) { } });
   },
   // Nach dem Aufwecken sehen Verbindungen am Handy oft noch offen aus, sind aber tot. Darum hart neu verbinden.
